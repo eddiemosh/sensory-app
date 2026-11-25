@@ -575,6 +575,14 @@ own words.
   research, decisions D3 and D4) that says plainly no users were surveyed,
   and a MoSCoW priority for every requirement: 10 Must, 7 Should, 2 Could.
   Claude proposed the priorities after the build; I need to confirm them.
+- Costs (`business-research.md` section 5): sourced prices for a small
+  product's server (Hetzner CX23, €5.99 a month), card fees (Stripe, 1.5% +
+  20p) and the value of time (ONS median hourly pay, £20.81, April 2026),
+  all checked on 2026-11-25; a measured 0.040 s to analyse a 10-second clip;
+  and a worked break-even: about £88 a month to run, mostly maintenance
+  time, so 33 subscribers at an example £2.99. The price, the maintenance
+  hours and my development hours are mine to confirm. Also corrected two
+  stale statements that ESC-50 is used only for evaluation.
 
 **AI assistance**: Claude made the comparison, drew the charts and diagrams
 and annotated the wireframes at my request.

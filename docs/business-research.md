@@ -97,9 +97,10 @@ academic prototypes) before the report claims a gap.
 
 **Links to the design.** NFR4 (no medical claims) is what keeps the app a
 wellbeing tool under the MHRA's intended-purpose test. D2 and NFR1 (no audio
-stored) and NFR6 (notice and consent) are the privacy controls. Decision D3
-(labels, not an ESC-50-trained model) keeps the non-commercial dataset out of
-the shipped product.
+stored) and NFR6 (notice and consent) are the privacy controls. Since
+decision D3 was updated on 2026-11-24, an optional detector trained on the
+non-commercial ESC-50 dataset ships with the app, so the product is
+non-commercial while that mode ships (see section 5).
 
 ## 5. Costs and funding
 
@@ -107,11 +108,39 @@ the shipped product.
 | --- | --- | --- | --- |
 | Hosting (proof of concept) | Streamlit Community Cloud is free, with up to 2 CPU cores, 2.7 GB of memory and 50 GB of storage per app. Limits are approximate (as of February 2024) and may change without notice. Apps sleep after 12 hours without traffic. Free workspaces get one private app. | docs.streamlit.io "Manage your app", checked 2026-11-16; Streamlit forum for the private-app limit | P (limits), S (private apps) |
 | Measured app needs | About 610 MB of memory with YAMNet loaded (measured locally on 2026-11-10); 0.033 s of YAMNet time per 5-second clip on a laptop CPU (ESC-50 run). | Own measurements, `devlog.md` and `evaluation.md` | P |
-| Software licences | TensorFlow, Streamlit and YAMNet are open source (Apache 2.0), so there are no licence fees. ESC-50 is non-commercial but is used only for evaluation. | See section 4 | |
+| Software licences | TensorFlow, Streamlit and YAMNet are open source (Apache 2.0), so there are no licence fees. ESC-50 is non-commercial (CC BY-NC 3.0) and the optional trained detector is derived from it, so a paid product would ship the labels mode only, or retrain the detector on commercially licensed data. | See section 4 and decision D3 | |
+| Hosting (small product) | One always-on server would do: Hetzner's CX23 (2 vCPUs, 4 GB memory, 40 GB disk) is listed at €5.99 a month excluding VAT (€0.0096 an hour). The page marked it "currently unavailable" on 2026-11-25, so treat it as a price guide. | hetzner.com/cloud/cost-optimized, checked 2026-11-25 | P |
+| Compute per analysis | YAMNet analysed a 10-second clip in a median of 0.040 s on a laptop CPU (15 runs, 2026-11-25); loading the model takes about 9 s, once per server. One small server can analyse many clips a second, so the cost of keeping a server running dominates, not the cost of each analysis. | Own measurement | P |
+| Payment fees | Stripe charges 1.5% + 20p per online payment by a standard UK card (2.8% + 20p for premium UK cards). | stripe.com/gb/pricing, checked 2026-11-25 | P |
+| Value of time | Median hourly earnings for UK full-time employees were £20.81 in April 2026 (provisional), used here to value development and maintenance time. | ONS, "Employee earnings in the UK: 2026", 22 October 2026 | P |
 | Funding route for users | Access to Work (UK government) can fund workplace adjustments for disabled and neurodivergent employees, including noise-cancelling headphones when recommended in a needs assessment. Reported annual caps vary (one source says £62,900), so check GOV.UK. | Charity and coaching sites (ADHD UK, RNID, Everway); gov.uk/access-to-work not yet read | S |
 
-Not yet researched: commercial hosting costs at scale, development and
-maintenance costs, and a pricing model.
+### Worked example: running costs and break-even
+
+The price and the maintenance time are my assumptions to confirm; the other
+figures are sourced above.
+
+| Cost | Estimate | Basis |
+| --- | --- | --- |
+| Building the proof of concept | [my hours] × £20.81 an hour | Own time [confirm hours] |
+| Hosting, proof of concept | £0 | Streamlit Community Cloud |
+| Hosting, small product | About £5 a month (€5.99 before VAT) | Hetzner CX23 |
+| Maintenance | 4 hours a month × £20.81 ≈ £83 a month | Assumption |
+| Card payments | 1.5% + 20p per payment | Stripe |
+
+- A small product costs about £88 a month to run, and almost all of it is
+  maintenance time; the server is about £5.
+- At an example price of £2.99 a month, Stripe keeps about 24p, leaving
+  £2.75 per subscriber, so **33 paying subscribers** cover the running costs.
+  If maintenance time is not paid, 2 subscribers cover the server.
+- The 20p fixed fee is 7% of a £2.99 payment, so small monthly payments lose
+  proportionally more to fees than larger ones.
+- Licensing limits the business model: a paid version cannot ship the
+  ESC-50 detector (section 4), and automatic Spotify playback is limited to
+  five users without extended access (decision D5), so neither can be a paid
+  feature yet.
+- Not costed: a workplace licence sold to employers, which the Access to Work
+  route above suggests as an alternative to consumer subscriptions.
 
 ## 6. Still to check before writing the analysis
 
@@ -121,7 +150,8 @@ maintenance costs, and a pricing model.
 3. Read the MHRA "Medical device stand-alone software including apps" PDF
    for its wellbeing wording.
 4. Confirm whether the ICO's biometric guidance is final.
-5. Check the tensorflow/models LICENSE file and the YAMNet README.
+5. Check the tensorflow/models LICENSE file. (The YAMNet README was read on
+   2026-11-25 for the model's architecture.)
 6. Search app stores and Google Scholar for products or prototypes that both
    detect sounds and respond with audio.
 7. Decide how the report discusses loud speech versus intelligible speech
@@ -145,4 +175,8 @@ maintenance costs, and a pricing model.
 - ESC-50: https://github.com/karolpiczak/ESC-50
 - YAMNet README: https://github.com/tensorflow/models/blob/master/research/audioset/yamnet/README.md
 - Streamlit Community Cloud limits: https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app
+- Hetzner cloud prices: https://www.hetzner.com/cloud/cost-optimized/
+- Stripe UK pricing: https://stripe.com/gb/pricing
+- ONS earnings: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/latest
+- YAMNet parameters: https://github.com/tensorflow/models/blob/master/research/audioset/yamnet/params.py
 - Access to Work (secondary): https://rnid.org.uk/information-and-support/benefits/access-to-work ; https://www.everway.com/en-gb/govt-grant-schemes/what-is-atw/
