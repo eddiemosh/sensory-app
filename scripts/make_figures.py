@@ -11,6 +11,7 @@ to docs/figures/.
 import importlib.util
 import json
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import matplotlib
@@ -64,8 +65,8 @@ RESPONSES = ["Nothing", "Clicking", "Typing", "Banging", "Alarms", "Chewing", "2
 
 def pct(value, decimals=0):
     """A percentage rounded half up, so 22.5% shows as 23% as in the report."""
-    scaled = np.floor(value * 100 * 10**decimals + 0.5 + 1e-9) / 10**decimals
-    return f"{scaled:.{decimals}f}%"
+    exact = Decimal(str(float(value))) * 100
+    return f"{exact.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)}%"
 
 
 def load_task_module():
@@ -208,8 +209,7 @@ def figure_confusion(task, data, labels, detector):
             for j in range(shares.shape[1]):
                 if counts[i, j] == 0:
                     continue
-                text = "<1%" if shares[i, j] < 0.005 else pct(shares[i, j])
-                ax.text(j, i, text, ha="center", va="center", fontsize=8,
+                ax.text(j, i, f"{counts[i, j]:,}", ha="center", va="center", fontsize=8,
                         color="white" if shares[i, j] > 0.5 else INK)
             j = RESPONSES.index(correct[i])
             ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor=INK,
