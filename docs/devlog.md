@@ -563,6 +563,14 @@ own words.
   (detection method, speech loudness) and annotated with eleven numbered
   parts and a key, since the marker asked for annotation of parts that are
   not obvious. PNG copies of all four diagrams are in `docs/figures/`.
+- Screenshots of the running app in `docs/figures/`: the consent screen, the
+  results for an ESC-50 typing clip, and one mouse-click clip
+  (1-118206-A-31.wav) in both detection modes: labels find nothing, the
+  detector finds clicking. The clip was unseen by the detector in the
+  cross-validated test and found there too, but the shipped detector was
+  trained on all of ESC-50, so the screenshot illustrates the interface and
+  is not evidence of accuracy. Taken with Microsoft Edge driven by
+  Playwright from a scratch script (not part of the project).
 
 **AI assistance**: Claude made the comparison, drew the charts and diagrams
 and annotated the wireframes at my request.
