@@ -601,10 +601,11 @@ own words.
   `report/Earitation-report-draft-v2.docx` (not committed).
 
 **Still open**
-- The prose in sections 1 to 7 is now about 3,510 words, plus about 670 in
-  tables, 330 in captions and 100 in code: over the 3,300 limit before
-  tables count. Sections 3 and 5 are furthest over their budgets. Check what
-  the template counts, then cut.
+- Word count: the additions took the prose in sections 1 to 7 to about
+  3,510 words, so at my request Claude trimmed it to 2,943 (about 3,040 with
+  my reflection), keeping every number, citation and [verify] or [confirm]
+  marker. Tables hold another 676 words, captions 329 and code 104: check
+  what the template counts.
 - Mine to confirm: the requirement priorities, my development hours, the
   example price and the maintenance hours ([confirm] in the draft), and the
   reflection (7.1), which only I can write.
