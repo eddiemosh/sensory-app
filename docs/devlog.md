@@ -583,6 +583,13 @@ own words.
   time, so 33 subscribers at an example £2.99. The price, the maintenance
   hours and my development hours are mine to confirm. Also corrected two
   stale statements that ESC-50 is used only for evaluation.
+- Evidence of the development method: screenshots of the public
+  repository's pull requests (five merged, one open, each checked by CI)
+  and its CI runs (25, all passing) in `docs/figures/`. There are no GitHub
+  issues: the plan's one issue per milestone was not followed, so the
+  report must not claim an issue board. The five PRs of 16 November were
+  merged within three minutes and nobody else reviewed them, since I
+  worked alone; the report should say so rather than imply code review.
 
 **AI assistance**: Claude made the comparison, drew the charts and diagrams
 and annotated the wireframes at my request.
