@@ -613,3 +613,38 @@ own words.
 **AI assistance**: Claude made the comparison, drew the charts and diagrams,
 annotated the wireframes, took the screenshots, researched the costs, proposed
 the priorities and added all of it to the report draft at my request.
+
+---
+
+## 2026-11-25: First real recordings deleted unused
+
+**What happened**
+- I recorded two clips in my office on a quiet day while I worked (about 4
+  minutes and 39 seconds). I used a screen recorder, so the audio was taken
+  out of the videos and saved as WAV in `data/recordings/`.
+- They picked up colleagues talking nearby, who had not agreed to be
+  recorded. The app's own consent box asks users not to record other people
+  without consent, so the test has to follow the same rule.
+- Claude ran the clips through both detection modes once, before the problem
+  was noticed. The results are not kept here or used in the report, and the
+  WAV copies were deleted the same day.
+
+**Lessons for the re-recording**
+- Record when nobody nearby is talking, or tell people first.
+- Sound Recorder on this laptop is only a Microsoft Store placeholder, so it
+  has to be installed before first use. Its default M4A format cannot be
+  read by the app, so it must be set to WAV.
+- The clips were very quiet (the loudest frame was -41 dBFS, against the
+  -20 dBFS loud-speech level). Raise the microphone input volume and keep it
+  the same for every clip.
+- The app's own recorder is not suitable for the test set. It saves nothing,
+  and Streamlit asks the browser for the microphone with default settings,
+  which in Chrome and Edge include noise suppression and automatic volume.
+
+**Still open**
+- Re-record the core set on my own (quiet room, typing, clicking, quiet and
+  loud speech, knocking, an alarm) and run `scripts/analyse_recordings.py`.
+- Delete the two original videos.
+
+**AI assistance**: Claude converted and analysed the clips, raised the consent
+problem, deleted the copies at my request and checked the recorder set-up.
