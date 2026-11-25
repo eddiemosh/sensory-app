@@ -571,6 +571,10 @@ own words.
   trained on all of ESC-50, so the screenshot illustrates the interface and
   is not evidence of accuracy. Taken with Microsoft Edge driven by
   Playwright from a scratch script (not part of the project).
+- Requirements: a section on how they were gathered (the project plan, desk
+  research, decisions D3 and D4) that says plainly no users were surveyed,
+  and a MoSCoW priority for every requirement: 10 Must, 7 Should, 2 Could.
+  Claude proposed the priorities after the build; I need to confirm them.
 
 **AI assistance**: Claude made the comparison, drew the charts and diagrams
 and annotated the wireframes at my request.
