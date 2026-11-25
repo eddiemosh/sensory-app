@@ -590,6 +590,25 @@ own words.
   report must not claim an issue board. The five PRs of 16 November were
   merged within three minutes and nobody else reviewed them, since I
   worked alone; the report should say so rather than imply code review.
+- Report draft updated (https://claude.ai/artifact/KDqYbenrfGD1kd4DAUiNog):
+  13 figures and 3 short code listings, all captioned; a costs table and
+  break-even (section 2); how YAMNet works and why approach B is transfer
+  learning (3.1, citing Pan and Yang 2010 and the YAMNet README); the
+  requirements with priorities (4.1); a process view (4.2); where the data
+  and models come from (5.2); the development method and its weaknesses
+  (5.4); CI evidence (6.1); talking to users and a reflection placeholder
+  (7); five references; and a row in the AI declaration. Exported to
+  `report/Earitation-report-draft-v2.docx` (not committed).
 
-**AI assistance**: Claude made the comparison, drew the charts and diagrams
-and annotated the wireframes at my request.
+**Still open**
+- The prose in sections 1 to 7 is now about 3,510 words, plus about 670 in
+  tables, 330 in captions and 100 in code: over the 3,300 limit before
+  tables count. Sections 3 and 5 are furthest over their budgets. Check what
+  the template counts, then cut.
+- Mine to confirm: the requirement priorities, my development hours, the
+  example price and the maintenance hours ([confirm] in the draft), and the
+  reflection (7.1), which only I can write.
+
+**AI assistance**: Claude made the comparison, drew the charts and diagrams,
+annotated the wireframes, took the screenshots, researched the costs, proposed
+the priorities and added all of it to the report draft at my request.
