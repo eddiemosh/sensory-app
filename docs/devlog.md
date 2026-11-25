@@ -552,5 +552,17 @@ own words.
   the decision rule on one ESC-50 typing clip (1-53501-A-32.wav). It recomputes
   the results and stops unless they match `app-task-results.json` exactly.
   matplotlib is added to the development requirements for it.
+- Diagrams in `docs/design/`: a sequence diagram for analysing one clip
+  (`sequence.svg`), and a model pipeline (`model-pipeline.svg`) showing how
+  YAMNet turns audio into scores and where transfer learning comes in. The
+  YAMNet details (25 ms windows, 64 mel bands from 125 to 7,500 Hz, 0.96 s
+  patches, MobileNet v1, 3.7M weights, 1,024-value embedding) were checked
+  against the model's README and parameters file in the TensorFlow models
+  repository.
+- Wireframes updated with the controls added since they were drawn
+  (detection method, speech loudness) and annotated with eleven numbered
+  parts and a key, since the marker asked for annotation of parts that are
+  not obvious. PNG copies of all four diagrams are in `docs/figures/`.
 
-**AI assistance**: Claude made the comparison and drew the charts at my request.
+**AI assistance**: Claude made the comparison, drew the charts and diagrams
+and annotated the wireframes at my request.

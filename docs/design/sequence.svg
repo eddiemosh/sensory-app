@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="Arial, Helvetica, sans-serif">
+  <title>Sequence diagram: analysing one clip</title>
+  <defs>
+    <marker id="call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="750" fill="#ffffff"/>
+
+  <!-- Participants -->
+  <g font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">
+    <rect x="15" y="20" width="120" height="50" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <text x="75" y="50">User</text>
+    <rect x="245" y="20" width="150" height="50" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <text x="320" y="41">Interface</text>
+    <rect x="470" y="20" width="150" height="50" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <text x="545" y="41">Audio</text>
+    <rect x="670" y="20" width="150" height="50" rx="6" fill="#e8f1fc" stroke="#2a78d6" stroke-width="1.5"/>
+    <text x="745" y="41">YAMNet</text>
+    <rect x="860" y="20" width="150" height="50" rx="6" fill="#fdeee7" stroke="#eb6834" stroke-width="1.5"/>
+    <text x="935" y="41">Trained detector</text>
+    <rect x="1040" y="20" width="140" height="50" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <text x="1110" y="41">Rule engine</text>
+  </g>
+  <g font-size="12" font-family="Consolas, monospace" fill="#475569" text-anchor="middle">
+    <text x="320" y="60">app.py</text>
+    <text x="545" y="60">audio.py</text>
+    <text x="745" y="60">model.py</text>
+    <text x="935" y="60">detector.py</text>
+    <text x="1110" y="60">decision.py</text>
+  </g>
+
+  <!-- Lifelines -->
+  <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4">
+    <line x1="75" y1="70" x2="75" y2="700"/>
+    <line x1="320" y1="70" x2="320" y2="700"/>
+    <line x1="545" y1="70" x2="545" y2="700"/>
+    <line x1="745" y1="70" x2="745" y2="700"/>
+    <line x1="935" y1="70" x2="935" y2="700"/>
+    <line x1="1110" y1="70" x2="1110" y2="700"/>
+  </g>
+
+  <!-- Activations -->
+  <g fill="#ffffff" stroke="#334155" stroke-width="1.2">
+    <rect x="314" y="165" width="12" height="520"/>
+    <rect x="539" y="200" width="12" height="100"/>
+    <rect x="739" y="360" width="12" height="40"/>
+    <rect x="539" y="430" width="12" height="40"/>
+    <rect x="929" y="520" width="12" height="40"/>
+    <rect x="1104" y="600" width="12" height="40"/>
+  </g>
+
+  <!-- Fragments -->
+  <g fill="none" stroke="#64748b" stroke-width="1.2">
+    <rect x="30" y="215" width="590" height="125"/>
+    <line x1="30" y1="272" x2="620" y2="272" stroke-dasharray="6 4"/>
+    <rect x="280" y="478" width="710" height="97"/>
+  </g>
+  <g font-size="12" fill="#334155">
+    <path d="M30,215 L80,215 L80,228 L72,236 L30,236 z" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+    <text x="40" y="230" font-weight="bold">alt</text>
+    <text x="90" y="231">[the audio can be read]</text>
+    <text x="40" y="290">[else]</text>
+    <path d="M280,478 L330,478 L330,491 L322,499 L280,499 z" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+    <text x="290" y="493" font-weight="bold">opt</text>
+    <text x="340" y="494">[Trained detector selected in the sidebar]</text>
+  </g>
+
+  <!-- Messages: solid = call, dashed = reply -->
+  <g stroke="#334155" stroke-width="1.5">
+    <line x1="75" y1="105" x2="312" y2="105" marker-end="url(#call)"/>
+    <line x1="314" y1="135" x2="77" y2="135" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+    <line x1="75" y1="170" x2="312" y2="170" marker-end="url(#call)"/>
+    <line x1="326" y1="205" x2="537" y2="205" marker-end="url(#call)"/>
+    <line x1="539" y1="255" x2="328" y2="255" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+    <line x1="539" y1="298" x2="328" y2="298" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+    <line x1="314" y1="325" x2="77" y2="325" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+    <line x1="326" y1="365" x2="737" y2="365" marker-end="url(#call)"/>
+    <line x1="739" y1="398" x2="328" y2="398" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+    <line x1="326" y1="435" x2="537" y2="435" marker-end="url(#call)"/>
+    <line x1="539" y1="468" x2="328" y2="468" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+    <line x1="326" y1="525" x2="927" y2="525" marker-end="url(#call)"/>
+    <line x1="929" y1="558" x2="328" y2="558" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+    <line x1="326" y1="605" x2="1102" y2="605" marker-end="url(#call)"/>
+    <line x1="1104" y1="638" x2="328" y2="638" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+    <line x1="314" y1="680" x2="77" y2="680" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+  </g>
+  <g font-size="12" fill="#334155">
+    <text x="88" y="99">1. opens the page</text>
+    <text x="96" y="129">2. notice, consent box, settings</text>
+    <text x="88" y="164">3. consents; uploads or records</text>
+    <text x="336" y="199" font-family="Consolas, monospace" fill="#475569">4. load_audio(bytes)</text>
+    <text x="346" y="249">5. waveform, 16 kHz mono</text>
+    <text x="346" y="292">AudioLoadError</text>
+    <text x="96" y="319">error shown, no results (FR2)</text>
+    <text x="336" y="359" font-family="Consolas, monospace" fill="#475569">6. analyse(waveform)</text>
+    <text x="346" y="392">7. scores (frames × 521) and embeddings (frames × 1,024)</text>
+    <text x="336" y="429" font-family="Consolas, monospace" fill="#475569">8. frame_levels_db(waveform)</text>
+    <text x="346" y="462">9. loudness of each frame (dBFS)</text>
+    <text x="336" y="519" font-family="Consolas, monospace" fill="#475569">10. add_detector_scores(predictions, embeddings)</text>
+    <text x="346" y="552">11. four probability columns added to the scores</text>
+    <text x="336" y="599" font-family="Consolas, monospace" fill="#475569">12. decide(predictions, config)</text>
+    <text x="346" y="632">13. Decision: intervention, explanation, evidence, warnings</text>
+    <text x="96" y="652">14. top five sounds,</text>
+    <text x="96" y="667">recommendation, evidence</text>
+  </g>
+
+  <text x="15" y="732" font-size="12" fill="#475569">Changing a setting in the sidebar reruns steps 4 to 14 on the same clip. YAMNet and the trained detector are loaded once per server and cached; no step writes audio to disk.</text>
+</svg>

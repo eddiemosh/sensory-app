@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 760" width="1260" height="760" font-family="Arial, Helvetica, sans-serif">
-  <title>Earitation wireframes: three screen states</title>
-  <rect width="1260" height="760" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 885" width="1260" height="885" font-family="Arial, Helvetica, sans-serif">
+  <title>Earitation wireframes: three screen states, annotated</title>
+  <rect width="1260" height="885" fill="#ffffff"/>
 
   <!-- ============ Screen 1: consent ============ -->
   <text x="30" y="34" font-size="16" font-weight="bold" fill="#0f172a">1. Before consent</text>
@@ -8,18 +8,28 @@
   <!-- sidebar -->
   <rect x="30" y="50" width="110" height="640" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="42" y="78" font-size="11" font-weight="bold" fill="#334155">Your settings</text>
-  <text x="42" y="100" font-size="10" fill="#475569">Sounds that</text>
-  <text x="42" y="112" font-size="10" fill="#475569">distract you</text>
-  <rect x="42" y="118" width="86" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="47" y="132" font-size="9" fill="#64748b">[clicking] [typing]</text>
-  <text x="47" y="144" font-size="9" fill="#64748b">[chewing] [banging]</text>
-  <text x="47" y="156" font-size="9" fill="#64748b">[alarms] [speech]</text>
-  <text x="42" y="184" font-size="10" fill="#475569">Score threshold</text>
-  <line x1="42" y1="196" x2="128" y2="196" stroke="#94a3b8" stroke-width="3"/>
-  <circle cx="58" cy="196" r="5" fill="#64748b"/>
-  <text x="42" y="222" font-size="10" fill="#475569">Minimum frames</text>
-  <line x1="42" y1="234" x2="128" y2="234" stroke="#94a3b8" stroke-width="3"/>
-  <circle cx="60" cy="234" r="5" fill="#64748b"/>
+  <text x="42" y="98" font-size="10" fill="#475569">Detection method</text>
+  <circle cx="47" cy="110" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="47" cy="110" r="2" fill="#475569"/>
+  <text x="55" y="113" font-size="9" fill="#475569">YAMNet labels</text>
+  <circle cx="47" cy="124" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+  <text x="55" y="127" font-size="9" fill="#475569">Trained detector</text>
+  <text x="42" y="150" font-size="10" fill="#475569">Sounds that</text>
+  <text x="42" y="162" font-size="10" fill="#475569">distract you</text>
+  <rect x="42" y="168" width="86" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="47" y="182" font-size="9" fill="#64748b">[clicking] [typing]</text>
+  <text x="47" y="194" font-size="9" fill="#64748b">[chewing] [banging]</text>
+  <text x="47" y="206" font-size="9" fill="#64748b">[alarms] [speech]</text>
+  <text x="42" y="232" font-size="10" fill="#475569">Score threshold</text>
+  <line x1="42" y1="244" x2="128" y2="244" stroke="#94a3b8" stroke-width="3"/>
+  <circle cx="58" cy="244" r="5" fill="#64748b"/>
+  <text x="42" y="268" font-size="10" fill="#475569">Minimum frames</text>
+  <line x1="42" y1="280" x2="128" y2="280" stroke="#94a3b8" stroke-width="3"/>
+  <circle cx="60" cy="280" r="5" fill="#64748b"/>
+  <text x="42" y="304" font-size="10" fill="#475569">Loud speech:</text>
+  <text x="42" y="316" font-size="10" fill="#475569">min. loudness</text>
+  <line x1="42" y1="328" x2="128" y2="328" stroke="#94a3b8" stroke-width="3"/>
+  <circle cx="99" cy="328" r="5" fill="#64748b"/>
   <!-- main -->
   <rect x="155" y="70" width="28" height="22" rx="3" fill="#e2e8f0"/>
   <text x="190" y="88" font-size="18" font-weight="bold" fill="#0f172a">Earitation</text>
@@ -44,12 +54,17 @@
   <rect x="440" y="50" width="380" height="640" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <rect x="440" y="50" width="110" height="640" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="452" y="78" font-size="11" font-weight="bold" fill="#334155">Your settings</text>
-  <rect x="452" y="96" width="86" height="8" rx="2" fill="#cbd5e1"/>
-  <rect x="452" y="118" width="86" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="452" y="180" width="86" height="8" rx="2" fill="#cbd5e1"/>
-  <line x1="452" y1="196" x2="538" y2="196" stroke="#94a3b8" stroke-width="3"/>
-  <rect x="452" y="218" width="86" height="8" rx="2" fill="#cbd5e1"/>
-  <line x1="452" y1="234" x2="538" y2="234" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="452" y="92" width="86" height="8" rx="2" fill="#cbd5e1"/>
+  <rect x="452" y="107" width="60" height="6" rx="2" fill="#e2e8f0"/>
+  <rect x="452" y="121" width="60" height="6" rx="2" fill="#e2e8f0"/>
+  <rect x="452" y="146" width="86" height="8" rx="2" fill="#cbd5e1"/>
+  <rect x="452" y="168" width="86" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="452" y="226" width="86" height="8" rx="2" fill="#cbd5e1"/>
+  <line x1="452" y1="244" x2="538" y2="244" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="452" y="262" width="86" height="8" rx="2" fill="#cbd5e1"/>
+  <line x1="452" y1="280" x2="538" y2="280" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="452" y="300" width="86" height="8" rx="2" fill="#cbd5e1"/>
+  <line x1="452" y1="328" x2="538" y2="328" stroke="#94a3b8" stroke-width="3"/>
   <rect x="565" y="70" width="28" height="22" rx="3" fill="#e2e8f0"/>
   <text x="600" y="88" font-size="18" font-weight="bold" fill="#0f172a">Earitation</text>
   <rect x="565" y="104" width="240" height="8" rx="2" fill="#e2e8f0"/>
@@ -84,12 +99,17 @@
   <rect x="850" y="50" width="380" height="640" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <rect x="850" y="50" width="110" height="640" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="862" y="78" font-size="11" font-weight="bold" fill="#334155">Your settings</text>
-  <rect x="862" y="96" width="86" height="8" rx="2" fill="#cbd5e1"/>
-  <rect x="862" y="118" width="86" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="862" y="180" width="86" height="8" rx="2" fill="#cbd5e1"/>
-  <line x1="862" y1="196" x2="948" y2="196" stroke="#94a3b8" stroke-width="3"/>
-  <rect x="862" y="218" width="86" height="8" rx="2" fill="#cbd5e1"/>
-  <line x1="862" y1="234" x2="948" y2="234" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="862" y="92" width="86" height="8" rx="2" fill="#cbd5e1"/>
+  <rect x="862" y="107" width="60" height="6" rx="2" fill="#e2e8f0"/>
+  <rect x="862" y="121" width="60" height="6" rx="2" fill="#e2e8f0"/>
+  <rect x="862" y="146" width="86" height="8" rx="2" fill="#cbd5e1"/>
+  <rect x="862" y="168" width="86" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="862" y="226" width="86" height="8" rx="2" fill="#cbd5e1"/>
+  <line x1="862" y1="244" x2="948" y2="244" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="862" y="262" width="86" height="8" rx="2" fill="#cbd5e1"/>
+  <line x1="862" y1="280" x2="948" y2="280" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="862" y="300" width="86" height="8" rx="2" fill="#cbd5e1"/>
+  <line x1="862" y1="328" x2="948" y2="328" stroke="#94a3b8" stroke-width="3"/>
   <text x="975" y="76" font-size="9" fill="#94a3b8">(title, notice, consent and input above)</text>
   <rect x="975" y="86" width="240" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1"/>
   <path d="M988,92 l10,7 l-10,7 z" fill="#475569"/>
@@ -113,7 +133,7 @@
   <rect x="975" y="358" width="240" height="6" rx="2" fill="#cbd5e1"/>
   <rect x="975" y="370" width="150" height="6" rx="2" fill="#cbd5e1"/>
   <text x="975" y="394" font-size="9" fill="#64748b">Plain-language explanation of why</text>
-  <rect x="975" y="404" width="240" height="132" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="975" y="404" width="240" height="152" fill="#ffffff" stroke="#cbd5e1"/>
   <line x1="975" y1="420" x2="1215" y2="420" stroke="#cbd5e1"/>
   <text x="980" y="415" font-size="8" font-weight="bold" fill="#334155">Category</text>
   <text x="1040" y="415" font-size="8" font-weight="bold" fill="#334155">Frames</text>
@@ -125,12 +145,53 @@
   <text x="980" y="476" font-size="8" fill="#475569">Chewing</text><text x="1040" y="476" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="476" font-size="8" fill="#475569">0.01</text><text x="1115" y="476" font-size="8" fill="#475569">-</text><text x="1178" y="476" font-size="8" fill="#475569">No</text>
   <text x="980" y="496" font-size="8" fill="#475569">Banging</text><text x="1040" y="496" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="496" font-size="8" fill="#475569">0.03</text><text x="1115" y="496" font-size="8" fill="#475569">-</text><text x="1178" y="496" font-size="8" fill="#475569">No</text>
   <text x="980" y="516" font-size="8" fill="#475569">Alarms</text><text x="1040" y="516" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="516" font-size="8" fill="#475569">0.00</text><text x="1115" y="516" font-size="8" fill="#475569">-</text><text x="1178" y="516" font-size="8" fill="#475569">No</text>
-  <text x="975" y="554" font-size="9" fill="#64748b">Per-category evidence table</text>
-  <rect x="975" y="566" width="240" height="30" rx="4" fill="#fef9c3" stroke="#fde047"/>
-  <text x="985" y="585" font-size="9" fill="#713f12">Warnings, e.g. clip too short for the rule</text>
+  <text x="980" y="536" font-size="8" fill="#475569">Loud speech</text><text x="1040" y="536" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="536" font-size="8" fill="#475569">0.21</text><text x="1115" y="536" font-size="8" fill="#475569">Speech</text><text x="1178" y="536" font-size="8" fill="#475569">No</text>
+  <text x="975" y="574" font-size="9" fill="#64748b">Per-category evidence table</text>
+  <rect x="975" y="586" width="240" height="30" rx="4" fill="#fef9c3" stroke="#fde047"/>
+  <text x="985" y="605" font-size="9" fill="#713f12">Warnings, e.g. clip too short for the rule</text>
 
-  <!-- Annotations -->
-  <text x="30" y="716" font-size="11" fill="#334155">Requirements shown: 1. NFR4 (caption), NFR6 (notice and consent gate), FR5 (settings sidebar, visible on every screen).</text>
-  <text x="30" y="733" font-size="11" fill="#334155">2. FR1 (upload or record one clip), FR2 (errors shown in place of results).   3. FR4 (top five), FR7–FR9 (recommendation), FR10 (explanation, evidence), FR11 (warnings).</text>
-  <text x="30" y="750" font-size="10" fill="#64748b">Low-fidelity wireframes drawn on 2026-11-16 from the first build, to document the layout. Example values are illustrative, not real output.</text>
+  <!-- ============ Annotation markers ============ -->
+  <g font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">
+    <circle cx="16" cy="104" r="9" fill="#334155"/><text x="16" y="108">1</text>
+    <circle cx="16" cy="244" r="9" fill="#334155"/><text x="16" y="248">2</text>
+    <circle cx="16" cy="316" r="9" fill="#334155"/><text x="16" y="320">3</text>
+    <circle cx="394" cy="152" r="9" fill="#334155"/><text x="394" y="156">4</text>
+    <circle cx="395" cy="172" r="9" fill="#334155"/><text x="395" y="176">5</text>
+    <circle cx="397" cy="278" r="9" fill="#334155"/><text x="397" y="282">6</text>
+    <circle cx="809" cy="214" r="9" fill="#334155"/><text x="809" y="218">7</text>
+    <circle cx="1215" cy="132" r="9" fill="#334155"/><text x="1215" y="136">8</text>
+    <circle cx="1215" cy="278" r="9" fill="#334155"/><text x="1215" y="282">9</text>
+    <circle cx="1215" cy="404" r="9" fill="#334155"/><text x="1215" y="408">10</text>
+    <circle cx="1215" cy="586" r="9" fill="#334155"/><text x="1215" y="590">11</text>
+  </g>
+
+  <!-- ============ Key ============ -->
+  <text x="30" y="722" font-size="12" font-weight="bold" fill="#0f172a">What the numbered parts do</text>
+  <g font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">
+    <circle cx="38" cy="741" r="8" fill="#334155"/><text x="38" y="745">1</text>
+    <circle cx="38" cy="760" r="8" fill="#334155"/><text x="38" y="764">2</text>
+    <circle cx="38" cy="779" r="8" fill="#334155"/><text x="38" y="783">3</text>
+    <circle cx="38" cy="798" r="8" fill="#334155"/><text x="38" y="802">4</text>
+    <circle cx="38" cy="817" r="8" fill="#334155"/><text x="38" y="821">5</text>
+    <circle cx="38" cy="836" r="8" fill="#334155"/><text x="38" y="840">6</text>
+    <circle cx="648" cy="741" r="8" fill="#334155"/><text x="648" y="745">7</text>
+    <circle cx="648" cy="760" r="8" fill="#334155"/><text x="648" y="764">8</text>
+    <circle cx="648" cy="779" r="8" fill="#334155"/><text x="648" y="783">9</text>
+    <circle cx="648" cy="798" r="8" fill="#334155"/><text x="648" y="802">10</text>
+    <circle cx="648" cy="817" r="8" fill="#334155"/><text x="648" y="821">11</text>
+  </g>
+  <g font-size="11" fill="#334155">
+    <text x="54" y="745">Detection method: YAMNet labels by default; the trained detector is optional (FR13, D3).</text>
+    <text x="54" y="764">Settings stay visible on every screen; any change reruns the analysis at once (FR5).</text>
+    <text x="54" y="783">Only loud speech counts. Loudness depends on the microphone, so it can be set (FR12, D4).</text>
+    <text x="54" y="802">Caption: not medical advice, and sounds are judged only within the clip (NFR4, NFR5).</text>
+    <text x="54" y="821">Notice: says where the audio goes before anything is recorded (NFR1).</text>
+    <text x="54" y="840">Consent gate: nothing else appears until the box is ticked (NFR6).</text>
+    <text x="664" y="745">Upload a file or record one clip (FR1); unreadable audio shows an error instead (FR2).</text>
+    <text x="664" y="764">Always YAMNet's own top five labels, even in trained mode, to show what was heard (FR4).</text>
+    <text x="664" y="783">One category gives its intervention, two or more give general focus audio (FR7–FR9).</text>
+    <text x="664" y="802">Evidence: frames that met the rule for each category, so the result can be checked (FR10).</text>
+    <text x="664" y="821">Warnings, e.g. a configured label YAMNet lacks, or a clip too short for the rule (FR11).</text>
+  </g>
+  <text x="30" y="870" font-size="10" fill="#64748b">Low-fidelity wireframes, drawn on 2026-11-16 from the first build and updated on 2026-11-25 for FR12 and FR13. Example values are illustrative, not real output.</text>
 </svg>

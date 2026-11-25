@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490" font-family="Arial, Helvetica, sans-serif">
+  <title>How YAMNet turns audio into scores, and where transfer learning comes in</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="490" fill="#ffffff"/>
+
+  <!-- Row 1: YAMNet's front end, left to right -->
+  <rect x="40" y="40" width="150" height="96" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="55" y="70" font-size="15" font-weight="bold" fill="#0f172a">Recording</text>
+  <text x="55" y="94" font-size="12" fill="#334155">16 kHz mono</text>
+  <text x="55" y="112" font-size="12" fill="#334155">waveform</text>
+
+  <rect x="230" y="40" width="220" height="96" rx="6" fill="#e8f1fc" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="245" y="70" font-size="15" font-weight="bold" fill="#0f172a">Log-mel spectrogram</text>
+  <text x="245" y="94" font-size="12" fill="#334155">25 ms windows every 10 ms;</text>
+  <text x="245" y="112" font-size="12" fill="#334155">64 mel bands, 125–7,500 Hz</text>
+
+  <rect x="490" y="40" width="200" height="96" rx="6" fill="#e8f1fc" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="505" y="70" font-size="15" font-weight="bold" fill="#0f172a">Frames</text>
+  <text x="505" y="94" font-size="12" fill="#334155">0.96 s patches every 0.48 s;</text>
+  <text x="505" y="112" font-size="12" fill="#334155">96 × 64 values each</text>
+
+  <rect x="730" y="40" width="220" height="96" rx="6" fill="#e8f1fc" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="745" y="70" font-size="15" font-weight="bold" fill="#0f172a">MobileNet v1 CNN</text>
+  <text x="745" y="94" font-size="12" fill="#334155">depthwise-separable</text>
+  <text x="745" y="112" font-size="12" fill="#334155">convolutions; 3.7M weights</text>
+
+  <rect x="990" y="40" width="170" height="96" rx="6" fill="#e8f1fc" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="1005" y="70" font-size="15" font-weight="bold" fill="#0f172a">Embedding</text>
+  <text x="1005" y="94" font-size="12" fill="#334155">1,024 values</text>
+  <text x="1005" y="112" font-size="12" fill="#334155">per frame</text>
+
+  <line x1="190" y1="88" x2="228" y2="88" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="450" y1="88" x2="488" y2="88" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="690" y1="88" x2="728" y2="88" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="950" y1="88" x2="988" y2="88" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: default mode, YAMNet's own output layer (right to left) -->
+  <rect x="730" y="168" width="11" height="11" fill="#e8f1fc" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="748" y="178" font-size="12" font-weight="bold" fill="#334155">Default mode: YAMNet labels</text>
+  <rect x="990" y="196" width="170" height="84" rx="6" fill="#e8f1fc" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="1005" y="224" font-size="15" font-weight="bold" fill="#0f172a">Output layer</text>
+  <text x="1005" y="246" font-size="12" fill="#334155">521 AudioSet scores</text>
+  <text x="1005" y="263" font-size="12" fill="#334155">(logistic, per class)</text>
+
+  <rect x="730" y="196" width="220" height="84" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="745" y="224" font-size="15" font-weight="bold" fill="#0f172a">Label mapping</text>
+  <text x="745" y="246" font-size="12" fill="#334155">e.g. Typing, Computer keyboard</text>
+  <text x="745" y="263" font-size="12" fill="#334155">→ Typing (config.py)</text>
+
+  <!-- Row 3: trained mode, the head trained for this app -->
+  <rect x="730" y="288" width="11" height="11" fill="#fdeee7" stroke="#eb6834" stroke-width="1.5"/>
+  <text x="748" y="298" font-size="12" font-weight="bold" fill="#334155">Trained mode (FR13): clicking, typing, banging, alarms</text>
+  <rect x="990" y="316" width="170" height="84" rx="6" fill="#fdeee7" stroke="#eb6834" stroke-width="1.5"/>
+  <text x="1005" y="344" font-size="15" font-weight="bold" fill="#0f172a">Trained head</text>
+  <text x="1005" y="366" font-size="12" fill="#334155">logistic regression</text>
+  <text x="1005" y="383" font-size="12" fill="#334155">on ESC-50 frames</text>
+
+  <rect x="730" y="316" width="220" height="84" rx="6" fill="#fdeee7" stroke="#eb6834" stroke-width="1.5"/>
+  <text x="745" y="344" font-size="15" font-weight="bold" fill="#0f172a">Probabilities</text>
+  <text x="745" y="366" font-size="12" fill="#334155">four sounds + "other";</text>
+  <text x="745" y="383" font-size="12" fill="#334155">a frame counts at 0.5 or more</text>
+
+  <!-- Embedding feeds both heads -->
+  <line x1="1075" y1="136" x2="1075" y2="194" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M1160,88 L1182,88 L1182,358 L1162,358" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="990" y1="238" x2="952" y2="238" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="990" y1="358" x2="952" y2="358" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Rule engine and result -->
+  <rect x="490" y="196" width="200" height="204" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="505" y="224" font-size="15" font-weight="bold" fill="#0f172a">Rule engine</text>
+  <text x="505" y="244" font-size="12" font-family="Consolas, monospace" fill="#475569">decision.py</text>
+  <text x="505" y="272" font-size="12" fill="#334155">A category triggers</text>
+  <text x="505" y="289" font-size="12" fill="#334155">when enough frames</text>
+  <text x="505" y="306" font-size="12" fill="#334155">count (4 by default).</text>
+  <text x="505" y="334" font-size="12" fill="#334155">Same rules in both</text>
+  <text x="505" y="351" font-size="12" fill="#334155">modes.</text>
+  <line x1="730" y1="238" x2="692" y2="238" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="730" y1="358" x2="692" y2="358" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="230" y="248" width="220" height="100" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="245" y="278" font-size="15" font-weight="bold" fill="#0f172a">Recommendation</text>
+  <text x="245" y="302" font-size="12" fill="#334155">intervention, explanation</text>
+  <text x="245" y="319" font-size="12" fill="#334155">and per-category evidence</text>
+  <line x1="490" y1="298" x2="452" y2="298" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Key -->
+  <rect x="40" y="440" width="16" height="16" rx="3" fill="#e8f1fc" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="64" y="453" font-size="12" fill="#334155">YAMNet, pretrained by Google on AudioSet; used unchanged</text>
+  <rect x="440" y="440" width="16" height="16" rx="3" fill="#fdeee7" stroke="#eb6834" stroke-width="1.5"/>
+  <text x="464" y="453" font-size="12" fill="#334155">Trained for this app on ESC-50 (transfer learning)</text>
+  <rect x="800" y="440" width="16" height="16" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="824" y="453" font-size="12" fill="#334155">App code: fixed rules, nothing learned</text>
+</svg>
