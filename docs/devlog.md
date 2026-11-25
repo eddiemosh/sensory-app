@@ -530,3 +530,27 @@ critical review, wrote and ran it, and wrote up the results.
 
 **AI assistance**: Claude edited the draft. It still needs rewriting in my
 own words.
+
+---
+
+## 2026-11-25: Report improvements from a marked example
+
+**Why**
+- I compared the report draft with a marked example from last year's version of
+  the module (83/100) and its marking sheet. Marks there were won for
+  illustrations, a sequence diagram, prioritised requirements, evidence of the
+  development method and code in the report, and lost for missing references,
+  thin costs (hosting, break-even), an unexplained model and transfer learning,
+  and unannotated wireframes. Our draft had no figures at all, never mentioned
+  transfer learning, and had one sentence on costs. The example is used only
+  for these lessons; none of its content is reused.
+
+**Done**
+- Figures: `scripts/make_figures.py` draws four charts into `docs/figures/`
+  from the app-task evaluation: detection and false alarms by approach,
+  detection by category, what the app recommends for each kind of clip, and
+  the decision rule on one ESC-50 typing clip (1-53501-A-32.wav). It recomputes
+  the results and stops unless they match `app-task-results.json` exactly.
+  matplotlib is added to the development requirements for it.
+
+**AI assistance**: Claude made the comparison and drew the charts at my request.
