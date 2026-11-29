@@ -32,6 +32,7 @@ day.
 | FR12 | Per-category score threshold and minimum loudness; loud speech only | `test_decision`: `test_category_threshold_overrides_the_global_one`, `test_loud_speech_triggers_its_intervention`, `test_quiet_speech_is_ignored`, `test_only_frames_that_are_both_confident_and_loud_count`, `test_gated_category_without_levels_is_skipped_with_a_warning`, `test_explanation_states_the_category_rule_including_loudness`; `test_audio`: `test_full_scale_sine_is_about_minus_3_dbfs`, `test_silence_has_the_floor_level`, `test_levels_follow_yamnet_frame_timing`, `test_frames_past_the_end_get_the_floor_level`; `test_predictions`: `test_levels_must_match_the_number_of_frames` | `test_loud_speech_gets_stronger_masking`, `test_quiet_speech_is_ignored`, `test_background_speech_below_the_speech_threshold_is_ignored` | Covered with a stand-in model; see note 4 |
 | FR13 | Optional trained detector for four categories; labels stay default | `test_detector`: `test_exported_detector_matches_scikit_learn`, `test_save_and_load_round_trip`, `test_detector_scores_are_added_as_named_columns_in_category_order`, `test_trained_mode_swaps_only_the_four_detector_categories`, `test_rule_engine_triggers_on_confident_detector_frames`, `test_training_frames_drop_quiet_target_frames_and_skip_other_when_closed`, `test_shipped_detector_file_is_valid`; `test_app_task`: all six | `test_labels_are_the_default_detection_method`, `test_trained_detector_drives_its_categories`, `test_trained_mode_ignores_yamnet_labels_for_its_categories`, `test_trained_mode_keeps_yamnet_labels_for_chewing`, `test_top_sounds_table_lists_only_yamnet_labels`, `test_trained_detector_mode_runs_with_the_real_models`† | Covered; accuracy in `evaluation.md`; see note 5 |
 | FR14 | Link each recommendation to a configured Spotify playlist | `test_playlists`: `test_every_intervention_has_a_spotify_playlist`, `test_a_link_that_is_not_a_spotify_playlist_is_rejected` (five bad links) | `test_recommendation_links_to_its_spotify_playlist` (all three interventions), `test_no_playlist_link_without_a_recommendation` | Covered; see note 6 |
+| FR15 | Prompt to switch when a recording needs a stronger intervention than the last one | `test_playlists`: `test_escalation_order_ranks_every_intervention_once`, `test_is_stronger_follows_the_escalation_order` (seven cases) | `test_more_disruptive_recording_prompts_a_switch`, `test_less_disruptive_recording_gets_no_prompt`, `test_no_prompt_after_a_recording_with_no_recommendation`, `test_changing_a_setting_does_not_compare_a_recording_with_itself` | Covered |
 
 ## Non-functional requirements
 
@@ -82,10 +83,12 @@ day.
 
 ## Showing that the tests can fail
 
-Ten deliberate faults were put into the code one at a time and reverted. Each
-was caught: removing the consent gate, saving the upload to disk, ignoring the
-sidebar settings, opening an outside network connection, importing Streamlit
-into the rule engine, hiding warnings, disabling the loudness gate (FR12),
-ignoring the detection-method switch (FR13), never showing the playlist link,
-and removing the check that a link is a Spotify playlist (FR14). Details are
-in the development log (2026-11-16, 2026-11-24 and 2026-11-29).
+Twelve deliberate faults were put into the code one at a time and reverted.
+Each was caught: removing the consent gate, saving the upload to disk,
+ignoring the sidebar settings, opening an outside network connection,
+importing Streamlit into the rule engine, hiding warnings, disabling the
+loudness gate (FR12), ignoring the detection-method switch (FR13), never
+showing the playlist link, removing the check that a link is a Spotify
+playlist (FR14), never showing the switch prompt, and comparing a re-analysed
+recording with itself (FR15). Details are in the development log (2026-11-16,
+2026-11-24 and 2026-11-29).

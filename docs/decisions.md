@@ -101,6 +101,46 @@ could not fix the underlying gap: YAMNet has no mouse-click label.
   typewriter keystrokes, fast typing may trigger both clicking and typing, and
   so the general focus profile.
 
+**Update (2026-11-24): evidence for and against D3.** A second evaluation
+measured the app's own task on ESC-50 (`evaluation.md`, "The app's own
+task"):
+
+- *Closed set* was **confirmed**: a frame detector trained only on the target
+  sounds fired on 98.1% of non-target clips.
+- *Clip versus frame* was **resolved**: a detector trained on frames, with an
+  "other" class, found 80% of target clips against 56% for the shipped labels,
+  with fewer false alarms (3.0% vs 4.7%).
+- Still standing: that detector has never heard talking or music, the
+  commonest room sounds; ESC-50 has no chewing or speech, so labels would still
+  be needed for those; its output is harder to explain; and it would put a
+  model trained on non-commercial data into the product.
+
+The case for keeping labels is therefore weaker than first argued. The
+decision is under review (my call): keep labels and present the trained
+detector as validated future work, or add it as an optional mode for the four
+categories it covers.
+
+**Resolved (2026-11-24, my decision): add the trained detector as an optional
+mode.** The sidebar offers "Detection method": YAMNet labels (the default) or
+the trained detector (experimental). In trained mode the detector judges
+clicking, typing, banging and alarms (a frame counts at probability 0.5 or
+more, in at least 4 frames); chewing and loud speech keep YAMNet's labels,
+because ESC-50 has no data for them. Labels stay the default because the
+detector has not been tested on talking or music. The app ships the exact
+model and rule that were cross-validated (80% detection, 3.0% false alarms),
+trained once on all 2,000 clips. The model is derived from ESC-50 (CC BY-NC
+3.0), so the product is non-commercial while it ships; the interface says so.
+
+**Update (2026-11-29): first test on my own recordings.** Five clips, each
+of one sound, recorded on my laptop (`evaluation.md`, "Test on my own
+recordings"). The detector did not fire on two clips of me talking, which had
+been the main unknown. But on two of the three sound clips it also triggered
+a wrong second category (clicking during knocking, typing during mouse
+clicks), so it recommended general focus audio. Labels gave the intended
+recommendation for all three, though they heard the mouse clicks as typing.
+This supports keeping labels as the default and the detector as an option.
+Five clips are too few to change the decision either way.
+
 ---
 
 ## D4: Count speech only when it is confident and loud (2026-11-16)
@@ -183,42 +223,47 @@ works without Premium; the user presses play. Automatic playback (route 2)
 remains future work, because it needs a registered Spotify app, sign-in and
 Premium and would take time away from the report before the deadline.
 
-**Update (2026-11-24): evidence for and against D3.** A second evaluation
-measured the app's own task on ESC-50 (`evaluation.md`, "The app's own
-task"):
+---
 
-- *Closed set* was **confirmed**: a frame detector trained only on the target
-  sounds fired on 98.1% of non-target clips.
-- *Clip versus frame* was **resolved**: a detector trained on frames, with an
-  "other" class, found 80% of target clips against 56% for the shipped labels,
-  with fewer false alarms (3.0% vs 4.7%).
-- Still standing: that detector has never heard talking or music, the
-  commonest room sounds; ESC-50 has no chewing or speech, so labels would still
-  be needed for those; its output is harder to explain; and it would put a
-  model trained on non-commercial data into the product.
+## D6: Compare each recording with the one before it (2026-11-29)
 
-The case for keeping labels is therefore weaker than first argued. The
-decision is under review (my call): keep labels and present the trained
-detector as validated future work, or add it as an optional mode for the four
-categories it covers.
+**Context.** I want the app to open the recommended playlist by itself once a
+recording breaches the threshold, and later, when the sound gets more
+disruptive, to ask whether to switch to the stronger recommendation.
 
-**Resolved (2026-11-24, my decision): add the trained detector as an optional
-mode.** The sidebar offers "Detection method": YAMNet labels (the default) or
-the trained detector (experimental). In trained mode the detector judges
-clicking, typing, banging and alarms (a frame counts at probability 0.5 or
-more, in at least 4 frames); chewing and loud speech keep YAMNet's labels,
-because ESC-50 has no data for them. Labels stay the default because the
-detector has not been tested on talking or music. The app ships the exact
-model and rule that were cross-validated (80% detection, 3.0% false alarms),
-trained once on all 2,000 clips. The model is derived from ESC-50 (CC BY-NC
-3.0), so the product is non-commercial while it ships; the interface says so.
+**Findings.**
+- A web page cannot open a new tab or start audio without a click: browsers
+  block both. Spotify's in-page player plays full tracks only when the
+  listener is signed in to Spotify in that browser and the page grants a
+  permission that Streamlit's components do not set; otherwise it plays
+  30-second previews. Only Spotify's Web API (D5, route 2) can start
+  playback without a click.
+- Listening continuously would need a live audio stream to the server, a
+  large change that would also record everyone nearby the whole time (compare
+  the consent problem with my first recordings on 25 November).
 
-**Update (2026-11-29): first test on my own recordings.** Five clips, each
-of one sound, recorded on my laptop (`evaluation.md`, "Test on my own
-recordings"). The detector did not fire on two clips of me talking, which had
-been the main unknown. But on two of the three sound clips it also triggered
-a wrong second category (clicking during knocking, typing during mouse
-clicks), so it recommended general focus audio. Labels gave the intended
-recommendation for all three, though they heard the mouse clicks as typing.
-This supports keeping labels as the default and the detector as an option.
-Five clips are too few to change the decision either way.
+**Decision (mine).** Recordings stay started and stopped by the user. For each
+recording, the app keeps only its id and recommended intervention in the
+browser session's memory, never its audio, until the page is closed or
+reloaded. When a recording needs a stronger intervention than the recording
+before it, the results say so and the playlist button becomes "Switch to ...
+in Spotify". Strength runs from gentle instrumental to stronger masking to
+general focus (several sounds at once); a recording with no intervention is
+weakest. There is no prompt for the first recording, after a recording with
+no intervention (the normal recommendation already offers its playlist), for
+an equal or weaker one, or when a settings change re-analyses the same
+recording.
+
+**Alternatives.**
+- Starting and switching playback automatically through Spotify's Web API
+  (D5, route 2): what I asked for, but it needs a registered Spotify app,
+  sign-in and Premium. Future work.
+- Judging "more disruptive" by loudness or frame counts: more sensitive, but
+  it could prompt a switch to the same playlist. The order of interventions is
+  simpler to explain.
+
+**Consequences.** D1 still holds: recurrence is counted within each clip, and
+this only compares the recommendations of whole recordings. NFR1 still holds
+because no audio is kept; the notice now says that recommendations are
+remembered until the page is closed or reloaded. The order of strength is a
+judgement, not a measurement.

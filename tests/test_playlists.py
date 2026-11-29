@@ -1,8 +1,16 @@
-"""Spotify playlist links for each intervention (FR14)."""
+"""Spotify playlist links for each intervention (FR14) and which intervention is
+stronger, for the prompt to switch playlist (FR15)."""
 
 import pytest
 
-from sensoryaware.config import DEFAULT_CONFIG, PLAYLISTS, SPOTIFY_PLAYLIST_PREFIX, Playlist
+from sensoryaware.config import (
+    DEFAULT_CONFIG,
+    ESCALATION_ORDER,
+    PLAYLISTS,
+    SPOTIFY_PLAYLIST_PREFIX,
+    Playlist,
+    is_stronger,
+)
 
 
 def test_every_intervention_has_a_spotify_playlist():
@@ -25,3 +33,23 @@ def test_every_intervention_has_a_spotify_playlist():
 def test_a_link_that_is_not_a_spotify_playlist_is_rejected(url):
     with pytest.raises(ValueError):
         Playlist("Bad", url)
+
+
+def test_escalation_order_ranks_every_intervention_once():
+    assert sorted(ESCALATION_ORDER) == sorted(i.id for i in DEFAULT_CONFIG.interventions)
+
+
+@pytest.mark.parametrize(
+    "intervention, than, expected",
+    [
+        ("stronger_masking", "gentle_instrumental", True),
+        ("general_focus", "stronger_masking", True),
+        ("gentle_instrumental", None, True),
+        ("gentle_instrumental", "stronger_masking", False),
+        ("stronger_masking", "stronger_masking", False),
+        (None, "gentle_instrumental", False),
+        (None, None, False),
+    ],
+)
+def test_is_stronger_follows_the_escalation_order(intervention, than, expected):
+    assert is_stronger(intervention, than) is expected

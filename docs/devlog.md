@@ -725,3 +725,39 @@ the report draft at my request.
 
 **AI assistance**: Claude chose and checked the playlists, wrote the code and
 tests, ran the checks and updated the docs and figures at my request.
+
+---
+
+## 2026-11-29: Prompt to switch when things get more disruptive (FR15)
+
+**Done**
+- I asked for the playlist to open by itself once the threshold is breached,
+  and for a prompt when later sound gets more disruptive. Browsers block
+  pages from opening tabs or starting audio without a click (see the previous
+  entry), so I chose the prompt version now and automatic playback later
+  (decision D6).
+- The app now remembers each recording's recommended intervention, never its
+  audio, until the page is closed or reloaded. When a recording needs a
+  stronger intervention than the one before it (gentle instrumental, then
+  stronger masking, then general focus), the results say "More disruptive
+  than your last recording" and the button becomes "Switch to ... in
+  Spotify". A settings change on the same recording does not count as a new
+  recording. The privacy notice now says what is remembered.
+- US8 and FR15 (Could) added; D6 recorded in `decisions.md`, whose D3
+  updates were also moved back under D3 (they had ended up under D5).
+- Tests: eight unit tests and four system tests; all 123 fast tests pass.
+  Mutation checks: hiding the prompt, and comparing a re-analysed recording
+  with itself, were both caught (twelve caught faults in all).
+- Checked in the running app with Edge: a typing clip then a door-knock clip
+  (ESC-50 1-26188-A-30) shows the prompt and the Brown Noise link, with no
+  errors (`docs/figures/app-switch-prompt.png`). Updated the sequence diagram
+  and retook the consent and results screenshots, which show the notice.
+- The detector's help text and caption no longer say it is untested on
+  talking: it has been tried on a few real recordings, never on music.
+
+**Still open**
+- Update the report draft for FR14 and FR15 once app changes are finished.
+  The new images are uploaded to the doc but not yet placed.
+
+**AI assistance**: Claude explained the browser limits, wrote the code, tests
+and docs, ran the checks and retook the screenshots at my request.

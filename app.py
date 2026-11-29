@@ -10,7 +10,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 from sensoryaware.audio import AudioLoadError, frame_levels_db, load_audio  # noqa: E402
-from sensoryaware.config import DEFAULT_CONFIG, PLAYLISTS  # noqa: E402
+from sensoryaware.config import DEFAULT_CONFIG, PLAYLISTS, is_stronger  # noqa: E402
 from sensoryaware.decision import decide  # noqa: E402
 from sensoryaware.detector import (  # noqa: E402
     FrameDetector,
@@ -40,10 +40,10 @@ def build_config():
         [LABELS, TRAINED],
         help="YAMNet labels: named sound labels from Google's pretrained model. "
         "Trained detector: a model trained for this app on the ESC-50 dataset; it "
-        "finds clicks far more often but has not been tested on everyday talking "
-        "or music. It covers clicking, typing, banging and alarms; chewing and "
-        "loud speech always use YAMNet labels. ESC-50 is licensed for "
-        "non-commercial use only.",
+        "finds clicks far more often but has been tried on only a few real "
+        "recordings, and never on music. It covers clicking, typing, banging and "
+        "alarms; chewing and loud speech always use YAMNet labels. ESC-50 is "
+        "licensed for non-commercial use only.",
     )
     base = use_trained_detector(DEFAULT_CONFIG) if method == TRAINED else DEFAULT_CONFIG
     by_name = {category.name: category for category in base.categories}
@@ -95,13 +95,39 @@ def build_config():
     return config, method == TRAINED
 
 
-def show_decision(decision):
+def previous_recommendation(recording_id, intervention_id):
+    """Remember this recording's recommended intervention for the browser session
+    and return the one recommended for the recording before it (FR15).
+
+    Only a recording's id and its intervention id are kept, never its audio.
+    Analysing the same recording again after a settings change replaces its
+    entry, so a recording is never compared with itself.
+    """
+    history = st.session_state.setdefault("recommendations", [])
+    if history and history[-1][0] == recording_id:
+        history[-1] = (recording_id, intervention_id)
+    else:
+        history.append((recording_id, intervention_id))
+    return history[-2][1] if len(history) > 1 else None
+
+
+def show_decision(decision, stronger_than=None):
+    """Show the decision. `stronger_than` is the previous recording's intervention
+    when this recording needs a stronger one, which turns the link into a prompt."""
     st.subheader("Recommendation")
     if decision.intervention:
         st.success(f"**{decision.intervention.name}**: {decision.intervention.description}")
+        if stronger_than:
+            before = config.intervention(stronger_than).name
+            st.info(
+                "**More disruptive than your last recording.** That one called for "
+                f"{before.lower()}; this one calls for {decision.intervention.name.lower()}. "
+                "Switch playlist?"
+            )
         playlist = PLAYLISTS.get(decision.intervention.id)
         if playlist:
-            st.link_button(f"Open {playlist.name} in Spotify", playlist.url, icon="🎧")
+            verb = "Switch to" if stronger_than else "Open"
+            st.link_button(f"{verb} {playlist.name} in Spotify", playlist.url, icon="🎧")
             st.caption(
                 "A suggested playlist. It opens in Spotify in a new tab; this app sends "
                 "nothing to Spotify, and you choose whether to play it."
@@ -141,7 +167,9 @@ st.info(
     "**How your audio is handled.** Your recording or file is sent to the server "
     "running this app, which is a third-party cloud service if you opened a hosted "
     "link. It is analysed there and is not saved by this app or sent to any other "
-    "service."
+    "service. Until you close or reload the page, the app remembers each "
+    "recording's recommendation, not its audio, so it can tell you when things "
+    "get more disruptive."
 )
 
 config, use_detector = build_config()
@@ -207,10 +235,13 @@ st.table(
 )
 st.caption("YAMNet's scores are model confidence values, not probabilities.")
 
-show_decision(decide(predictions, config))
+decision = decide(predictions, config)
+current = decision.intervention.id if decision.intervention else None
+previous = previous_recommendation(uploaded.file_id, current)
+show_decision(decision, previous if previous and is_stronger(current, previous) else None)
 if use_detector:
     st.caption(
         "Clicking, typing, banging and alarms were judged by the trained detector: "
-        "a frame counts when its probability is 0.5 or more. It is experimental and "
-        "has not been tested on everyday talking or music."
+        "a frame counts when its probability is 0.5 or more. It is experimental: it "
+        "has been tried on only a few real recordings, and never on music."
     )

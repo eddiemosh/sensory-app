@@ -44,7 +44,9 @@ config binds to all network addresses so that hosting works.
 
 Each recommendation links to a Spotify playlist. To use your own, change
 `PLAYLISTS` in `src/sensoryaware/config.py`; only
-`https://open.spotify.com/playlist/...` links are accepted.
+`https://open.spotify.com/playlist/...` links are accepted. If a later
+recording needs a stronger intervention than the one before it, the app says
+so and offers the stronger playlist.
 
 To print the top five classes for one file:
 

@@ -104,8 +104,9 @@
     <text x="346" y="552">11. four probability columns added to the scores</text>
     <text x="336" y="599" font-family="Consolas, monospace" fill="#475569">12. decide(predictions, config)</text>
     <text x="346" y="632">13. Decision: intervention, explanation, evidence, warnings</text>
-    <text x="96" y="652">14. top five sounds,</text>
-    <text x="96" y="667">recommendation, evidence</text>
+    <text x="96" y="637">14. top five sounds,</text>
+    <text x="96" y="652">recommendation, playlist link,</text>
+    <text x="96" y="667">evidence; switch prompt (FR15)</text>
   </g>
 
   <text x="15" y="732" font-size="12" fill="#475569">Changing a setting in the sidebar reruns steps 4 to 14 on the same clip. YAMNet and the trained detector are loaded once per server and cached; no step writes audio to disk.</text>

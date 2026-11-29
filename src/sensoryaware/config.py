@@ -54,6 +54,21 @@ PLAYLISTS = {
     GENERAL_FOCUS.id: Playlist("Deep Focus", SPOTIFY_PLAYLIST_PREFIX + "37i9dQZF1DWZeKCadgRdKQ"),
 }
 
+# Interventions from weakest to strongest (FR15, decision D6). A recording that
+# needs a stronger intervention than the recording before it gets a prompt to
+# switch playlist. General focus is strongest because it means several
+# distracting sounds at once. The order is a judgement, not a measurement.
+ESCALATION_ORDER = (GENTLE_INSTRUMENTAL.id, STRONGER_MASKING.id, GENERAL_FOCUS.id)
+
+
+def is_stronger(intervention_id: str | None, than_id: str | None) -> bool:
+    """Whether one intervention is stronger than another; None means no intervention."""
+
+    def strength(i):
+        return 0 if i is None else ESCALATION_ORDER.index(i) + 1
+
+    return strength(intervention_id) > strength(than_id)
+
 DEFAULT_CONFIG = EngineConfig(
     categories=(
         SoundCategory(

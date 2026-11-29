@@ -14,12 +14,12 @@ module. Data flows left to right and the decision comes back to the interface.
 
 | Module | Responsibility | Depends on | Requirements |
 | --- | --- | --- | --- |
-| `app.py` | Streamlit interface: notice, consent gate, settings, input, results, playlist link | Streamlit and the modules below | FR1, FR4, FR5, FR14, NFR4, NFR6 |
+| `app.py` | Streamlit interface: notice, consent gate, settings, input, results, playlist link, switch prompt | Streamlit and the modules below | FR1, FR4, FR5, FR14, FR15, NFR4, NFR6 |
 | `audio.py` | Decode an upload or recording, convert to 16 kHz mono, reject bad input; measure each frame's loudness | soundfile, SciPy | FR1, FR2, FR12 |
 | `model.py` | Run YAMNet: per-frame scores for 521 labels, and embeddings | TensorFlow, TensorFlow Hub | FR3, NFR3 |
 | `predictions.py` | Hold the frames × labels score table; rank the top labels | NumPy | FR4 |
 | `decision.py` | Apply the rules; produce intervention, explanation, evidence | NumPy only | FR6–FR12, NFR2, NFR5 |
-| `config.py` | Default categories, labels, interventions and thresholds; the Spotify playlist for each intervention | `decision.py` | FR5, FR14 |
+| `config.py` | Default categories, labels, interventions and thresholds; the Spotify playlist for each intervention, and their order of strength | `decision.py` | FR5, FR14, FR15 |
 | `detector.py` | Optional trained frame detector: loads `models/frame_detector.npz`, adds its probabilities to the frame scores, switches four categories to them | NumPy (scikit-learn only to train) | FR13 |
 | `evaluation.py` | Offline ESC-50 comparison (not used by the app) | scikit-learn | ML investigation |
 
@@ -98,6 +98,20 @@ against scikit-learn's own predictions when it is written.
 Labels that YAMNet does not have are reported as warnings and ignored (FR11).
 The defaults are provisional; see the evaluation's limitations.
 
+### Comparing recordings (FR15, decision D6)
+
+The app remembers each recording's recommended intervention, never its audio,
+until the page is closed or reloaded. When a recording needs a stronger
+intervention than the one before it, the results say so and the playlist
+button becomes "Switch to ... in Spotify". Strength runs from gentle
+instrumental to stronger masking to general focus (`ESCALATION_ORDER` in
+`config.py`). A settings change that re-analyses the same recording replaces
+its result rather than adding one, so a recording is never compared with
+itself. Browsers do not let a page open a playlist or start audio without a
+click, so the switch stays one click (D6).
+
+![The prompt after a typing clip and then a door-knock clip](../figures/app-switch-prompt.png)
+
 ## Sequence: analysing one clip
 
 ![Sequence diagram for analysing one clip](sequence.svg)
@@ -124,7 +138,9 @@ The interface is a single page that reveals itself in three states:
 3. **Results.** The recording can be played back, then come the top five
    sounds (FR4), the recommendation (FR7–FR9) with a link to its Spotify
    playlist (FR14), the explanation and a per-category evidence table (FR10),
-   and any warnings (FR11).
+   and any warnings (FR11). When a recording needs a stronger intervention
+   than the one before it, a prompt to switch playlist appears above the link
+   (FR15); the wireframes show a first recording, so they do not include it.
 
 The settings sidebar is visible in every state, and changing a setting re-runs
 the analysis immediately (FR5).

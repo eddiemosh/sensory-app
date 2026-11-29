@@ -217,6 +217,55 @@ def test_no_playlist_link_without_a_recommendation(app):
     assert len(app.link_button) == 0
 
 
+# --- Prompt when a recording is more disruptive than the last (FR15) ---------
+
+PROMPT = "More disruptive than your last recording"
+
+
+def test_more_disruptive_recording_prompts_a_switch(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    upload(consent(app), name="first.wav")
+    assert PROMPT not in recommendation(app)
+    assert app.link_button[0].value == "Open Peaceful Piano in Spotify"
+    FakeClassifier.frames_by_label = {"Alarm": [1, 2, 3, 4, 5, 6]}
+    upload(app, name="second.wav")
+    assert PROMPT in recommendation(app)
+    assert "gentle instrumental audio; this one calls for stronger masking audio" in (
+        recommendation(app)
+    )
+    assert app.link_button[0].value == "Switch to Brown Noise in Spotify"
+    assert app.link_button[0].proto.url == PLAYLISTS["stronger_masking"].url
+
+
+def test_less_disruptive_recording_gets_no_prompt(app):
+    FakeClassifier.frames_by_label = {"Alarm": [1, 2, 3, 4, 5, 6]}
+    upload(consent(app), name="first.wav")
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    upload(app, name="second.wav")
+    assert PROMPT not in recommendation(app)
+    assert app.link_button[0].value == "Open Peaceful Piano in Spotify"
+
+
+def test_no_prompt_after_a_recording_with_no_recommendation(app):
+    FakeClassifier.frames_by_label = {"Bang": [3, 4]}
+    upload(consent(app), name="first.wav")
+    FakeClassifier.frames_by_label = {"Alarm": [1, 2, 3, 4, 5, 6]}
+    upload(app, name="second.wav")
+    assert PROMPT not in recommendation(app)
+    assert app.link_button[0].value == "Open Brown Noise in Spotify"
+
+
+def test_changing_a_setting_does_not_compare_a_recording_with_itself(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8], "Bang": [1, 3, 5]}
+    upload(consent(app))
+    assert "Gentle instrumental audio" in recommendation(app)
+    frames_slider = next(s for s in app.slider if s.label == "Minimum frames detected")
+    frames_slider.set_value(3).run()
+    assert "General focus audio" in recommendation(app)
+    assert PROMPT not in recommendation(app)
+    assert app.link_button[0].value == "Open Deep Focus in Spotify"
+
+
 def test_explanation_is_shown_with_the_decision(app):
     FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
     upload(consent(app))
