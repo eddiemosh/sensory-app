@@ -662,6 +662,11 @@ problem, deleted the copies at my request and checked the recorder set-up.
   does, and writes both to `docs/evaluation/real-recordings.md`.
 - Wrote up the results in `evaluation.md` ("Test on my own recordings") and
   added an update to D3 in `decisions.md`.
+- Added the results to the report draft: a paragraph and a table in 6.4, an
+  updated limitation in 6.5, the decision in 3.4, future work in 7 and a row
+  in the AI declaration. Exported to `report/Earitation-report-draft-v3.docx`
+  (not committed; v2 was open in Word). The prose in sections 1 to 7 is now
+  about 3,020 words, about 3,130 with my reflection.
 
 **Findings**
 - Labels gave the intended recommendation for all three sound clips,
@@ -675,7 +680,7 @@ problem, deleted the copies at my request and checked the recorder set-up.
 **Still open**
 - No loud-speech clip, so the -20 dBFS level is still untested on this
   microphone.
-- Add the results to section 6 of the report.
 
 **AI assistance**: Claude converted the clips, extended the script to run
-both modes, ran the analysis and drafted the write-up.
+both modes, ran the analysis, drafted the write-up and added the results to
+the report draft at my request.
