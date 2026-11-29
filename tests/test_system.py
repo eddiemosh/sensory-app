@@ -492,3 +492,116 @@ def test_analysis_writes_no_files(app, monkeypatch):
     monkeypatch.undo()
     assert "Gentle instrumental audio" in recommendation(app)
     assert written == []
+
+
+# --- Sound over time and Your session ----------------------------------------
+
+
+def expanders(at):
+    return {e.label: e for e in at.expander}
+
+
+def charts(element):
+    """The Altair charts inside an element, each as (alt text, its data tables)."""
+    from streamlit.dataframe_util import convert_arrow_bytes_to_pandas_df
+
+    return [
+        (c.proto.alt, [convert_arrow_bytes_to_pandas_df(d.data.data) for d in c.proto.datasets])
+        for c in element.get("vega_lite_chart")
+    ]
+
+
+def analysed(at):
+    return next(m for m in at.metric if m.label == "Recordings and live periods analysed").value
+
+
+def test_results_offer_sound_over_time_then_your_session_closed(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    upload(consent(app))
+    assert not app.exception
+    assert list(expanders(app)) == ["Sound over time", "Your session"]
+    assert not any(e.proto.expanded for e in app.expander)
+
+
+def test_sound_over_time_charts_scores_and_loudness(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    upload(consent(app))
+    (score_alt, score_data), (level_alt, level_data) = charts(expanders(app)["Sound over time"])
+    assert "score" in score_alt and "loudness" in level_alt
+    frames = next(d for d in score_data if "category" in d)
+    typing = frames[frames["category"] == "Typing"]
+    assert len(typing) == NUM_FRAMES
+    assert typing["counted"].sum() == 5
+    assert typing["seconds"].max() == pytest.approx((NUM_FRAMES - 1) * 0.48)
+    thresholds = next(d for d in score_data if "label" in d)
+    assert thresholds["label"].tolist() == ["Threshold 0.20", "Loud speech threshold 0.60"]
+    levels = next(d for d in level_data if "seconds" in d)
+    assert len(levels) == NUM_FRAMES
+    minimum = next(d for d in level_data if "label" in d)
+    assert minimum["label"].tolist() == ["Loud speech minimum -20 dBFS"]
+
+
+def test_sound_over_time_follows_the_trained_detector(app):
+    FakeDetector.frames_by_category = {"clicking": [0, 2, 4, 6, 8]}
+    use_trained_detector(consent(app))
+    upload(app)
+    (_, score_data), _ = charts(expanders(app)["Sound over time"])
+    frames = next(d for d in score_data if "category" in d)
+    clicking = frames[frames["category"] == "Clicking and ticking"]
+    assert clicking["counted"].sum() == 5
+    assert clicking["threshold"].unique().tolist() == [0.5]
+
+
+def test_sound_over_time_without_categories_says_so(app):
+    upload(consent(app))
+    app.multiselect[0].set_value([]).run()
+    assert not app.exception
+    captions = " ".join(c.value for c in expanders(app)["Sound over time"].caption)
+    assert "No sound categories are selected" in captions
+
+
+def test_your_session_counts_each_recording_once(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    upload(consent(app), name="first.wav")
+    assert analysed(app) == "1"
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8], "Alarm": [1, 3, 5, 7]}
+    upload(app, name="second.wav")
+    assert analysed(app) == "2"
+    frames_slider = next(s for s in app.slider if s.label == "Minimum frames detected")
+    frames_slider.set_value(5).run()  # re-analyses second.wav: Alarm no longer counts
+    assert analysed(app) == "2"
+    session = expanders(app)["Your session"]
+    recommendations, sounds = (t.value for t in session.table)
+    assert recommendations.to_dict("records") == [
+        {"Recommendation": "Gentle instrumental audio", "Times": 2}
+    ]
+    assert sounds.values.tolist() == [["Typing", 2]]
+    [(_, [history])] = charts(session)
+    assert history["strength"].tolist() == [1, 1]
+
+
+def test_your_session_charts_strength_in_order(app):
+    FakeClassifier.frames_by_label = {"Bang": [3, 4]}
+    upload(consent(app), name="first.wav")
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    upload(app, name="second.wav")
+    FakeClassifier.frames_by_label = {"Typing": [0, 1, 2, 3], "Bang": [5, 6, 7, 8]}
+    upload(app, name="third.wav")
+    [(alt_text, [history])] = charts(expanders(app)["Your session"])
+    assert "strength" in alt_text
+    assert history["strength"].tolist() == [0, 1, 3]
+    assert history["recommendation"].tolist() == [
+        "No intervention", "Gentle instrumental audio", "General focus audio"
+    ]
+    assert history["sounds"].tolist() == ["None", "Typing", "Typing, Banging and knocking"]
+
+
+def test_your_session_counts_live_periods(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    listen_live(app)
+    FakeListener.piece = live_piece(1)
+    app.run()
+    FakeListener.piece = live_piece(2)
+    app.run()
+    assert not app.exception
+    assert analysed(app) == "2"
