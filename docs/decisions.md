@@ -311,3 +311,40 @@ seconds of audio is sent and handled the same way while it keeps listening.
 Recording other people still needs their consent. The browser recorder
 cannot run in Streamlit's test harness, so the system tests use a stand-in
 and the recorder was checked by hand (`traceability.md`, note 7).
+
+---
+
+## D8: Open Spotify for the first live recommendation (2026-11-29)
+
+**Context.** I want a setting that opens Spotify by itself for the first
+recommendation, without a click.
+
+**Findings.**
+- Browsers open a new tab only straight after a click (pop-up blocking). The
+  first live recommendation comes at least 10 seconds after Start listening,
+  too late to count as part of that click.
+- A tab opened during the click can be sent to another address later.
+- On a fresh server YAMNet takes about 9 seconds to load. A new live period
+  interrupts a run that is still loading it, so the first period could be
+  lost.
+
+**Decision (mine).** A toggle, "Open Spotify automatically for the first
+recommendation", off by default and only in live mode. With it on, Start
+listening opens a waiting tab; when the first recommendation of that
+listening session comes up, the app passes its playlist to the recorder,
+which sends the waiting tab there. Later recommendations only prompt (FR15).
+If nothing was recommended, Stop listening closes the tab. Spotify still
+needs the user to press play. In live mode the app loads YAMNet as soon as the
+option is chosen, so the first period is not lost.
+
+**Alternatives.**
+- Opening the tab when the recommendation arrives: blocked by pop-up blockers.
+- Starting playback through Spotify's Web API (D5, route 2): would also press
+  play, but needs a registered Spotify app, sign-in and Premium. Future work.
+- Uploads and "Record with microphone": the click that starts them happens in
+  Streamlit's own widgets, so the app cannot open a tab during it. Not
+  offered there.
+
+**Consequences.** The app still sends nothing to Spotify; the user's browser
+opens the playlist. The tab opens at the start even if nothing is ever
+recommended, and is closed again at Stop listening in that case.

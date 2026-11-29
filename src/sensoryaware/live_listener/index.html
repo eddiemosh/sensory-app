@@ -30,13 +30,26 @@
   const status = document.getElementById("status");
   let seconds = 10, ctx = null, stream = null, proc = null, timer = null;
   let buffers = [], count = 0, seq = 0, session = "";
+  // Auto-open (FR17): browsers allow a new tab only straight after a click, so
+  // the tab is opened on Start listening and sent to the playlist once the app
+  // has the first recommendation for this listening session.
+  let autoOpen = false, waiting = null, opened = false, note = "";
 
   window.addEventListener("message", (event) => {
     const data = event.data || {};
-    if (data.type === "streamlit:render" && data.args && data.args.seconds) {
-      seconds = Number(data.args.seconds);
-    }
+    if (data.type !== "streamlit:render" || !data.args) return;
+    const args = data.args;
+    if (args.seconds) seconds = Number(args.seconds);
+    autoOpen = Boolean(args.auto_open);
+    if (args.open_url && args.open_for === session) openPlaylist(String(args.open_url));
   });
+
+  function openPlaylist(url) {
+    if (opened || !waiting || waiting.closed) return;
+    waiting.location.href = url;
+    opened = true;
+    note = " Opened the first recommended playlist in a new tab.";
+  }
 
   function encodeWav(samples, rate) {
     const buffer = new ArrayBuffer(44 + samples.length * 2);
@@ -79,16 +92,35 @@
     if (count >= need) send(takeSamples(need), ctx.sampleRate);
     const left = Math.max(1, Math.ceil((need - count) / ctx.sampleRate));
     status.textContent = `Listening. Next result in ${left} s` +
-      (seq ? `; ${seq} period${seq > 1 ? "s" : ""} analysed so far.` : ".");
+      (seq ? `; ${seq} period${seq > 1 ? "s" : ""} analysed so far.` : ".") + note;
+  }
+
+  function openWaitingTab() {
+    opened = false;
+    note = "";
+    waiting = autoOpen ? window.open("", "_blank") : null;
+    if (autoOpen && !waiting) {
+      note = " The browser blocked the Spotify tab: allow pop-ups for this page.";
+    } else if (waiting) {
+      waiting.document.title = "Earitation: waiting for a recommendation";
+      waiting.document.body.innerHTML =
+        '<p style="font-family: sans-serif; padding: 2em; max-width: 40em">' +
+        "Earitation will open the first recommended Spotify playlist here, " +
+        "about " + seconds + " seconds after listening starts. You can switch " +
+        "back to the app.</p>";
+    }
   }
 
   async function start() {
+    openWaitingTab(); // must run in the click itself, before any await
     try {
       // Raw sound: the browser's call clean-up would soften clicks and knocks.
       stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
     } catch (error) {
+      if (waiting && !waiting.closed) waiting.close();
+      waiting = null;
       status.textContent = "The microphone is blocked. Allow it for this page to listen live.";
       return;
     }
@@ -112,6 +144,8 @@
 
   function stop() {
     clearInterval(timer);
+    if (waiting && !opened && !waiting.closed) waiting.close(); // nothing was recommended
+    waiting = null;
     if (stream) stream.getTracks().forEach((t) => t.stop());
     if (ctx) ctx.close();
     stream = ctx = proc = null; buffers = []; count = 0;

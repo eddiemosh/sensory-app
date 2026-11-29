@@ -16,6 +16,13 @@ _listener = components.declare_component(
 )
 
 
-def listen(key: str):
-    """Show Start/Stop listening; return the latest piece the browser sent, or None."""
-    return _listener(seconds=LIVE_SECONDS, key=key, default=None)
+def listen(key: str, auto_open: bool = False, open_for: str | None = None,
+           open_url: str | None = None):
+    """Show Start/Stop listening; return the latest piece the browser sent, or None.
+
+    With `auto_open`, the browser opens a waiting tab when listening starts, and
+    sends it to `open_url` once that is set for listening session `open_for`
+    (FR17).
+    """
+    return _listener(seconds=LIVE_SECONDS, auto_open=auto_open, open_for=open_for,
+                     open_url=open_url, key=key, default=None)

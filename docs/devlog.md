@@ -803,3 +803,34 @@ and docs, ran the checks and retook the screenshots at my request.
 **AI assistance**: Claude designed and wrote the live listener, its tests and
 the end-to-end check, and a Claude subagent drafted the documentation, at my
 request.
+
+---
+
+## 2026-11-29: Open Spotify for the first live recommendation (FR17)
+
+**Done**
+- A toggle in live mode, "Open Spotify automatically for the first
+  recommendation", off by default. Browsers allow a new tab only straight
+  after a click, so Start listening opens a waiting tab; when the first
+  recommendation of that listening session comes up, the app passes its
+  playlist to the recorder, which sends the tab there. Later recommendations
+  only prompt (FR15). Stop listening closes the tab if nothing was
+  recommended. Spotify still needs me to press play.
+- US10, FR17 and decision D8 added, with the docs and README.
+- Tests: four system tests (the stand-in listener now records what the app
+  passes it); all 138 fast tests pass. Mutation checks: never sending the
+  first recommendation, and re-opening Spotify for every new one, were both
+  caught (sixteen in all).
+- End to end in Edge with the fake microphone (typing then knocking) and
+  Spotify's pages intercepted: the waiting tab opened on Start listening,
+  went to Peaceful Piano after the first period and stayed there when the
+  knocking period brought the switch prompt; no browser errors.
+
+**Problem**
+- On a fresh server the first run went to Brown Noise instead. YAMNet takes
+  about 9 seconds to load, and the second period arrived while the first
+  was still loading; Streamlit abandons a run when new input arrives, so
+  period 1 was lost. Live mode now loads YAMNet as soon as it is chosen.
+
+**AI assistance**: Claude designed and wrote the toggle, the waiting-tab
+approach, its tests and docs, and ran the browser check, at my request.

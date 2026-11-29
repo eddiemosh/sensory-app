@@ -34,6 +34,7 @@ day.
 | FR14 | Link each recommendation to a configured Spotify playlist | `test_playlists`: `test_every_intervention_has_a_spotify_playlist`, `test_a_link_that_is_not_a_spotify_playlist_is_rejected` (five bad links) | `test_recommendation_links_to_its_spotify_playlist` (all three interventions), `test_no_playlist_link_without_a_recommendation` | Covered; see note 6 |
 | FR15 | Prompt to switch when a recording needs a stronger intervention than the last one | `test_playlists`: `test_escalation_order_ranks_every_intervention_once`, `test_is_stronger_follows_the_escalation_order` (seven cases) | `test_more_disruptive_recording_prompts_a_switch`, `test_less_disruptive_recording_gets_no_prompt`, `test_no_prompt_after_a_recording_with_no_recommendation`, `test_changing_a_setting_does_not_compare_a_recording_with_itself` | Covered |
 | FR16 | Analyse each 10 seconds while listening live; compare with the previous 10 seconds; keep no audio | `test_live`: `test_piece_gives_id_number_and_wav_bytes`, `test_malformed_pieces_are_rejected` (five cases), `test_oversized_piece_is_rejected` | `test_live_mode_shows_nothing_until_listening_starts`, `test_live_piece_is_analysed_while_listening`, `test_more_disruptive_period_prompts_a_switch_while_listening`, `test_bad_live_piece_shows_an_error_and_no_results` | Covered; see note 7 |
+| FR17 | Auto-open: a tab opened at Start listening goes to the first live recommendation's playlist; later ones only prompt | | `test_auto_open_is_off_by_default_and_sends_no_playlist`, `test_first_recommendation_is_sent_to_the_waiting_tab`, `test_later_recommendations_do_not_reopen_spotify`, `test_a_new_listening_session_opens_its_own_first_recommendation` | Covered; see note 8 |
 
 ## Non-functional requirements
 
@@ -80,6 +81,12 @@ day.
    checked end to end on 2026-11-29 in Edge, with a fake microphone fed from
    a WAV file (typing, then knocking). That check was by hand, not an
    automated test in CI.
+8. **FR17, opening the tab.** The system tests check what the app passes to
+   the browser recorder, not the browser itself. That the tab opens at Start
+   listening and then goes to the first recommendation's playlist, and does
+   not change for later ones, was checked on 2026-11-29 in Edge with a fake
+   microphone and Spotify's pages intercepted. Pop-up blockers can still stop
+   the tab; the recorder then says so.
 
 ## Supporting tests not tied to one requirement
 
@@ -90,7 +97,7 @@ day.
 
 ## Showing that the tests can fail
 
-Fourteen deliberate faults were put into the code one at a time and reverted.
+Sixteen deliberate faults were put into the code one at a time and reverted.
 Each was caught: removing the consent gate, saving the upload to disk,
 ignoring the sidebar settings, opening an outside network connection,
 importing Streamlit into the rule engine, hiding warnings, disabling the
@@ -98,5 +105,7 @@ loudness gate (FR12), ignoring the detection-method switch (FR13), never
 showing the playlist link, removing the check that a link is a Spotify
 playlist (FR14), never showing the switch prompt, comparing a re-analysed
 recording with itself (FR15), treating every live period as the same
-recording, and ignoring the live pieces (FR16). Details are in the
+recording, ignoring the live pieces (FR16), never sending the first
+recommendation to the waiting tab, and re-opening Spotify for every new
+recommendation (FR17). Details are in the
 development log (2026-11-16, 2026-11-24 and 2026-11-29).

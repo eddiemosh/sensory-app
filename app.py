@@ -192,7 +192,27 @@ if source == LIVE:
         "it heard and updates the recommendation, while it keeps listening. Avoid "
         "capturing other people without their consent."
     )
-    piece = live_component.listen(key="live")
+    auto_open = st.toggle(
+        "Open Spotify automatically for the first recommendation",
+        help="When you press Start listening, a new tab opens and waits. As soon as "
+        "a recommendation comes up, the tab goes to its Spotify playlist; you still "
+        "press play. Later changes only prompt you. Browsers only allow new tabs "
+        "straight after a click, which is why the tab opens at the start.",
+    )
+    target = st.session_state.get("auto_open_target") or {}
+    piece = live_component.listen(
+        key="live",
+        auto_open=auto_open,
+        open_for=target.get("session"),
+        open_url=target.get("url"),
+    )
+    # Load YAMNet before the first period arrives: a new period interrupts a
+    # run that is still loading the model, so period 1 would otherwise be lost
+    # on a fresh server. Errors are reported when analysis runs below.
+    try:
+        get_classifier()
+    except Exception:
+        pass
     if piece is None:
         st.stop()
     try:
@@ -200,6 +220,8 @@ if source == LIVE:
     except LivePieceError as error:
         st.error(str(error))
         st.stop()
+    if target.get("session") == piece["session"]:
+        st.caption(f"Opened {target['name']} in Spotify for this session's first recommendation.")
     st.caption(f"Showing the latest {LIVE_SECONDS} seconds (period {number}).")
     earlier = f"the previous {LIVE_SECONDS} seconds"
 else:
@@ -267,3 +289,14 @@ if use_detector:
         "a frame counts when its probability is 0.5 or more. It is experimental: it "
         "has been tried on only a few real recordings, and never on music."
     )
+
+# FR17: the first recommendation of a live listening session opens its playlist
+# in the tab the browser opened when listening started. The rerun passes the
+# playlist to the listener; later recommendations only prompt (FR15).
+if source == LIVE and auto_open and decision.intervention:
+    playlist = PLAYLISTS.get(decision.intervention.id)
+    if playlist and target.get("session") != piece["session"]:
+        st.session_state["auto_open_target"] = {
+            "session": piece["session"], "url": playlist.url, "name": playlist.name
+        }
+        st.rerun()

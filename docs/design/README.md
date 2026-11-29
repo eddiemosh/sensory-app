@@ -129,6 +129,16 @@ not compare a period with itself. The piece then goes through the same
 pipeline as a recording and is discarded; a malformed or oversized piece
 shows an error instead of results.
 
+
+### Opening Spotify for the first live recommendation (FR17, decision D8)
+
+With the toggle on, Start listening also opens a waiting tab, because
+browsers allow new tabs only straight after a click. When the first
+recommendation of that listening session comes up, `app.py` records its
+playlist in the session, reruns, and passes it to the recorder, which sends
+the waiting tab there. Later recommendations only prompt (FR15). In live
+mode YAMNet is loaded as soon as the option is chosen, so the first
+10 seconds are not lost to a model load on a fresh server.
 ## Sequence: analysing one clip
 
 ![Sequence diagram for analysing one clip](sequence.svg)

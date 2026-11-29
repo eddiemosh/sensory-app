@@ -88,9 +88,11 @@ class FakeListener:
     the test, or None before listening starts."""
 
     piece = None
+    kwargs = {}
 
     @staticmethod
-    def listen(key):
+    def listen(key, **kwargs):
+        FakeListener.kwargs = kwargs
         return FakeListener.piece
 
 
@@ -108,6 +110,7 @@ def app(monkeypatch):
     FakeClassifier.calls = 0
     FakeDetector.frames_by_category = {}
     FakeListener.piece = None
+    FakeListener.kwargs = {}
     st.cache_resource.clear()
     at = AppTest.from_file(APP, default_timeout=30)
     at.run()
@@ -322,6 +325,64 @@ def test_more_disruptive_period_prompts_a_switch_while_listening(app):
     app.run()
     assert "More disruptive than the previous 10 seconds" in recommendation(app)
     assert app.link_button[0].value == "Switch to Brown Noise in Spotify"
+
+
+# --- Opening Spotify for the first live recommendation (FR17) ----------------
+
+AUTO_OPEN = "Open Spotify automatically for the first recommendation"
+
+
+def auto_open_on(at):
+    next(t for t in at.toggle if t.label == AUTO_OPEN).set_value(True).run()
+    return at
+
+
+def test_auto_open_is_off_by_default_and_sends_no_playlist(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    listen_live(app)
+    FakeListener.piece = live_piece(1)
+    app.run()
+    assert FakeListener.kwargs["auto_open"] is False
+    assert FakeListener.kwargs["open_url"] is None
+
+
+def test_first_recommendation_is_sent_to_the_waiting_tab(app):
+    auto_open_on(listen_live(app))
+    assert FakeListener.kwargs["auto_open"] is True
+    FakeListener.piece = live_piece(1)  # nothing recommended yet
+    app.run()
+    assert FakeListener.kwargs["open_url"] is None
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    FakeListener.piece = live_piece(2)
+    app.run()
+    assert not app.exception
+    assert FakeListener.kwargs["open_for"] == "s1"
+    assert FakeListener.kwargs["open_url"] == PLAYLISTS["gentle_instrumental"].url
+    assert "Opened Peaceful Piano in Spotify" in " ".join(c.value for c in app.caption)
+
+
+def test_later_recommendations_do_not_reopen_spotify(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    auto_open_on(listen_live(app))
+    FakeListener.piece = live_piece(1)
+    app.run()
+    FakeClassifier.frames_by_label = {"Alarm": [1, 2, 3, 4, 5, 6]}
+    FakeListener.piece = live_piece(2)
+    app.run()
+    assert FakeListener.kwargs["open_url"] == PLAYLISTS["gentle_instrumental"].url
+    assert "More disruptive than the previous 10 seconds" in recommendation(app)
+
+
+def test_a_new_listening_session_opens_its_own_first_recommendation(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    auto_open_on(listen_live(app))
+    FakeListener.piece = live_piece(1)
+    app.run()
+    FakeClassifier.frames_by_label = {"Alarm": [1, 2, 3, 4, 5, 6]}
+    FakeListener.piece = live_piece(1, session="s2")
+    app.run()
+    assert FakeListener.kwargs["open_for"] == "s2"
+    assert FakeListener.kwargs["open_url"] == PLAYLISTS["stronger_masking"].url
 
 
 def test_bad_live_piece_shows_an_error_and_no_results(app):
