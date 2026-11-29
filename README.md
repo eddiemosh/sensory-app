@@ -48,6 +48,11 @@ Each recommendation links to a Spotify playlist. To use your own, change
 recording needs a stronger intervention than the one before it, the app says
 so and offers the stronger playlist.
 
+To get results while you are still recording, choose "Listen live" and press
+Start listening. The app shows a new result every 10 seconds while it keeps
+listening, until you press Stop listening. Your browser will ask for
+microphone permission; this works locally on `localhost`.
+
 To print the top five classes for one file:
 
 ```bash

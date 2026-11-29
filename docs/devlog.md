@@ -761,3 +761,45 @@ tests, ran the checks and updated the docs and figures at my request.
 
 **AI assistance**: Claude explained the browser limits, wrote the code, tests
 and docs, ran the checks and retook the screenshots at my request.
+
+---
+
+## 2026-11-29: Listening live (FR16)
+
+**Done**
+- I wanted the recommendation after about 10 seconds while the recording
+  is still going. Streamlit's own recorder only hands audio over when it
+  stops, so a small custom component (`src/sensoryaware/live_listener/`,
+  plain HTML and JavaScript, no build step) records in the browser and sends
+  each 10 seconds of audio as a WAV while it keeps listening. It asks for
+  raw sound, without the browser's call clean-up. A third audio source,
+  "Listen live", analyses each piece like a short recording and compares it
+  with the previous 10 seconds (FR15's prompt). Pieces are not saved.
+- `live.py` checks each piece (form, size, decoding) and gives it an id per
+  period; `live_component.py` declares the component.
+- US9, FR16 and decision D7 added; the notice says live audio is sent every
+  10 seconds. D6 corrected: Streamlit's component frames do grant the
+  encrypted-media permission (Streamlit 1.67), though a page still cannot
+  start audio without a click. A subagent drafted the documentation updates,
+  which I reviewed.
+- Tests: seven unit tests (`tests/test_live.py`) and four system tests with
+  a stand-in listener; all 134 fast tests pass. Mutation checks: treating
+  every period as the same recording, and ignoring the live pieces, were
+  both caught (fourteen caught faults in all).
+- End to end in Edge with a fake microphone playing typing then knocking:
+  period 1 gave gentle instrumental audio, period 2 gave stronger masking
+  with "More disruptive than the previous 10 seconds", while the recorder
+  kept listening; no browser errors. Edge's built-in test tone was also
+  heard (YAMNet: sound effect, ping).
+
+**Problem**
+- The first end-to-end run heard only silence. The recorder was fine (the
+  test tone came through); Edge ignores a fake-microphone file given with a
+  `%noloop` suffix. Without it, the file played.
+
+**Still open**
+- Update the report draft for FR14 to FR16 once app changes are finished.
+
+**AI assistance**: Claude designed and wrote the live listener, its tests and
+the end-to-end check, and a Claude subagent drafted the documentation, at my
+request.

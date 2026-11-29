@@ -1,0 +1,128 @@
+<!doctype html>
+<!--
+  Live listener (FR16, decision D7): a minimal Streamlit component with no build
+  step. It records from the microphone and, every `seconds` seconds, sends the
+  audio it heard as a 16-bit mono WAV, base64-encoded, while it keeps
+  listening. Nothing is stored in the browser. It speaks Streamlit's component
+  messages directly (componentReady, render, setComponentValue, setFrameHeight).
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; font-family: "Source Sans Pro", "Segoe UI", sans-serif; font-size: 15px; color: #31333f; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 4px 2px; }
+  button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #ff4b4b;
+           background: #ff4b4b; color: #fff; cursor: pointer; }
+  button.stop { background: #fff; color: #31333f; border-color: #d6d6d9; }
+  #status { color: #555867; }
+</style>
+</head>
+<body>
+<div class="row">
+  <button id="toggle" type="button">Start listening</button>
+  <span id="status" role="status">Not listening.</span>
+</div>
+<script>
+  const post = (type, data) =>
+    window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type }, data || {}), "*");
+  const button = document.getElementById("toggle");
+  const status = document.getElementById("status");
+  let seconds = 10, ctx = null, stream = null, proc = null, timer = null;
+  let buffers = [], count = 0, seq = 0, session = "";
+
+  window.addEventListener("message", (event) => {
+    const data = event.data || {};
+    if (data.type === "streamlit:render" && data.args && data.args.seconds) {
+      seconds = Number(data.args.seconds);
+    }
+  });
+
+  function encodeWav(samples, rate) {
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(buffer);
+    const text = (offset, s) => { for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i)); };
+    text(0, "RIFF"); view.setUint32(4, 36 + samples.length * 2, true); text(8, "WAVE");
+    text(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true); text(36, "data"); view.setUint32(40, samples.length * 2, true);
+    for (let i = 0; i < samples.length; i++) {
+      const s = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+    }
+    return buffer;
+  }
+
+  function takeSamples(n) {
+    const all = new Float32Array(count);
+    let offset = 0;
+    for (const b of buffers) { all.set(b, offset); offset += b.length; }
+    const rest = all.slice(n);
+    buffers = rest.length ? [rest] : [];
+    count = rest.length;
+    return all.slice(0, n);
+  }
+
+  function send(samples, rate) {
+    seq += 1;
+    const number = seq;
+    const reader = new FileReader();
+    reader.onload = () => post("streamlit:setComponentValue", {
+      dataType: "json",
+      value: { session, seq: number, seconds, wav: String(reader.result).split(",")[1] },
+    });
+    reader.readAsDataURL(new Blob([encodeWav(samples, rate)], { type: "audio/wav" }));
+  }
+
+  function tick() {
+    const need = Math.round(seconds * ctx.sampleRate);
+    if (count >= need) send(takeSamples(need), ctx.sampleRate);
+    const left = Math.max(1, Math.ceil((need - count) / ctx.sampleRate));
+    status.textContent = `Listening. Next result in ${left} s` +
+      (seq ? `; ${seq} period${seq > 1 ? "s" : ""} analysed so far.` : ".");
+  }
+
+  async function start() {
+    try {
+      // Raw sound: the browser's call clean-up would soften clicks and knocks.
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      });
+    } catch (error) {
+      status.textContent = "The microphone is blocked. Allow it for this page to listen live.";
+      return;
+    }
+    ctx = new AudioContext();
+    const source = ctx.createMediaStreamSource(stream);
+    proc = ctx.createScriptProcessor(4096, 1, 1);
+    proc.onaudioprocess = (e) => {
+      const data = e.inputBuffer.getChannelData(0);
+      buffers.push(new Float32Array(data));
+      count += data.length;
+    };
+    source.connect(proc);
+    proc.connect(ctx.destination); // the output stays silent; this keeps the processor running
+    session = Math.random().toString(36).slice(2, 10);
+    buffers = []; count = 0; seq = 0;
+    timer = setInterval(tick, 250);
+    button.textContent = "Stop listening";
+    button.classList.add("stop");
+    tick();
+  }
+
+  function stop() {
+    clearInterval(timer);
+    if (stream) stream.getTracks().forEach((t) => t.stop());
+    if (ctx) ctx.close();
+    stream = ctx = proc = null; buffers = []; count = 0;
+    button.textContent = "Start listening";
+    button.classList.remove("stop");
+    status.textContent = `Stopped. ${seq} period${seq === 1 ? "" : "s"} analysed.`;
+  }
+
+  button.addEventListener("click", () => (stream ? stop() : start()));
+  post("streamlit:componentReady", { apiVersion: 1 });
+  post("streamlit:setFrameHeight", { height: 52 });
+</script>
+</body>
+</html>

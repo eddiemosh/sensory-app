@@ -9,6 +9,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
+from sensoryaware import live_component  # noqa: E402
 from sensoryaware.audio import AudioLoadError, frame_levels_db, load_audio  # noqa: E402
 from sensoryaware.config import DEFAULT_CONFIG, PLAYLISTS, is_stronger  # noqa: E402
 from sensoryaware.decision import decide  # noqa: E402
@@ -17,10 +18,12 @@ from sensoryaware.detector import (  # noqa: E402
     add_detector_scores,
     use_trained_detector,
 )
+from sensoryaware.live import LIVE_SECONDS, LivePieceError, parse_piece  # noqa: E402
 from sensoryaware.model import YamnetClassifier  # noqa: E402
 
 LABELS = "YAMNet labels"
 TRAINED = "Trained detector (experimental)"
+UPLOAD, RECORD, LIVE = "Upload a file", "Record with microphone", "Listen live"
 
 
 @st.cache_resource(show_spinner="Loading YAMNet...")
@@ -111,16 +114,17 @@ def previous_recommendation(recording_id, intervention_id):
     return history[-2][1] if len(history) > 1 else None
 
 
-def show_decision(decision, stronger_than=None):
+def show_decision(decision, stronger_than=None, earlier="your last recording"):
     """Show the decision. `stronger_than` is the previous recording's intervention
-    when this recording needs a stronger one, which turns the link into a prompt."""
+    when this recording needs a stronger one, which turns the link into a prompt;
+    `earlier` names what it is compared with."""
     st.subheader("Recommendation")
     if decision.intervention:
         st.success(f"**{decision.intervention.name}**: {decision.intervention.description}")
         if stronger_than:
             before = config.intervention(stronger_than).name
             st.info(
-                "**More disruptive than your last recording.** That one called for "
+                f"**More disruptive than {earlier}.** That one called for "
                 f"{before.lower()}; this one calls for {decision.intervention.name.lower()}. "
                 "Switch playlist?"
             )
@@ -167,9 +171,10 @@ st.info(
     "**How your audio is handled.** Your recording or file is sent to the server "
     "running this app, which is a third-party cloud service if you opened a hosted "
     "link. It is analysed there and is not saved by this app or sent to any other "
-    "service. Until you close or reload the page, the app remembers each "
-    "recording's recommendation, not its audio, so it can tell you when things "
-    "get more disruptive."
+    f"service. When listening live, each {LIVE_SECONDS} seconds of audio is sent "
+    "and handled the same way while the app keeps listening. Until you close or "
+    "reload the page, the app remembers each recording's recommendation, not its "
+    "audio, so it can tell you when things get more disruptive."
 )
 
 config, use_detector = build_config()
@@ -179,24 +184,39 @@ if not st.checkbox(
 ):
     st.stop()
 
-source = st.radio(
-    "Audio source", ["Upload a file", "Record with microphone"], horizontal=True
-)
-if source == "Upload a file":
-    uploaded = st.file_uploader(
-        "Choose an audio file", type=["wav", "flac", "ogg", "mp3"]
-    )
-else:
+source = st.radio("Audio source", [UPLOAD, RECORD, LIVE], horizontal=True)
+earlier = "your last recording"
+if source == LIVE:
     st.caption(
-        "Record about 10 seconds; a sound has to recur for several seconds to meet "
-        "the default rule. Avoid capturing other people without their consent."
+        f"Press Start listening. Every {LIVE_SECONDS} seconds the app analyses what "
+        "it heard and updates the recommendation, while it keeps listening. Avoid "
+        "capturing other people without their consent."
     )
-    uploaded = st.audio_input("Record a clip")
-if uploaded is None:
-    st.stop()
-
-audio_bytes = uploaded.getvalue()
-st.audio(audio_bytes)
+    piece = live_component.listen(key="live")
+    if piece is None:
+        st.stop()
+    try:
+        recording_id, number, audio_bytes = parse_piece(piece)
+    except LivePieceError as error:
+        st.error(str(error))
+        st.stop()
+    st.caption(f"Showing the latest {LIVE_SECONDS} seconds (period {number}).")
+    earlier = f"the previous {LIVE_SECONDS} seconds"
+else:
+    if source == UPLOAD:
+        uploaded = st.file_uploader(
+            "Choose an audio file", type=["wav", "flac", "ogg", "mp3"]
+        )
+    else:
+        st.caption(
+            "Record about 10 seconds; a sound has to recur for several seconds to meet "
+            "the default rule. Avoid capturing other people without their consent."
+        )
+        uploaded = st.audio_input("Record a clip")
+    if uploaded is None:
+        st.stop()
+    recording_id, audio_bytes = uploaded.file_id, uploaded.getvalue()
+    st.audio(audio_bytes)
 
 try:
     waveform = load_audio(io.BytesIO(audio_bytes))
@@ -237,8 +257,10 @@ st.caption("YAMNet's scores are model confidence values, not probabilities.")
 
 decision = decide(predictions, config)
 current = decision.intervention.id if decision.intervention else None
-previous = previous_recommendation(uploaded.file_id, current)
-show_decision(decision, previous if previous and is_stronger(current, previous) else None)
+previous = previous_recommendation(recording_id, current)
+show_decision(
+    decision, previous if previous and is_stronger(current, previous) else None, earlier
+)
 if use_detector:
     st.caption(
         "Clicking, typing, banging and alarms were judged by the trained detector: "

@@ -234,10 +234,13 @@ disruptive, to ask whether to switch to the stronger recommendation.
 **Findings.**
 - A web page cannot open a new tab or start audio without a click: browsers
   block both. Spotify's in-page player plays full tracks only when the
-  listener is signed in to Spotify in that browser and the page grants a
-  permission that Streamlit's components do not set; otherwise it plays
-  30-second previews. Only Spotify's Web API (D5, route 2) can start
-  playback without a click.
+  listener is signed in to Spotify in that browser, and it needs the
+  encrypted-media permission, which Streamlit's component frames do grant;
+  otherwise it plays 30-second previews. Only Spotify's Web API (D5, route 2)
+  can start playback without a click. (Corrected on 2026-11-29: this first
+  said Streamlit's components do not set the permission, but Streamlit
+  1.67's front end grants its component frames encrypted-media and
+  autoplay.)
 - Listening continuously would need a live audio stream to the server, a
   large change that would also record everyone nearby the whole time (compare
   the consent problem with my first recordings on 25 November).
@@ -267,3 +270,44 @@ this only compares the recommendations of whole recordings. NFR1 still holds
 because no audio is kept; the notice now says that recommendations are
 remembered until the page is closed or reloaded. The order of strength is a
 judgement, not a measurement.
+
+---
+
+## D7: Listen live with a small custom recorder (2026-11-29)
+
+**Context.** I want the recommendation to appear after about 10 seconds
+while the recording is still going, rather than only after I press stop.
+
+**Findings.**
+- Streamlit's own recorder (`st.audio_input`) hands the audio to the app only
+  after the user presses stop, so it cannot give results while recording.
+- A Streamlit component can be plain HTML and JavaScript with no build step.
+  It can record in the browser and send the app a value at any time.
+- Browsers clean up microphone sound for calls (echo cancellation, noise
+  suppression and automatic gain). That can soften clicks and knocks, and a
+  page can ask for raw sound instead.
+
+**Decision (mine).** Add a third audio source, "Listen live", beside "Upload
+a file" and "Record with microphone". The user presses Start listening in a
+small custom component (`live_listener/index.html`). While it keeps
+listening, every 10 seconds the browser sends what it heard as a 16-bit mono
+WAV, base64-encoded. The app analyses each piece like a short recording,
+shows its recommendation, and compares it with the previous 10 seconds
+(FR15): the prompt says "More disruptive than the previous 10 seconds".
+Pieces are analysed in memory and discarded, never saved. The recorder asks
+for raw sound, unlike Streamlit's own recorder. Stop listening ends it. A
+malformed piece, or one over 8 MB, shows an error, not results (FR16).
+
+**Alternatives.**
+- `streamlit-webrtc`, which streams live audio to the server over WebRTC:
+  rejected for now. It adds dependencies (`aiortc`, `av`), needs STUN servers
+  when hosted, which means outbound connections, and is harder to test.
+
+**Consequences.** D1 still holds: recurrence is counted within each 10-second
+period (about 20 frames; the default rule needs 4). NFR1 still holds: the
+app saves no audio and sends it to no other service. Listening is started
+and stopped by the user, and the notice now says that in live mode each 10
+seconds of audio is sent and handled the same way while it keeps listening.
+Recording other people still needs their consent. The browser recorder
+cannot run in Streamlit's test harness, so the system tests use a stand-in
+and the recorder was checked by hand (`traceability.md`, note 7).

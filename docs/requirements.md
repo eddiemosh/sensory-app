@@ -15,8 +15,9 @@ SC numbers refer to the success criteria in the original project plan.
   NFR1, NFR4 and NFR6.
 - **Decisions during the build** (`decisions.md`). My decision that only loud
   speech should count added US6 and FR12 (D4); the app-task evaluation added
-  US7 and FR13 (D3); the first step of the Spotify plan added FR14 (D5); and
-  my wish to be prompted when things get worse added US8 and FR15 (D6).
+  US7 and FR13 (D3); the first step of the Spotify plan added FR14 (D5); my
+  wish to be prompted when things get worse added US8 and FR15 (D6); and my
+  wish for results while still recording added US9 and FR16 (D7).
 - **Not done:** no survey or interviews with people who find sounds
   distracting. The stories rest on research rather than on users' own words;
   this is a limitation, and talking to users is the first step of future work.
@@ -29,7 +30,7 @@ intervention that the user can understand. **Must**: without it the proof of
 concept fails its aim. **Should**: important, but the aim is still met without
 it. **Could**: useful extra. The priorities were assigned on 2026-11-25, after
 the build, so they record how essential each requirement is rather than the
-order of work. All 21 are implemented; `traceability.md` shows how each is
+order of work. All 22 are implemented; `traceability.md` shows how each is
 checked (NFR4 only partly: a test plus a review of the interface wording).
 
 ## User stories
@@ -44,6 +45,7 @@ checked (NFR4 only partly: a test plus a review of the interface wording).
 | US6 | As a user, I want loud speech near me to count as a distraction, but not ordinary background talk, because talk is everywhere and hard to mask. |
 | US7 | As a user, I want the option of a detector trained for the sounds this app cares about, so that sounds such as mouse clicks are found more reliably. |
 | US8 | As a user, I want to be told when a new recording is more disruptive than my last one, so that I can switch to stronger audio. |
+| US9 | As a user, I want recommendations while I am still recording, so that I do not have to stop to see them. |
 
 ## Functional requirements
 
@@ -64,11 +66,13 @@ checked (NFR4 only partly: a test plus a review of the interface wording).
 | FR13 | The user shall be able to switch clicking, typing, banging and alarms to a detector trained on YAMNet embeddings, which counts a frame at probability 0.5 or more; chewing and loud speech shall keep YAMNet's labels. YAMNet labels remain the default. | US7 | Could |
 | FR14 | Each recommended intervention shall offer a link to a configured Spotify playlist. The app shall not start playback or send anything to Spotify. | US4, D5 | Could |
 | FR15 | When a recording needs a stronger intervention than the previous recording in the same session, the system shall say so and offer the stronger intervention's playlist. It shall keep only each recording's recommendation, never its audio, and only until the page is closed or reloaded. | US8, D6 | Could |
+| FR16 | While the user is listening live, the system shall analyse each 10 seconds of audio as it arrives, show its recommendation and compare it with the previous 10 seconds (FR15). It shall not save the pieces of audio. | US9, D7 | Could |
 
 US6 and FR12 were added on 2026-11-16, after the first build (decision D4).
 US7 and FR13 were added on 2026-11-24 after the app-task evaluation (decision D3).
 FR14 was added on 2026-11-29 as the first route of decision D5.
 US8 and FR15 were added on 2026-11-29 (decision D6).
+US9 and FR16 were added on 2026-11-29 (decision D7).
 
 ## Non-functional requirements
 

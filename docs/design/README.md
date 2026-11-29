@@ -14,13 +14,15 @@ module. Data flows left to right and the decision comes back to the interface.
 
 | Module | Responsibility | Depends on | Requirements |
 | --- | --- | --- | --- |
-| `app.py` | Streamlit interface: notice, consent gate, settings, input, results, playlist link, switch prompt | Streamlit and the modules below | FR1, FR4, FR5, FR14, FR15, NFR4, NFR6 |
+| `app.py` | Streamlit interface: notice, consent gate, settings, input (upload, recording or live listening), results, playlist link, switch prompt | Streamlit and the modules below | FR1, FR4, FR5, FR14, FR15, FR16, NFR4, NFR6 |
 | `audio.py` | Decode an upload or recording, convert to 16 kHz mono, reject bad input; measure each frame's loudness | soundfile, SciPy | FR1, FR2, FR12 |
 | `model.py` | Run YAMNet: per-frame scores for 521 labels, and embeddings | TensorFlow, TensorFlow Hub | FR3, NFR3 |
 | `predictions.py` | Hold the frames × labels score table; rank the top labels | NumPy | FR4 |
 | `decision.py` | Apply the rules; produce intervention, explanation, evidence | NumPy only | FR6–FR12, NFR2, NFR5 |
 | `config.py` | Default categories, labels, interventions and thresholds; the Spotify playlist for each intervention, and their order of strength | `decision.py` | FR5, FR14, FR15 |
 | `detector.py` | Optional trained frame detector: loads `models/frame_detector.npz`, adds its probabilities to the frame scores, switches four categories to them | NumPy (scikit-learn only to train) | FR13 |
+| `live.py` | Check each piece of live audio: decode it, enforce the size limit, give each period its own id | Standard library only | FR16 |
+| `live_component.py` + `live_listener/index.html` | The browser recorder as a Streamlit component | Streamlit | FR16 |
 | `evaluation.py` | Offline ESC-50 comparison (not used by the app) | scikit-learn | ML investigation |
 
 ### Design principles
@@ -45,6 +47,7 @@ module. Data flows left to right and the decision comes back to the interface.
 | From → to | Data |
 | --- | --- |
 | Browser → `app.py` | Audio bytes from an upload or the microphone; sidebar settings |
+| Browser (live listener) → `app.py` | A base64 WAV of the latest 10 seconds, with the listening session's id and the period number |
 | `app.py` → `audio.py` | The bytes, wrapped as an in-memory file |
 | `audio.py` → `model.py` | Float32 waveform, 16 kHz mono, values in [-1, 1], at most 5 minutes |
 | `model.py` → `decision.py` | `FramePredictions`: label names and a frames × 521 score table (one frame per 0.48 s) |
@@ -112,6 +115,20 @@ click, so the switch stays one click (D6).
 
 ![The prompt after a typing clip and then a door-knock clip](../figures/app-switch-prompt.png)
 
+### Listening live (FR16, decision D7)
+
+Streamlit's own recorder hands audio to the app only after the user presses
+stop, so live listening uses a small custom component with no build step
+(`live_listener/index.html`). After the user presses Start listening, it
+records raw sound, with the browser's echo cancellation, noise suppression
+and automatic gain turned off. Every 10 seconds (`LIVE_SECONDS` in `live.py`)
+it sends what it heard as a 16-bit mono WAV. `live.py` checks the piece and
+gives it an id made of the listening session and the period number, so each
+period is compared with the one before it (FR15) and a settings change does
+not compare a period with itself. The piece then goes through the same
+pipeline as a recording and is discarded; a malformed or oversized piece
+shows an error instead of results.
+
 ## Sequence: analysing one clip
 
 ![Sequence diagram for analysing one clip](sequence.svg)
@@ -150,7 +167,8 @@ the layout; the requirements they implement were written first (commit
 `4be7598`). On 2026-11-25 they were updated with the controls added since (the
 detection method and the speech loudness slider) and annotated: the numbered
 parts are explained in the key under them. On 2026-11-29 the playlist link
-(FR14) was added under the recommendation. Example values are illustrative.
+(FR14) was added under the recommendation. The "Listen live" option (FR16)
+is not drawn. Example values are illustrative.
 
 PNG copies of all four diagrams, for the report, are in `../figures/`. They
 were exported from these SVG files with a web browser.
@@ -164,4 +182,6 @@ were exported from these SVG files with a web browser.
 
 In both modes the only outbound request the app makes is the one-time YAMNet
 download from TensorFlow Hub. A playlist link is opened by the user's browser
-when they click it; the app itself sends nothing to Spotify.
+when they click it; the app itself sends nothing to Spotify. In live mode
+the browser sends a piece of audio every 10 seconds to the server running
+the app, and still to no other service.

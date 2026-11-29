@@ -7,6 +7,7 @@ from input to displayed recommendation. test_system_model.py repeats the key
 journeys with the real model.
 """
 
+import base64
 import builtins
 import io
 import os
@@ -19,6 +20,7 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 import sensoryaware.detector
+import sensoryaware.live_component
 import sensoryaware.model
 from sensoryaware.config import DEFAULT_CONFIG, PLAYLISTS
 from sensoryaware.detector import DETECTOR_CATEGORIES, OTHER
@@ -81,13 +83,31 @@ class FakeDetector:
         return probs
 
 
+class FakeListener:
+    """Stands in for the browser's live listener: returns the latest piece set by
+    the test, or None before listening starts."""
+
+    piece = None
+
+    @staticmethod
+    def listen(key):
+        return FakeListener.piece
+
+
+def live_piece(seq, session="s1", data=None):
+    return {"session": session, "seq": seq, "seconds": 10,
+            "wav": base64.b64encode(data or wav_bytes(seconds=10)).decode()}
+
+
 @pytest.fixture
 def app(monkeypatch):
     monkeypatch.setattr(sensoryaware.model, "YamnetClassifier", FakeClassifier)
     monkeypatch.setattr(sensoryaware.detector, "FrameDetector", FakeDetector)
+    monkeypatch.setattr(sensoryaware.live_component, "listen", FakeListener.listen)
     FakeClassifier.frames_by_label = {}
     FakeClassifier.calls = 0
     FakeDetector.frames_by_category = {}
+    FakeListener.piece = None
     st.cache_resource.clear()
     at = AppTest.from_file(APP, default_timeout=30)
     at.run()
@@ -264,6 +284,52 @@ def test_changing_a_setting_does_not_compare_a_recording_with_itself(app):
     assert "General focus audio" in recommendation(app)
     assert PROMPT not in recommendation(app)
     assert app.link_button[0].value == "Open Deep Focus in Spotify"
+
+
+# --- Listening live (FR16) ---------------------------------------------------
+
+
+def listen_live(at):
+    radio(consent(at), "Audio source").set_value("Listen live").run()
+    return at
+
+
+def test_live_mode_shows_nothing_until_listening_starts(app):
+    listen_live(app)
+    assert not app.exception
+    assert FakeClassifier.calls == 0
+    assert not [h for h in app.subheader if h.value == "Recommendation"]
+
+
+def test_live_piece_is_analysed_while_listening(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    listen_live(app)
+    FakeListener.piece = live_piece(1)
+    app.run()
+    assert not app.exception
+    assert "Gentle instrumental audio" in recommendation(app)
+    assert "period 1" in " ".join(c.value for c in app.caption)
+    assert len(app.get("audio")) == 0  # no player for live pieces
+
+
+def test_more_disruptive_period_prompts_a_switch_while_listening(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    listen_live(app)
+    FakeListener.piece = live_piece(1)
+    app.run()
+    FakeClassifier.frames_by_label = {"Alarm": [1, 2, 3, 4, 5, 6]}
+    FakeListener.piece = live_piece(2)
+    app.run()
+    assert "More disruptive than the previous 10 seconds" in recommendation(app)
+    assert app.link_button[0].value == "Switch to Brown Noise in Spotify"
+
+
+def test_bad_live_piece_shows_an_error_and_no_results(app):
+    listen_live(app)
+    FakeListener.piece = {"session": "s1", "seq": 1, "wav": "not base64!"}
+    app.run()
+    assert app.error
+    assert FakeClassifier.calls == 0
 
 
 def test_explanation_is_shown_with_the_decision(app):
