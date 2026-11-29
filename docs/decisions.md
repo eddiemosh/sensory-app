@@ -203,3 +203,13 @@ detector has not been tested on talking or music. The app ships the exact
 model and rule that were cross-validated (80% detection, 3.0% false alarms),
 trained once on all 2,000 clips. The model is derived from ESC-50 (CC BY-NC
 3.0), so the product is non-commercial while it ships; the interface says so.
+
+**Update (2026-11-29): first test on my own recordings.** Five clips, each
+of one sound, recorded on my laptop (`evaluation.md`, "Test on my own
+recordings"). The detector did not fire on two clips of me talking, which had
+been the main unknown. But on two of the three sound clips it also triggered
+a wrong second category (clicking during knocking, typing during mouse
+clicks), so it recommended general focus audio. Labels gave the intended
+recommendation for all three, though they heard the mouse clicks as typing.
+This supports keeping labels as the default and the detector as an option.
+Five clips are too few to change the decision either way.

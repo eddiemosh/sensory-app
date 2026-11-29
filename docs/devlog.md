@@ -648,3 +648,34 @@ the priorities and added all of it to the report draft at my request.
 
 **AI assistance**: Claude converted and analysed the clips, raised the consent
 problem, deleted the copies at my request and checked the recorder set-up.
+
+---
+
+## 2026-11-29: Test on my own recordings
+
+**Done**
+- Recorded five clips on my laptop, one sound each: typing, mouse clicks
+  about twice a second, knocking on the desk, quiet talking and medium-loud
+  talking (about two minutes in all). Their audio was converted from MP4 to
+  WAV and kept in `data/recordings/` (git-ignored).
+- `scripts/analyse_recordings.py` now runs both detection modes, as the app
+  does, and writes both to `docs/evaluation/real-recordings.md`.
+- Wrote up the results in `evaluation.md` ("Test on my own recordings") and
+  added an update to D3 in `decisions.md`.
+
+**Findings**
+- Labels gave the intended recommendation for all three sound clips,
+  although they heard the mouse clicks as typing. The trained detector found
+  more frames of the right sound, but on two of the clips it also triggered a
+  wrong second category, so it recommended general focus audio.
+- Neither mode raised a false alarm on talking. Talking measured -49 dBFS
+  (quiet) and -43 dBFS (medium), well under the -20 dBFS loud-speech level.
+- This supports keeping labels as the default and the detector as an option.
+
+**Still open**
+- No loud-speech clip, so the -20 dBFS level is still untested on this
+  microphone.
+- Add the results to section 6 of the report.
+
+**AI assistance**: Claude converted the clips, extended the script to run
+both modes, ran the analysis and drafted the write-up.
