@@ -28,7 +28,7 @@ module. Data flows left to right and the decision comes back to the interface.
 - **The rule engine knows nothing about the interface or the model** (NFR2).
   `decision.py` takes a table of scores and a configuration and returns a
   `Decision`. It can be unit tested with hand-made score tables, which is how
-  all 20 of its tests work, and it would work unchanged with a different
+  all of its tests work, and it would work unchanged with a different
   classifier.
 - **TensorFlow is loaded only when needed.** `model.py` imports it inside the
   class, so tests and modules that do not need the model start quickly.
@@ -51,6 +51,19 @@ module. Data flows left to right and the decision comes back to the interface.
 | `audio.py` → `decision.py` (via `app.py`) | Loudness of each frame in dBFS, attached to the predictions |
 | `config.py` + sidebar → `decision.py` | `EngineConfig`: categories, labels, threshold, minimum frames, interventions |
 | `decision.py` → `app.py` | `Decision`: intervention or none, explanation, per-category evidence, warnings |
+
+### Inside the sound classifier
+
+![How YAMNet turns audio into scores](model-pipeline.svg)
+
+YAMNet (Google) is used as published: it turns the waveform into a 64-band
+log-mel spectrogram, cuts it into 0.96 s frames every 0.48 s, and runs each
+frame through a MobileNet v1 convolutional network, giving a 1,024-value
+embedding and, from its output layer, scores for 521 AudioSet classes. The
+default mode maps those class scores to the app's categories. The optional
+trained mode is transfer learning: YAMNet's network is reused unchanged as a
+feature extractor, and only a small logistic-regression head is trained on
+its embeddings of ESC-50 frames. Both modes feed the same rule engine.
 
 ### The decision rule
 
@@ -85,9 +98,19 @@ against scikit-learn's own predictions when it is written.
 Labels that YAMNet does not have are reported as warnings and ignored (FR11).
 The defaults are provisional; see the evaluation's limitations.
 
+## Sequence: analysing one clip
+
+![Sequence diagram for analysing one clip](sequence.svg)
+
+The sequence diagram shows the calls made for one clip, in order. Audio that
+cannot be read stops the run with an error in place of results (FR2); the
+trained detector is called only when it is selected (FR13). Streamlit reruns
+the page on every change, so moving a slider repeats steps 4 to 14 on the same
+clip, while YAMNet and the detector are loaded once per server and cached.
+
 ## Wireframes
 
-![Wireframes of the three screen states](wireframes.svg)
+![Annotated wireframes of the three screen states](wireframes.svg)
 
 The interface is a single page that reveals itself in three states:
 
@@ -107,7 +130,12 @@ the analysis immediately (FR5).
 
 These wireframes were drawn on 2026-11-16, after the first build, to document
 the layout; the requirements they implement were written first (commit
-`4be7598`). Example values in them are illustrative.
+`4be7598`). On 2026-11-25 they were updated with the controls added since (the
+detection method and the speech loudness slider) and annotated: the numbered
+parts are explained in the key under them. Example values are illustrative.
+
+PNG copies of all four diagrams, for the report, are in `../figures/`. They
+were exported from these SVG files with a web browser.
 
 ## Deployment
 

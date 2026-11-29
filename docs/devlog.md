@@ -530,3 +530,157 @@ critical review, wrote and ran it, and wrote up the results.
 
 **AI assistance**: Claude edited the draft. It still needs rewriting in my
 own words.
+
+---
+
+## 2026-11-25: Report improvements from a marked example
+
+**Why**
+- I compared the report draft with a marked example from last year's version of
+  the module (83/100) and its marking sheet. Marks there were won for
+  illustrations, a sequence diagram, prioritised requirements, evidence of the
+  development method and code in the report, and lost for missing references,
+  thin costs (hosting, break-even), an unexplained model and transfer learning,
+  and unannotated wireframes. Our draft had no figures at all, never mentioned
+  transfer learning, and had one sentence on costs. The example is used only
+  for these lessons; none of its content is reused.
+
+**Done**
+- Figures: `scripts/make_figures.py` draws four charts into `docs/figures/`
+  from the app-task evaluation: detection and false alarms by approach,
+  detection by category, what the app recommends for each kind of clip, and
+  the decision rule on one ESC-50 typing clip (1-53501-A-32.wav). It recomputes
+  the results and stops unless they match `app-task-results.json` exactly.
+  matplotlib is added to the development requirements for it.
+- Diagrams in `docs/design/`: a sequence diagram for analysing one clip
+  (`sequence.svg`), and a model pipeline (`model-pipeline.svg`) showing how
+  YAMNet turns audio into scores and where transfer learning comes in. The
+  YAMNet details (25 ms windows, 64 mel bands from 125 to 7,500 Hz, 0.96 s
+  patches, MobileNet v1, 3.7M weights, 1,024-value embedding) were checked
+  against the model's README and parameters file in the TensorFlow models
+  repository.
+- Wireframes updated with the controls added since they were drawn
+  (detection method, speech loudness) and annotated with eleven numbered
+  parts and a key, since the marker asked for annotation of parts that are
+  not obvious. PNG copies of all four diagrams are in `docs/figures/`.
+- Screenshots of the running app in `docs/figures/`: the consent screen, the
+  results for an ESC-50 typing clip, and one mouse-click clip
+  (1-118206-A-31.wav) in both detection modes: labels find nothing, the
+  detector finds clicking. The clip was unseen by the detector in the
+  cross-validated test and found there too, but the shipped detector was
+  trained on all of ESC-50, so the screenshot illustrates the interface and
+  is not evidence of accuracy. Taken with Microsoft Edge driven by
+  Playwright from a scratch script (not part of the project).
+- Requirements: a section on how they were gathered (the project plan, desk
+  research, decisions D3 and D4) that says plainly no users were surveyed,
+  and a MoSCoW priority for every requirement: 10 Must, 7 Should, 2 Could.
+  Claude proposed the priorities after the build; I need to confirm them.
+- Costs (`business-research.md` section 5): sourced prices for a small
+  product's server (Hetzner CX23, €5.99 a month), card fees (Stripe, 1.5% +
+  20p) and the value of time (ONS median hourly pay, £20.81, April 2026),
+  all checked on 2026-11-25; a measured 0.040 s to analyse a 10-second clip;
+  and a worked break-even: about £88 a month to run, mostly maintenance
+  time, so 33 subscribers at an example £2.99. The price, the maintenance
+  hours and my development hours are mine to confirm. Also corrected two
+  stale statements that ESC-50 is used only for evaluation.
+- Evidence of the development method: screenshots of the public
+  repository's pull requests (five merged, one open, each checked by CI)
+  and its CI runs (25, all passing) in `docs/figures/`. There are no GitHub
+  issues: the plan's one issue per milestone was not followed, so the
+  report must not claim an issue board. The five PRs of 16 November were
+  merged within three minutes and nobody else reviewed them, since I
+  worked alone; the report should say so rather than imply code review.
+- Report draft updated (https://claude.ai/artifact/KDqYbenrfGD1kd4DAUiNog):
+  13 figures and 3 short code listings, all captioned; a costs table and
+  break-even (section 2); how YAMNet works and why approach B is transfer
+  learning (3.1, citing Pan and Yang 2010 and the YAMNet README); the
+  requirements with priorities (4.1); a process view (4.2); where the data
+  and models come from (5.2); the development method and its weaknesses
+  (5.4); CI evidence (6.1); talking to users and a reflection placeholder
+  (7); five references; and a row in the AI declaration. Exported to
+  `report/Earitation-report-draft-v2.docx` (not committed).
+
+**Still open**
+- Word count: the additions took the prose in sections 1 to 7 to about
+  3,510 words, so at my request Claude trimmed it to 2,943 (about 3,040 with
+  my reflection), keeping every number, citation and [verify] or [confirm]
+  marker. Tables hold another 676 words, captions 329 and code 104: check
+  what the template counts.
+- Mine to confirm: the requirement priorities, my development hours, the
+  example price and the maintenance hours ([confirm] in the draft), and the
+  reflection (7.1), which only I can write.
+
+**AI assistance**: Claude made the comparison, drew the charts and diagrams,
+annotated the wireframes, took the screenshots, researched the costs, proposed
+the priorities and added all of it to the report draft at my request.
+
+---
+
+## 2026-11-25: First real recordings deleted unused
+
+**What happened**
+- I recorded two clips in my office on a quiet day while I worked (about 4
+  minutes and 39 seconds). I used a screen recorder, so the audio was taken
+  out of the videos and saved as WAV in `data/recordings/`.
+- They picked up colleagues talking nearby, who had not agreed to be
+  recorded. The app's own consent box asks users not to record other people
+  without consent, so the test has to follow the same rule.
+- Claude ran the clips through both detection modes once, before the problem
+  was noticed. The results are not kept here or used in the report, and the
+  WAV copies were deleted the same day.
+
+**Lessons for the re-recording**
+- Record when nobody nearby is talking, or tell people first.
+- Sound Recorder on this laptop is only a Microsoft Store placeholder, so it
+  has to be installed before first use. Its default M4A format cannot be
+  read by the app, so it must be set to WAV.
+- The clips were very quiet (the loudest frame was -41 dBFS, against the
+  -20 dBFS loud-speech level). Raise the microphone input volume and keep it
+  the same for every clip.
+- The app's own recorder is not suitable for the test set. It saves nothing,
+  and Streamlit asks the browser for the microphone with default settings,
+  which in Chrome and Edge include noise suppression and automatic volume.
+
+**Still open**
+- Re-record the core set on my own (quiet room, typing, clicking, quiet and
+  loud speech, knocking, an alarm) and run `scripts/analyse_recordings.py`.
+- Delete the two original videos.
+
+**AI assistance**: Claude converted and analysed the clips, raised the consent
+problem, deleted the copies at my request and checked the recorder set-up.
+
+---
+
+## 2026-11-29: Test on my own recordings
+
+**Done**
+- Recorded five clips on my laptop, one sound each: typing, mouse clicks
+  about twice a second, knocking on the desk, quiet talking and medium-loud
+  talking (about two minutes in all). Their audio was converted from MP4 to
+  WAV and kept in `data/recordings/` (git-ignored).
+- `scripts/analyse_recordings.py` now runs both detection modes, as the app
+  does, and writes both to `docs/evaluation/real-recordings.md`.
+- Wrote up the results in `evaluation.md` ("Test on my own recordings") and
+  added an update to D3 in `decisions.md`.
+- Added the results to the report draft: a paragraph and a table in 6.4, an
+  updated limitation in 6.5, the decision in 3.4, future work in 7 and a row
+  in the AI declaration. Exported to `report/Earitation-report-draft-v3.docx`
+  (not committed; v2 was open in Word). The prose in sections 1 to 7 is now
+  about 3,020 words, about 3,130 with my reflection.
+
+**Findings**
+- Labels gave the intended recommendation for all three sound clips,
+  although they heard the mouse clicks as typing. The trained detector found
+  more frames of the right sound, but on two of the clips it also triggered a
+  wrong second category, so it recommended general focus audio.
+- Neither mode raised a false alarm on talking. Talking measured -49 dBFS
+  (quiet) and -43 dBFS (medium), well under the -20 dBFS loud-speech level.
+- This supports keeping labels as the default and the detector as an option.
+
+**Still open**
+- No loud-speech clip, so the -20 dBFS level is still untested on this
+  microphone.
+
+**AI assistance**: Claude converted the clips, extended the script to run
+both modes, ran the analysis, drafted the write-up and added the results to
+the report draft at my request.

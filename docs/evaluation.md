@@ -197,7 +197,65 @@ Detection by category:
 - B-open's "other" class has heard only ESC-50's 45 other classes. It has
   never heard ordinary talking or music, the most common sounds in a real
   room, so its false-alarm rate there is unknown. YAMNet's labels do include
-  speech and music.
+  speech and music. (The test on my own recordings, below, found no false
+  alarms on two clips of talking; music is still untested.)
 - ESC-50 clips are 5 seconds and often hold one or two events, which favours
   low frame counts; real recordings are longer.
 - Chewing and loud speech are not scored for detection.
+
+# Test on my own recordings (2026-11-29)
+
+## Set-up
+
+I recorded five clips of 21 to 37 seconds on my laptop, one sound per clip:
+typing, clicking the mouse about twice a second, knocking on the desk about
+once a second, reading aloud quietly, and reading aloud at a medium volume.
+They were recorded as MP4 videos, and their audio was converted to WAV with
+Windows' own media converter. `scripts/analyse_recordings.py` ran the app's
+pipeline on each clip with the default settings, in both detection modes.
+The full output is in
+[`evaluation/real-recordings.md`](evaluation/real-recordings.md). The
+recordings are not committed.
+
+## Results
+
+| Clip | Intended | YAMNet labels (default) | Trained detector |
+| --- | --- | --- | --- |
+| Typing | Gentle instrumental | Gentle instrumental: typing in 59 of 76 frames | Gentle instrumental: typing in 68 of 76 |
+| Mouse clicks | Gentle instrumental | Gentle instrumental, but as typing (25 of 43); clicking in none | General focus: clicking in 8 of 43 and typing in 21 |
+| Knocking | Stronger masking | Stronger masking: banging in 20 of 50 | General focus: banging in 35 of 50 and clicking in 5 |
+| Quiet talking | Nothing | Nothing | Nothing (2 frames at most) |
+| Medium talking | Nothing | Nothing | Nothing (1 frame at most) |
+
+In frames that were confidently speech, talking measured a median of -49 dBFS
+(quiet) and -43 dBFS (medium). The loudest frame of the medium clip was -29
+dBFS. The median level of the other clips was -42 to -55 dBFS.
+
+## What this shows
+
+- **Neither mode named the mouse clicks correctly.** YAMNet heard them mostly
+  as typing, as it did with 7 of 40 ESC-50 mouse clicks, so labels reached the
+  intended recommendation by the wrong route. The detector found clicking in 8
+  frames, but typing in 21.
+- **The detector finds more but adds a wrong second category.** It found more
+  frames of the right sound (35 knocking frames against 20; 8 clicking frames
+  against none). But on two of the three sound clips it also triggered a wrong
+  second category, so it recommended general focus audio where one
+  intervention was intended. Labels gave the intended recommendation for all
+  three.
+- **No false alarms from talking.** The detector's "other" class had never
+  heard talking (the first limit above), yet neither talking clip triggered
+  anything in either mode.
+- **Quiet and medium talk stayed well below the loud-speech level**, so they
+  were ignored, as decision D4 intends. No loud clip was recorded, so whether
+  loud talk reaches -20 dBFS on this microphone is untested. The low levels
+  throughout suggest the input volume was low.
+
+## Limits of this test
+
+- Five clips, one person, one room and one microphone, about two minutes in
+  all. They show how the app behaves on real sound, not how accurate it is.
+- I knew what each clip contained but not when each sound happened, so the
+  results are per clip, not per frame.
+- No loud talking, music, chewing or alarms, and no clip with several sounds
+  at once.

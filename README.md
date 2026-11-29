@@ -69,6 +69,10 @@ It evaluates the app's own task: detecting five target sounds among all 50
 classes with the app's frame rule, for YAMNet labels and for trained frame
 detectors. It writes `docs/evaluation/app-task-results.json`.
 
+To draw the report's charts into `docs/figures/` from the same results, run
+`python scripts/make_figures.py`. It stops if its recomputed figures differ
+from the published ones.
+
 To rebuild the optional trained detector shipped in `models/` (see
 `models/README.md`), run `python scripts/train_frame_detector.py` after the
 evaluation above.

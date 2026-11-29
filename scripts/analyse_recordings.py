@@ -2,8 +2,9 @@
 
 Usage: python scripts/analyse_recordings.py [folder]   (default: data/recordings)
 
-Each file is analysed exactly as the app does it (default settings), and the
-results are written to docs/evaluation/real-recordings.md for the report. The
+Each file is analysed exactly as the app does it, with default settings, in
+both detection modes: YAMNet labels (the default) and the trained detector.
+The results are written to docs/evaluation/real-recordings.md for the report. The
 recordings themselves stay in data/, which git ignores. Name each file after
 what it contains, for example typing.wav or loud-speech.wav.
 """
@@ -21,10 +22,17 @@ sys.path.insert(0, str(ROOT / "src"))
 from sensoryaware.audio import AudioLoadError, frame_levels_db, load_audio  # noqa: E402
 from sensoryaware.config import DEFAULT_CONFIG  # noqa: E402
 from sensoryaware.decision import decide  # noqa: E402
+from sensoryaware.detector import (  # noqa: E402
+    DETECTION_THRESHOLD,
+    FrameDetector,
+    add_detector_scores,
+    use_trained_detector,
+)
 from sensoryaware.model import YamnetClassifier  # noqa: E402
 
 RESULTS = ROOT / "docs" / "evaluation" / "real-recordings.md"
 AUDIO_TYPES = {".wav", ".flac", ".ogg", ".mp3"}
+DETECTOR_CONFIG = use_trained_detector(DEFAULT_CONFIG)
 
 
 def speech_levels(predictions, threshold):
@@ -35,13 +43,20 @@ def speech_levels(predictions, threshold):
     return predictions.levels_db[confident]
 
 
-def analyse(path, classifier):
+def recommendation(decision):
+    return decision.intervention.name if decision.intervention else "None"
+
+
+def analyse(path, classifier, detector):
     waveform = load_audio(path)
-    predictions = classifier.classify(waveform)
+    predictions, embeddings = classifier.analyse(waveform)
     predictions = dataclasses.replace(
         predictions, levels_db=frame_levels_db(waveform, predictions.num_frames)
     )
     decision = decide(predictions, DEFAULT_CONFIG)
+    detector_decision = decide(
+        add_detector_scores(predictions, detector, embeddings), DETECTOR_CONFIG
+    )
     speech = next(c for c in DEFAULT_CONFIG.categories if c.id == "speech")
     levels = speech_levels(predictions, DEFAULT_CONFIG.score_threshold(speech))
     return {
@@ -49,8 +64,8 @@ def analyse(path, classifier):
         "seconds": len(waveform) / 16000,
         "frames": predictions.num_frames,
         "top3": ", ".join(f"{r.label} {r.score:.2f}" for r in predictions.top_k(3)),
-        "evidence": decision.evidence,
-        "recommendation": decision.intervention.name if decision.intervention else "None",
+        "labels": (recommendation(decision), decision.evidence),
+        "detector": (recommendation(detector_decision), detector_decision.evidence),
         "loudness": (float(np.median(predictions.levels_db)), float(predictions.levels_db.max())),
         "speech_frames": len(levels),
         "speech_level": f"{np.median(levels):.0f}" if len(levels) else "-",
@@ -63,11 +78,11 @@ def main():
     if not files:
         raise SystemExit(f"No WAV, FLAC, OGG or MP3 files in {folder}")
 
-    classifier = YamnetClassifier()
+    classifier, detector = YamnetClassifier(), FrameDetector.load()
     rows = []
     for path in files:
         try:
-            rows.append(analyse(path, classifier))
+            rows.append(analyse(path, classifier, detector))
         except AudioLoadError as error:
             print(f"Skipped {path.name}: {error}")
 
@@ -77,34 +92,40 @@ def main():
         "",
         f"Run on {date.today().isoformat()} with the default settings: score "
         f"threshold {DEFAULT_CONFIG.min_score}, {DEFAULT_CONFIG.min_frames} frames; "
-        "loud speech at score 0.6 and -20 dBFS. Produced by "
-        "`scripts/analyse_recordings.py`; the recordings are not committed.",
+        "loud speech at score 0.6 and -20 dBFS. The trained detector mode switches "
+        "clicking, typing, banging and alarms to the detector (probability "
+        f"{DETECTION_THRESHOLD}), as the app's sidebar option does; chewing and loud "
+        "speech keep YAMNet's labels. Produced by `scripts/analyse_recordings.py`; "
+        "the recordings are not committed.",
         "",
         "## Recommendation per recording",
         "",
-        "| Recording | Length (s) | Recommendation | Top 3 YAMNet labels (mean score) |",
-        "| --- | --- | --- | --- |",
+        "| Recording | Length (s) | YAMNet labels (default) | Trained detector "
+        "| Top 3 YAMNet labels (mean score) |",
+        "| --- | --- | --- | --- | --- |",
     ]
     for r in rows:
         lines.append(
-            f"| {r['file']} | {r['seconds']:.1f} | {r['recommendation']} | {r['top3']} |"
+            f"| {r['file']} | {r['seconds']:.1f} | {r['labels'][0]} "
+            f"| {r['detector'][0]} | {r['top3']} |"
         )
-    lines += [
-        "",
-        "## Frames detected per category",
-        "",
-        "Frames that met the category's rule, out of the total. A category "
-        f"triggers at {DEFAULT_CONFIG.min_frames} or more. * = triggered.",
-        "",
-        "| Recording | " + " | ".join(names) + " |",
-        "| --- | " + " | ".join("---" for _ in names) + " |",
-    ]
-    for r in rows:
-        cells = [
-            f"{e.frames_detected}/{e.total_frames}{' *' if e.triggered else ''}"
-            for e in r["evidence"]
+    for mode, title in [("labels", "YAMNet labels (default)"), ("detector", "trained detector")]:
+        lines += [
+            "",
+            f"## Frames detected per category: {title}",
+            "",
+            "Frames that met the category's rule, out of the total. A category "
+            f"triggers at {DEFAULT_CONFIG.min_frames} or more. * = triggered.",
+            "",
+            "| Recording | " + " | ".join(names) + " |",
+            "| --- | " + " | ".join("---" for _ in names) + " |",
         ]
-        lines.append(f"| {r['file']} | " + " | ".join(cells) + " |")
+        for r in rows:
+            cells = [
+                f"{e.frames_detected}/{e.total_frames}{' *' if e.triggered else ''}"
+                for e in r[mode][1]
+            ]
+            lines.append(f"| {r['file']} | " + " | ".join(cells) + " |")
     lines += [
         "",
         "## Loudness (dBFS)",
