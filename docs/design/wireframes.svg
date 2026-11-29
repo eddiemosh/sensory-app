@@ -129,26 +129,28 @@
   <rect x="975" y="290" width="240" height="44" rx="4" fill="#dcfce7" stroke="#86efac"/>
   <text x="985" y="308" font-size="10" font-weight="bold" fill="#14532d">Gentle instrumental audio:</text>
   <text x="985" y="324" font-size="9" fill="#14532d">soft, low-tempo music over small sounds</text>
-  <rect x="975" y="346" width="240" height="6" rx="2" fill="#cbd5e1"/>
-  <rect x="975" y="358" width="240" height="6" rx="2" fill="#cbd5e1"/>
-  <rect x="975" y="370" width="150" height="6" rx="2" fill="#cbd5e1"/>
-  <text x="975" y="394" font-size="9" fill="#64748b">Plain-language explanation of why</text>
-  <rect x="975" y="404" width="240" height="152" fill="#ffffff" stroke="#cbd5e1"/>
-  <line x1="975" y1="420" x2="1215" y2="420" stroke="#cbd5e1"/>
-  <text x="980" y="415" font-size="8" font-weight="bold" fill="#334155">Category</text>
-  <text x="1040" y="415" font-size="8" font-weight="bold" fill="#334155">Frames</text>
-  <text x="1085" y="415" font-size="8" font-weight="bold" fill="#334155">Peak</text>
-  <text x="1115" y="415" font-size="8" font-weight="bold" fill="#334155">Label</text>
-  <text x="1178" y="415" font-size="8" font-weight="bold" fill="#334155">Rule?</text>
-  <text x="980" y="436" font-size="8" fill="#475569">Clicking</text><text x="1040" y="436" font-size="8" fill="#475569">1 of 12</text><text x="1085" y="436" font-size="8" fill="#475569">0.21</text><text x="1115" y="436" font-size="8" fill="#475569">Clicking</text><text x="1178" y="436" font-size="8" fill="#475569">No</text>
-  <text x="980" y="456" font-size="8" fill="#475569">Typing</text><text x="1040" y="456" font-size="8" fill="#475569">7 of 12</text><text x="1085" y="456" font-size="8" fill="#475569">0.62</text><text x="1115" y="456" font-size="8" fill="#475569">Typing</text><text x="1178" y="456" font-size="8" font-weight="bold" fill="#14532d">Yes</text>
-  <text x="980" y="476" font-size="8" fill="#475569">Chewing</text><text x="1040" y="476" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="476" font-size="8" fill="#475569">0.01</text><text x="1115" y="476" font-size="8" fill="#475569">-</text><text x="1178" y="476" font-size="8" fill="#475569">No</text>
-  <text x="980" y="496" font-size="8" fill="#475569">Banging</text><text x="1040" y="496" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="496" font-size="8" fill="#475569">0.03</text><text x="1115" y="496" font-size="8" fill="#475569">-</text><text x="1178" y="496" font-size="8" fill="#475569">No</text>
-  <text x="980" y="516" font-size="8" fill="#475569">Alarms</text><text x="1040" y="516" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="516" font-size="8" fill="#475569">0.00</text><text x="1115" y="516" font-size="8" fill="#475569">-</text><text x="1178" y="516" font-size="8" fill="#475569">No</text>
-  <text x="980" y="536" font-size="8" fill="#475569">Loud speech</text><text x="1040" y="536" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="536" font-size="8" fill="#475569">0.21</text><text x="1115" y="536" font-size="8" fill="#475569">Speech</text><text x="1178" y="536" font-size="8" fill="#475569">No</text>
-  <text x="975" y="574" font-size="9" fill="#64748b">Per-category evidence table</text>
-  <rect x="975" y="586" width="240" height="30" rx="4" fill="#fef9c3" stroke="#fde047"/>
-  <text x="985" y="605" font-size="9" fill="#713f12">Warnings, e.g. clip too short for the rule</text>
+  <rect x="975" y="341" width="150" height="20" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="985" y="355" font-size="9" fill="#334155">Open playlist in Spotify</text>
+  <rect x="975" y="372" width="240" height="6" rx="2" fill="#cbd5e1"/>
+  <rect x="975" y="384" width="240" height="6" rx="2" fill="#cbd5e1"/>
+  <rect x="975" y="396" width="150" height="6" rx="2" fill="#cbd5e1"/>
+  <text x="975" y="420" font-size="9" fill="#64748b">Plain-language explanation of why</text>
+  <rect x="975" y="430" width="240" height="152" fill="#ffffff" stroke="#cbd5e1"/>
+  <line x1="975" y1="446" x2="1215" y2="446" stroke="#cbd5e1"/>
+  <text x="980" y="441" font-size="8" font-weight="bold" fill="#334155">Category</text>
+  <text x="1040" y="441" font-size="8" font-weight="bold" fill="#334155">Frames</text>
+  <text x="1085" y="441" font-size="8" font-weight="bold" fill="#334155">Peak</text>
+  <text x="1115" y="441" font-size="8" font-weight="bold" fill="#334155">Label</text>
+  <text x="1178" y="441" font-size="8" font-weight="bold" fill="#334155">Rule?</text>
+  <text x="980" y="462" font-size="8" fill="#475569">Clicking</text><text x="1040" y="462" font-size="8" fill="#475569">1 of 12</text><text x="1085" y="462" font-size="8" fill="#475569">0.21</text><text x="1115" y="462" font-size="8" fill="#475569">Clicking</text><text x="1178" y="462" font-size="8" fill="#475569">No</text>
+  <text x="980" y="482" font-size="8" fill="#475569">Typing</text><text x="1040" y="482" font-size="8" fill="#475569">7 of 12</text><text x="1085" y="482" font-size="8" fill="#475569">0.62</text><text x="1115" y="482" font-size="8" fill="#475569">Typing</text><text x="1178" y="482" font-size="8" font-weight="bold" fill="#14532d">Yes</text>
+  <text x="980" y="502" font-size="8" fill="#475569">Chewing</text><text x="1040" y="502" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="502" font-size="8" fill="#475569">0.01</text><text x="1115" y="502" font-size="8" fill="#475569">-</text><text x="1178" y="502" font-size="8" fill="#475569">No</text>
+  <text x="980" y="522" font-size="8" fill="#475569">Banging</text><text x="1040" y="522" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="522" font-size="8" fill="#475569">0.03</text><text x="1115" y="522" font-size="8" fill="#475569">-</text><text x="1178" y="522" font-size="8" fill="#475569">No</text>
+  <text x="980" y="542" font-size="8" fill="#475569">Alarms</text><text x="1040" y="542" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="542" font-size="8" fill="#475569">0.00</text><text x="1115" y="542" font-size="8" fill="#475569">-</text><text x="1178" y="542" font-size="8" fill="#475569">No</text>
+  <text x="980" y="562" font-size="8" fill="#475569">Loud speech</text><text x="1040" y="562" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="562" font-size="8" fill="#475569">0.21</text><text x="1115" y="562" font-size="8" fill="#475569">Speech</text><text x="1178" y="562" font-size="8" fill="#475569">No</text>
+  <text x="975" y="600" font-size="9" fill="#64748b">Per-category evidence table</text>
+  <rect x="975" y="612" width="240" height="30" rx="4" fill="#fef9c3" stroke="#fde047"/>
+  <text x="985" y="631" font-size="9" fill="#713f12">Warnings, e.g. clip too short for the rule</text>
 
   <!-- ============ Annotation markers ============ -->
   <g font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">
@@ -161,8 +163,8 @@
     <circle cx="809" cy="214" r="9" fill="#334155"/><text x="809" y="218">7</text>
     <circle cx="1215" cy="132" r="9" fill="#334155"/><text x="1215" y="136">8</text>
     <circle cx="1215" cy="278" r="9" fill="#334155"/><text x="1215" y="282">9</text>
-    <circle cx="1215" cy="404" r="9" fill="#334155"/><text x="1215" y="408">10</text>
-    <circle cx="1215" cy="586" r="9" fill="#334155"/><text x="1215" y="590">11</text>
+    <circle cx="1215" cy="430" r="9" fill="#334155"/><text x="1215" y="434">10</text>
+    <circle cx="1215" cy="612" r="9" fill="#334155"/><text x="1215" y="616">11</text>
   </g>
 
   <!-- ============ Key ============ -->
@@ -189,9 +191,9 @@
     <text x="54" y="840">Consent gate: nothing else appears until the box is ticked (NFR6).</text>
     <text x="664" y="745">Upload a file or record one clip (FR1); unreadable audio shows an error instead (FR2).</text>
     <text x="664" y="764">Always YAMNet's own top five labels, even in trained mode, to show what was heard (FR4).</text>
-    <text x="664" y="783">One category gives its intervention, two or more give general focus audio (FR7–FR9).</text>
+    <text x="664" y="783">Intervention for one category, general focus for two or more, and a Spotify link (FR7–9, FR14).</text>
     <text x="664" y="802">Evidence: frames that met the rule for each category, so the result can be checked (FR10).</text>
     <text x="664" y="821">Warnings, e.g. a configured label YAMNet lacks, or a clip too short for the rule (FR11).</text>
   </g>
-  <text x="30" y="870" font-size="10" fill="#64748b">Low-fidelity wireframes, drawn on 2026-11-16 from the first build and updated on 2026-11-25 for FR12 and FR13. Example values are illustrative, not real output.</text>
+  <text x="30" y="870" font-size="10" fill="#64748b">Low-fidelity wireframes, drawn on 2026-11-16 from the first build and updated on 2026-11-25 for FR12 and FR13, and on 2026-11-29 for FR14. Example values are illustrative, not real output.</text>
 </svg>

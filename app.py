@@ -10,7 +10,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 from sensoryaware.audio import AudioLoadError, frame_levels_db, load_audio  # noqa: E402
-from sensoryaware.config import DEFAULT_CONFIG  # noqa: E402
+from sensoryaware.config import DEFAULT_CONFIG, PLAYLISTS  # noqa: E402
 from sensoryaware.decision import decide  # noqa: E402
 from sensoryaware.detector import (  # noqa: E402
     FrameDetector,
@@ -99,6 +99,13 @@ def show_decision(decision):
     st.subheader("Recommendation")
     if decision.intervention:
         st.success(f"**{decision.intervention.name}**: {decision.intervention.description}")
+        playlist = PLAYLISTS.get(decision.intervention.id)
+        if playlist:
+            st.link_button(f"Open {playlist.name} in Spotify", playlist.url, icon="🎧")
+            st.caption(
+                "A suggested playlist. It opens in Spotify in a new tab; this app sends "
+                "nothing to Spotify, and you choose whether to play it."
+            )
     else:
         st.info("No intervention recommended.")
     st.write(decision.explanation)

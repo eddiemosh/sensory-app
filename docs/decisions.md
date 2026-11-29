@@ -174,6 +174,15 @@ Route 1 remains the fallback for anyone without Premium.
 product to another company's API terms and quota policy, which is a
 dependency risk.
 
+**Update (2026-11-29): route 1 built first (FR14).** Each recommendation now
+has a link to a Spotify playlist: Peaceful Piano for gentle instrumental
+audio, Brown Noise for stronger masking and Deep Focus for general focus.
+All three are Spotify's own playlists, set in `config.py`. The app only
+shows the link, so it sends nothing to Spotify, needs no account linking and
+works without Premium; the user presses play. Automatic playback (route 2)
+remains future work, because it needs a registered Spotify app, sign-in and
+Premium and would take time away from the report before the deadline.
+
 **Update (2026-11-24): evidence for and against D3.** A second evaluation
 measured the app's own task on ESC-50 (`evaluation.md`, "The app's own
 task"):

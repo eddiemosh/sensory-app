@@ -684,3 +684,44 @@ problem, deleted the copies at my request and checked the recorder set-up.
 **AI assistance**: Claude converted the clips, extended the script to run
 both modes, ran the analysis, drafted the write-up and added the results to
 the report draft at my request.
+
+---
+
+## 2026-11-29: Spotify playlist links (FR14)
+
+**Done**
+- Each recommendation now has an "Open ... in Spotify" button for a
+  suggested playlist: Peaceful Piano for gentle instrumental audio, Brown
+  Noise for stronger masking and Deep Focus for general focus. All three are
+  Spotify's own playlists; each link was checked on 2026-11-29. They are set
+  in `config.py` (`PLAYLISTS`), which accepts only
+  `https://open.spotify.com/playlist/` links. The app only shows the link:
+  it sends nothing to Spotify, and the browser opens it when I click. This
+  is route 1 of decision D5; automatic playback (route 2) stays future work.
+- FR14 (Could) added to `requirements.md`, `traceability.md`, the design
+  notes and the README; D5 updated.
+- Tests: six unit tests (`tests/test_playlists.py`) and four system tests.
+  All 111 fast tests pass.
+- Mutation checks: never showing the link made 3 tests fail, and removing
+  the check that a link is a Spotify playlist made 5 fail. `traceability.md`
+  now lists all ten caught faults; it had said six, missing the loudness
+  gate (16 November) and the detection-method switch (24 November).
+- Checked in the running app with Edge: the button links to the right
+  playlist, opens a new tab, and the page logs no errors. Retook the results
+  screenshots (`app-results.png`, `app-mode-comparison.png`) and added the
+  button to the wireframes.
+
+**Found while checking**
+- A web page cannot open a playlist or start sound by itself: browsers block
+  new tabs and audio that the user did not click for. Spotify's in-page
+  player plays full tracks only when the listener is signed in to Spotify in
+  that browser and the page grants a permission Streamlit does not set;
+  otherwise it plays 30-second previews. Starting playback automatically
+  needs route 2 (Spotify's Web API).
+
+**Still open**
+- Update the report draft (4.1, 4.4, 6, 7, Figures 8 to 10 and the AI
+  declaration).
+
+**AI assistance**: Claude chose and checked the playlists, wrote the code and
+tests, ran the checks and updated the docs and figures at my request.

@@ -14,12 +14,12 @@ module. Data flows left to right and the decision comes back to the interface.
 
 | Module | Responsibility | Depends on | Requirements |
 | --- | --- | --- | --- |
-| `app.py` | Streamlit interface: notice, consent gate, settings, input, results | Streamlit and the modules below | FR1, FR4, FR5, NFR4, NFR6 |
+| `app.py` | Streamlit interface: notice, consent gate, settings, input, results, playlist link | Streamlit and the modules below | FR1, FR4, FR5, FR14, NFR4, NFR6 |
 | `audio.py` | Decode an upload or recording, convert to 16 kHz mono, reject bad input; measure each frame's loudness | soundfile, SciPy | FR1, FR2, FR12 |
 | `model.py` | Run YAMNet: per-frame scores for 521 labels, and embeddings | TensorFlow, TensorFlow Hub | FR3, NFR3 |
 | `predictions.py` | Hold the frames × labels score table; rank the top labels | NumPy | FR4 |
 | `decision.py` | Apply the rules; produce intervention, explanation, evidence | NumPy only | FR6–FR12, NFR2, NFR5 |
-| `config.py` | Default categories, labels, interventions and thresholds | `decision.py` | FR5 |
+| `config.py` | Default categories, labels, interventions and thresholds; the Spotify playlist for each intervention | `decision.py` | FR5, FR14 |
 | `detector.py` | Optional trained frame detector: loads `models/frame_detector.npz`, adds its probabilities to the frame scores, switches four categories to them | NumPy (scikit-learn only to train) | FR13 |
 | `evaluation.py` | Offline ESC-50 comparison (not used by the app) | scikit-learn | ML investigation |
 
@@ -122,8 +122,9 @@ The interface is a single page that reveals itself in three states:
    microphone (FR1). Problems with the audio are shown here as an error in
    place of results (FR2).
 3. **Results.** The recording can be played back, then come the top five
-   sounds (FR4), the recommendation (FR7–FR9), the explanation and a
-   per-category evidence table (FR10), and any warnings (FR11).
+   sounds (FR4), the recommendation (FR7–FR9) with a link to its Spotify
+   playlist (FR14), the explanation and a per-category evidence table (FR10),
+   and any warnings (FR11).
 
 The settings sidebar is visible in every state, and changing a setting re-runs
 the analysis immediately (FR5).
@@ -132,7 +133,8 @@ These wireframes were drawn on 2026-11-16, after the first build, to document
 the layout; the requirements they implement were written first (commit
 `4be7598`). On 2026-11-25 they were updated with the controls added since (the
 detection method and the speech loudness slider) and annotated: the numbered
-parts are explained in the key under them. Example values are illustrative.
+parts are explained in the key under them. On 2026-11-29 the playlist link
+(FR14) was added under the recommendation. Example values are illustrative.
 
 PNG copies of all four diagrams, for the report, are in `../figures/`. They
 were exported from these SVG files with a web browser.
@@ -145,4 +147,5 @@ were exported from these SVG files with a web browser.
 | Hosted | Streamlit Community Cloud | Deploy `app.py` from `main`, Python 3.11, invited viewers only |
 
 In both modes the only outbound request the app makes is the one-time YAMNet
-download from TensorFlow Hub.
+download from TensorFlow Hub. A playlist link is opened by the user's browser
+when they click it; the app itself sends nothing to Spotify.

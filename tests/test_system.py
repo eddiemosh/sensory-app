@@ -20,7 +20,7 @@ from streamlit.testing.v1 import AppTest
 
 import sensoryaware.detector
 import sensoryaware.model
-from sensoryaware.config import DEFAULT_CONFIG
+from sensoryaware.config import DEFAULT_CONFIG, PLAYLISTS
 from sensoryaware.detector import DETECTOR_CATEGORIES, OTHER
 from sensoryaware.predictions import FramePredictions
 
@@ -190,6 +190,31 @@ def test_two_recurring_categories_get_general_focus(app):
     FakeClassifier.frames_by_label = {"Typing": [0, 1, 2, 3], "Bang": [5, 6, 7, 8]}
     upload(consent(app))
     assert "General focus audio" in recommendation(app)
+
+
+@pytest.mark.parametrize(
+    "frames_by_label, intervention_id",
+    [
+        ({"Typing": [0, 2, 4, 6, 8]}, "gentle_instrumental"),
+        ({"Alarm": [1, 2, 3, 4, 5, 6]}, "stronger_masking"),
+        ({"Typing": [0, 1, 2, 3], "Bang": [5, 6, 7, 8]}, "general_focus"),
+    ],
+)
+def test_recommendation_links_to_its_spotify_playlist(app, frames_by_label, intervention_id):
+    """FR14: the recommendation offers its configured playlist as a link."""
+    FakeClassifier.frames_by_label = frames_by_label
+    upload(consent(app))
+    assert len(app.link_button) == 1
+    playlist = PLAYLISTS[intervention_id]
+    assert app.link_button[0].proto.url == playlist.url
+    assert app.link_button[0].value == f"Open {playlist.name} in Spotify"
+
+
+def test_no_playlist_link_without_a_recommendation(app):
+    FakeClassifier.frames_by_label = {"Bang": [3, 4]}
+    upload(consent(app))
+    assert "No intervention recommended" in recommendation(app)
+    assert len(app.link_button) == 0
 
 
 def test_explanation_is_shown_with_the_decision(app):

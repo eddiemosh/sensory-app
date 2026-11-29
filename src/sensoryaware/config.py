@@ -1,10 +1,32 @@
-"""Default rules. Labels are real YAMNet class names.
+"""Default rules, and the Spotify playlist suggested for each intervention.
+
+Labels are real YAMNet class names.
 
 The score threshold and frame count are provisional starting points: they have
 not been tuned or measured, and should be set from the ESC-50 evaluation.
 """
 
+from dataclasses import dataclass
+
 from sensoryaware.decision import EngineConfig, Intervention, SoundCategory
+
+SPOTIFY_PLAYLIST_PREFIX = "https://open.spotify.com/playlist/"
+
+
+@dataclass(frozen=True)
+class Playlist:
+    """A Spotify playlist suggested for an intervention (FR14, decision D5 route 1).
+
+    The app only shows a link: it sends nothing to Spotify and starts no
+    playback, so it works for any user, with or without Spotify Premium.
+    """
+
+    name: str
+    url: str
+
+    def __post_init__(self):
+        if not self.url.startswith(SPOTIFY_PLAYLIST_PREFIX):
+            raise ValueError(f"{self.name}: not a Spotify playlist link: {self.url!r}")
 
 GENTLE_INSTRUMENTAL = Intervention(
     "gentle_instrumental",
@@ -21,6 +43,16 @@ GENERAL_FOCUS = Intervention(
     "General focus audio",
     "A general focus playlist for environments with several distracting sounds.",
 )
+
+# Spotify's own playlists, chosen to match each intervention's description;
+# swap in your own. Each link was checked on 2026-11-29.
+PLAYLISTS = {
+    GENTLE_INSTRUMENTAL.id: Playlist(
+        "Peaceful Piano", SPOTIFY_PLAYLIST_PREFIX + "37i9dQZF1DX4sWSpwq3LiO"
+    ),
+    STRONGER_MASKING.id: Playlist("Brown Noise", SPOTIFY_PLAYLIST_PREFIX + "37i9dQZF1DX4hpot8sYudB"),
+    GENERAL_FOCUS.id: Playlist("Deep Focus", SPOTIFY_PLAYLIST_PREFIX + "37i9dQZF1DWZeKCadgRdKQ"),
+}
 
 DEFAULT_CONFIG = EngineConfig(
     categories=(

@@ -42,6 +42,10 @@ streamlit run app.py --server.address localhost
 The flag keeps the app private to your computer; without it, the committed
 config binds to all network addresses so that hosting works.
 
+Each recommendation links to a Spotify playlist. To use your own, change
+`PLAYLISTS` in `src/sensoryaware/config.py`; only
+`https://open.spotify.com/playlist/...` links are accepted.
+
 To print the top five classes for one file:
 
 ```bash
