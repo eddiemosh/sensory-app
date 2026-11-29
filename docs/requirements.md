@@ -48,7 +48,7 @@ checked (NFR4 only partly: a test plus a review of the interface wording).
 | US7 | As a user, I want the option of a detector trained for the sounds this app cares about, so that sounds such as mouse clicks are found more reliably. |
 | US8 | As a user, I want to be told when a new recording is more disruptive than my last one, so that I can switch to stronger audio. |
 | US9 | As a user, I want recommendations while I am still recording, so that I do not have to stop to see them. |
-| US10 | As a user, I want Spotify to open the recommended playlist by itself the first time a recommendation comes up, so that I do not have to click. |
+| US10 | As a user, I want Spotify to open by itself for the first recommendation, in the Spotify app if I have it, without being taken away from the app. |
 | US11 | As a user, I want to see how the sounds changed during a recording and how my session has gone, so that I can understand and trust the recommendations. |
 
 ## Functional requirements
@@ -71,7 +71,7 @@ checked (NFR4 only partly: a test plus a review of the interface wording).
 | FR14 | Each recommended intervention shall offer a link to a configured Spotify playlist. The app shall not start playback or send anything to Spotify. | US4, D5 | Could |
 | FR15 | When a recording needs a stronger intervention than the previous recording in the same session, the system shall say so and offer the stronger intervention's playlist. It shall keep only each recording's recommendation, never its audio, and only until the page is closed or reloaded. | US8, D6 | Could |
 | FR16 | While the user is listening live, the system shall analyse each 10 seconds of audio as it arrives, show its recommendation and compare it with the previous 10 seconds (FR15). It shall not save the pieces of audio. | US9, D7 | Could |
-| FR17 | When the user turns on auto-open before listening live, the system shall open a tab when listening starts and send it to the Spotify playlist of the first recommendation in that listening session; later recommendations shall only prompt (FR15). | US10, D8 | Could |
+| FR17 | In live mode, unless the user turns it off, the first recommendation of a listening session shall show its Spotify playlist in a player on the page and, on a computer, try to open it in the Spotify app if installed. No tab shall be opened, and nothing shall open before the microphone permission. Later recommendations shall only prompt (FR15). | US10, D8 | Could |
 | FR18 | For each recording or live period, the system shall chart each selected category's score per frame against its threshold, marking the frames that counted, and chart each frame's loudness against the loud-speech level. | US11, US5 | Could |
 | FR19 | The system shall summarise the browser session: how many recordings or live periods were analysed, the strength of each recommendation in order, how often each recommendation came up and which sounds met the rule. It shall keep only those derived values, never audio, and only until the page is closed or reloaded. | US11, D9 | Could |
 

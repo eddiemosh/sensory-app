@@ -16,13 +16,12 @@ _listener = components.declare_component(
 )
 
 
-def listen(key: str, auto_open: bool = False, open_for: str | None = None,
-           open_url: str | None = None):
+def listen(key: str, open_for: str | None = None, app_url: str | None = None):
     """Show Start/Stop listening; return the latest piece the browser sent, or None.
 
-    With `auto_open`, the browser opens a waiting tab when listening starts, and
-    sends it to `open_url` once that is set for listening session `open_for`
-    (FR17).
+    Once `app_url` (a `spotify:` link) is set for listening session `open_for`,
+    the browser tries once to open it in the Spotify app, on a computer only
+    (FR17). No tab is opened.
     """
-    return _listener(seconds=LIVE_SECONDS, auto_open=auto_open, open_for=open_for,
-                     open_url=open_url, key=key, default=None)
+    return _listener(seconds=LIVE_SECONDS, open_for=open_for, app_url=app_url,
+                     key=key, default=None)

@@ -377,3 +377,22 @@ recommendation; still never audio, nothing is written or sent anywhere, and
 it is cleared when the page is closed or reloaded. The privacy notice says
 so. The charts explain a decision (US5) but add nothing the evidence table
 does not already state in numbers.
+
+**Revised (2026-11-29, my decision): no tab; a player in the page.** The
+waiting tab took me away from the app, and opened before the microphone
+permission. Now nothing opens when listening starts, so the permission
+prompt comes first. The toggle is on by default. When the first
+recommendation of a listening session comes up, the app shows that playlist
+in Spotify's player inside the page (the web route), placed under the
+recorder so that later results do not reload it. On a computer the recorder
+also tries once to open the playlist in the Spotify app through a
+`spotify:` link in a hidden frame; the browser may ask first, and if no app
+is installed nothing happens and the player is there. Phones skip the app:
+they block opening an app without a tap, and leaving the browser would stop
+the microphone. Browsers cannot tell a page whether an app is installed, so
+"app if installed, otherwise web" means trying the app and always offering
+the in-page player. The player plays full tracks only when the user is
+signed in to Spotify in that browser, otherwise 30-second previews. The
+"Open ... in Spotify" buttons use Spotify's web links, which phones open in
+the Spotify app when it is installed. Playlist IDs must be letters and
+digits only, since they are put into the app link and the player address.

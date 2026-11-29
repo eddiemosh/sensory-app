@@ -137,6 +137,12 @@ def use_trained_detector(at):
     return at
 
 
+
+def table_with(at, column):
+    """The first table that has the given column (tables move as the layout changes)."""
+    return next(t.value for t in at.table if column in t.value.columns)
+
+
 def recommendation(at):
     texts = [s.value for s in at.success] + [i.value for i in at.info]
     return " ".join(texts)
@@ -186,9 +192,9 @@ def test_uploaded_recurring_typing_gets_gentle_instrumental(app):
     assert not app.exception
     assert FakeClassifier.calls >= 1
     assert "Gentle instrumental audio" in recommendation(app)
-    top_sounds = app.table[0].value
+    top_sounds = table_with(app, "Sound")
     assert len(top_sounds) == 5
-    evidence = app.table[1].value
+    evidence = table_with(app, "Category")
     typing = evidence[evidence["Category"] == "Typing"].iloc[0]
     assert typing["Met the rule"] == "Yes"
     assert typing["Frames detected"] == f"5 of {NUM_FRAMES}"
@@ -327,62 +333,79 @@ def test_more_disruptive_period_prompts_a_switch_while_listening(app):
     assert app.link_button[0].value == "Switch to Brown Noise in Spotify"
 
 
-# --- Opening Spotify for the first live recommendation (FR17) ----------------
+# --- Spotify for the first live recommendation (FR17) ------------------------
 
 AUTO_OPEN = "Open Spotify automatically for the first recommendation"
 
 
-def auto_open_on(at):
-    next(t for t in at.toggle if t.label == AUTO_OPEN).set_value(True).run()
-    return at
+def auto_open_toggle(at):
+    return next(t for t in at.toggle if t.label == AUTO_OPEN)
 
 
-def test_auto_open_is_off_by_default_and_sends_no_playlist(app):
-    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+def players(at):
+    """Spotify players shown in the page (st.components.v1.iframe)."""
+    return [e for e in at.get("iframe") if "open.spotify.com/embed/" in e.proto.src]
+
+
+def test_auto_open_is_on_by_default(app):
     listen_live(app)
-    FakeListener.piece = live_piece(1)
-    app.run()
-    assert FakeListener.kwargs["auto_open"] is False
-    assert FakeListener.kwargs["open_url"] is None
+    assert auto_open_toggle(app).value is True
+    assert FakeListener.kwargs["app_url"] is None  # nothing until a recommendation
+    assert players(app) == []
 
 
-def test_first_recommendation_is_sent_to_the_waiting_tab(app):
-    auto_open_on(listen_live(app))
-    assert FakeListener.kwargs["auto_open"] is True
+def test_first_recommendation_shows_a_player_and_tries_the_spotify_app(app):
+    listen_live(app)
     FakeListener.piece = live_piece(1)  # nothing recommended yet
     app.run()
-    assert FakeListener.kwargs["open_url"] is None
+    assert FakeListener.kwargs["app_url"] is None
+    assert players(app) == []
     FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
     FakeListener.piece = live_piece(2)
     app.run()
     assert not app.exception
+    playlist = PLAYLISTS["gentle_instrumental"]
     assert FakeListener.kwargs["open_for"] == "s1"
-    assert FakeListener.kwargs["open_url"] == PLAYLISTS["gentle_instrumental"].url
-    assert "Opened Peaceful Piano in Spotify" in " ".join(c.value for c in app.caption)
+    assert FakeListener.kwargs["app_url"] == playlist.app_url == (
+        "spotify:playlist:" + playlist.url.rsplit("/", 1)[1]
+    )
+    assert [e.proto.src for e in players(app)] == [playlist.embed_url]
 
 
-def test_later_recommendations_do_not_reopen_spotify(app):
+def test_later_recommendations_keep_the_first_player(app):
     FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
-    auto_open_on(listen_live(app))
+    listen_live(app)
     FakeListener.piece = live_piece(1)
     app.run()
     FakeClassifier.frames_by_label = {"Alarm": [1, 2, 3, 4, 5, 6]}
     FakeListener.piece = live_piece(2)
     app.run()
-    assert FakeListener.kwargs["open_url"] == PLAYLISTS["gentle_instrumental"].url
+    assert [e.proto.src for e in players(app)] == [PLAYLISTS["gentle_instrumental"].embed_url]
+    assert FakeListener.kwargs["app_url"] == PLAYLISTS["gentle_instrumental"].app_url
     assert "More disruptive than the previous 10 seconds" in recommendation(app)
 
 
-def test_a_new_listening_session_opens_its_own_first_recommendation(app):
+def test_a_new_listening_session_gets_its_own_first_recommendation(app):
     FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
-    auto_open_on(listen_live(app))
+    listen_live(app)
     FakeListener.piece = live_piece(1)
     app.run()
     FakeClassifier.frames_by_label = {"Alarm": [1, 2, 3, 4, 5, 6]}
     FakeListener.piece = live_piece(1, session="s2")
     app.run()
     assert FakeListener.kwargs["open_for"] == "s2"
-    assert FakeListener.kwargs["open_url"] == PLAYLISTS["stronger_masking"].url
+    assert FakeListener.kwargs["app_url"] == PLAYLISTS["stronger_masking"].app_url
+
+
+def test_turning_auto_open_off_sends_nothing_and_shows_no_player(app):
+    FakeClassifier.frames_by_label = {"Typing": [0, 2, 4, 6, 8]}
+    listen_live(app)
+    auto_open_toggle(app).set_value(False).run()
+    FakeListener.piece = live_piece(1)
+    app.run()
+    assert "Gentle instrumental audio" in recommendation(app)
+    assert FakeListener.kwargs["app_url"] is None
+    assert players(app) == []
 
 
 def test_bad_live_piece_shows_an_error_and_no_results(app):
@@ -486,7 +509,7 @@ def test_trained_detector_drives_its_categories(app):
     upload(app)
     assert not app.exception
     assert "Gentle instrumental audio" in recommendation(app)
-    evidence = app.table[1].value
+    evidence = table_with(app, "Category")
     clicking = evidence[evidence["Category"] == "Clicking and ticking"].iloc[0]
     assert clicking["Peak label"] == "Trained detector: clicking"
     assert clicking["Frames detected"] == f"5 of {NUM_FRAMES}"
@@ -511,7 +534,7 @@ def test_top_sounds_table_lists_only_yamnet_labels(app):
     FakeDetector.frames_by_category = {"alarms": list(range(NUM_FRAMES))}
     use_trained_detector(consent(app))
     upload(app)
-    assert not any(s.startswith("Trained detector") for s in app.table[0].value["Sound"])
+    assert not any(s.startswith("Trained detector") for s in table_with(app, "Sound")["Sound"])
 
 
 # --- Labels the model lacks (FR11) -------------------------------------------

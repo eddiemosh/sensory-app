@@ -51,10 +51,10 @@ so and offers the stronger playlist.
 To get results while you are still recording, choose "Listen live" and press
 Start listening. The app shows a new result every 10 seconds while it keeps
 listening, until you press Stop listening. Your browser will ask for
-microphone permission; this works locally on `localhost`. Turn on "Open
-Spotify automatically for the first recommendation" before starting, and a
-tab opens that goes to the first recommended playlist (allow pop-ups if your
-browser blocks it).
+microphone permission; this works locally on `localhost`. With "Open
+Spotify automatically for the first recommendation" on (the default), the
+first recommended playlist appears in a Spotify player on the page, and on a
+computer the app also tries to open it in the Spotify app.
 
 To print the top five classes for one file:
 

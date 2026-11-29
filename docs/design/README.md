@@ -133,11 +133,13 @@ shows an error instead of results.
 
 ### Opening Spotify for the first live recommendation (FR17, decision D8)
 
-With the toggle on, Start listening also opens a waiting tab, because
-browsers allow new tabs only straight after a click. When the first
-recommendation of that listening session comes up, `app.py` records its
-playlist in the session, reruns, and passes it to the recorder, which sends
-the waiting tab there. Later recommendations only prompt (FR15). In live
+On by default in live mode. Nothing opens when listening starts, so the
+microphone permission comes first. When the first recommendation of a
+listening session comes up, `app.py` records it in the session and reruns.
+A Spotify player for that playlist then appears just under the recorder, in
+a fixed place so that later results do not reload it, and on a computer the
+recorder tries once to open the playlist in the Spotify app (`spotify:`
+link). No tab is opened. Later recommendations only prompt (FR15). In live
 mode YAMNet is loaded as soon as the option is chosen, so the first
 10 seconds are not lost to a model load on a fresh server.
 
@@ -174,8 +176,8 @@ The interface is a single page that reveals itself in three states:
 2. **Choose or record audio.** Upload a file or record one clip with the
    microphone (FR1). Problems with the audio are shown here as an error in
    place of results (FR2).
-3. **Results.** The recording can be played back, then come the top five
-   sounds (FR4), the recommendation (FR7–FR9) with a link to its Spotify
+3. **Results.** The recording can be played back, then come the
+   recommendation (FR7–FR9) with a link to its Spotify
    playlist (FR14), the explanation and a per-category evidence table (FR10),
    and any warnings (FR11). When a recording needs a stronger intervention
    than the one before it, a prompt to switch playlist appears above the link

@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
@@ -132,10 +133,13 @@ def show_decision(decision, stronger_than=None, earlier="your last recording"):
         playlist = PLAYLISTS.get(decision.intervention.id)
         if playlist:
             verb = "Switch to" if stronger_than else "Open"
-            st.link_button(f"{verb} {playlist.name} in Spotify", playlist.url, icon="🎧")
+            st.link_button(
+                f"{verb} {playlist.name} in Spotify", playlist.url, icon="🎧", width="stretch"
+            )
             st.caption(
-                "A suggested playlist. It opens in Spotify in a new tab; this app sends "
-                "nothing to Spotify, and you choose whether to play it."
+                "A suggested playlist. On a phone it opens the Spotify app if you have "
+                "it; otherwise Spotify's web player. This app sends nothing to Spotify, "
+                "and you choose whether to play it."
             )
     else:
         st.info("No intervention recommended.")
@@ -196,18 +200,27 @@ if source == LIVE:
     )
     auto_open = st.toggle(
         "Open Spotify automatically for the first recommendation",
-        help="When you press Start listening, a new tab opens and waits. As soon as "
-        "a recommendation comes up, the tab goes to its Spotify playlist; you still "
-        "press play. Later changes only prompt you. Browsers only allow new tabs "
-        "straight after a click, which is why the tab opens at the start.",
+        value=True,
+        help="When the first recommendation comes up, its Spotify playlist appears "
+        "in a player on this page, so you stay in the app. On a computer, the app "
+        "also tries to open it in the Spotify app, if you have it; your browser may "
+        "ask first. Later changes only prompt you.",
     )
     target = st.session_state.get("auto_open_target") or {}
+    playing = PLAYLISTS.get(target.get("intervention"))
     piece = live_component.listen(
         key="live",
-        auto_open=auto_open,
-        open_for=target.get("session"),
-        open_url=target.get("url"),
+        open_for=target.get("session") if auto_open else None,
+        app_url=playing.app_url if auto_open and playing else None,
     )
+    # The player stays in this fixed place so that later results, which rerun
+    # the page every period, do not reload it and stop the music.
+    if auto_open and playing:
+        components.iframe(playing.embed_url, height=152)
+        st.caption(
+            f"Spotify player: {playing.name}. Press play. You hear full tracks if you "
+            "are signed in to Spotify in this browser, otherwise 30-second previews."
+        )
     # Load YAMNet before the first period arrives: a new period interrupts a
     # run that is still loading the model, so period 1 would otherwise be lost
     # on a fresh server. Errors are reported when analysis runs below.
@@ -222,8 +235,6 @@ if source == LIVE:
     except LivePieceError as error:
         st.error(str(error))
         st.stop()
-    if target.get("session") == piece["session"]:
-        st.caption(f"Opened {target['name']} in Spotify for this session's first recommendation.")
     st.caption(f"Showing the latest {LIVE_SECONDS} seconds (period {number}).")
     earlier = f"the previous {LIVE_SECONDS} seconds"
 else:
@@ -270,15 +281,6 @@ with st.spinner("Analysing audio..."):
             st.error(f"The trained detector could not be loaded. Details: {error}")
             st.stop()
 
-st.subheader("Top sounds detected")
-st.table(
-    [
-        {"Sound": item.label, "Mean score": f"{item.score:.3f}"}
-        for item in yamnet.top_k(5)
-    ]
-)
-st.caption("YAMNet's scores are model confidence values, not probabilities.")
-
 decision = decide(predictions, config)
 current = decision.intervention.id if decision.intervention else None
 previous = previous_recommendation(
@@ -293,6 +295,15 @@ if use_detector:
         "a frame counts when its probability is 0.5 or more. It is experimental: it "
         "has been tried on only a few real recordings, and never on music."
     )
+
+st.subheader("Top sounds detected")
+st.table(
+    [
+        {"Sound": item.label, "Mean score": f"{item.score:.3f}"}
+        for item in yamnet.top_k(5)
+    ]
+)
+st.caption("YAMNet's scores are model confidence values, not probabilities.")
 
 dark = getattr(st.context.theme, "type", None) == "dark"
 with st.expander("Sound over time", expanded=False):
@@ -338,13 +349,12 @@ with st.expander("Your session", expanded=False):
         "or sent anywhere, and it is cleared when you close or reload the page."
     )
 
-# FR17: the first recommendation of a live listening session opens its playlist
-# in the tab the browser opened when listening started. The rerun passes the
-# playlist to the listener; later recommendations only prompt (FR15).
+# FR17: the first recommendation of a live listening session puts its playlist
+# in the player above, and (on a computer) the listener tries the Spotify app.
+# No tab is opened. Later recommendations only prompt (FR15).
 if source == LIVE and auto_open and decision.intervention:
-    playlist = PLAYLISTS.get(decision.intervention.id)
-    if playlist and target.get("session") != piece["session"]:
+    if decision.intervention.id in PLAYLISTS and target.get("session") != piece["session"]:
         st.session_state["auto_open_target"] = {
-            "session": piece["session"], "url": playlist.url, "name": playlist.name
+            "session": piece["session"], "intervention": decision.intervention.id
         }
         st.rerun()

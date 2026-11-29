@@ -17,16 +17,36 @@ SPOTIFY_PLAYLIST_PREFIX = "https://open.spotify.com/playlist/"
 class Playlist:
     """A Spotify playlist suggested for an intervention (FR14, decision D5 route 1).
 
-    The app only shows a link: it sends nothing to Spotify and starts no
-    playback, so it works for any user, with or without Spotify Premium.
+    The app sends nothing to Spotify itself and starts no playback, so it works
+    for any user, with or without Spotify Premium. The same playlist is offered
+    as a web link, a Spotify-app link and an in-page player (FR17).
     """
 
     name: str
     url: str
 
     def __post_init__(self):
-        if not self.url.startswith(SPOTIFY_PLAYLIST_PREFIX):
+        playlist_id = self.url.removeprefix(SPOTIFY_PLAYLIST_PREFIX)
+        if (
+            not self.url.startswith(SPOTIFY_PLAYLIST_PREFIX)
+            or not playlist_id.isascii()
+            or not playlist_id.isalnum()
+        ):
             raise ValueError(f"{self.name}: not a Spotify playlist link: {self.url!r}")
+
+    @property
+    def playlist_id(self) -> str:
+        return self.url.removeprefix(SPOTIFY_PLAYLIST_PREFIX)
+
+    @property
+    def app_url(self) -> str:
+        """Opens the playlist in the Spotify app, where one is installed."""
+        return f"spotify:playlist:{self.playlist_id}"
+
+    @property
+    def embed_url(self) -> str:
+        """Spotify's player for the playlist, shown inside the app's page."""
+        return f"https://open.spotify.com/embed/playlist/{self.playlist_id}"
 
 GENTLE_INSTRUMENTAL = Intervention(
     "gentle_instrumental",

@@ -53,3 +53,16 @@ def test_escalation_order_ranks_every_intervention_once():
 )
 def test_is_stronger_follows_the_escalation_order(intervention, than, expected):
     assert is_stronger(intervention, than) is expected
+
+
+def test_each_playlist_has_app_and_player_links():
+    playlist = PLAYLISTS["stronger_masking"]
+    playlist_id = playlist.url.rsplit("/", 1)[1]
+    assert playlist.app_url == f"spotify:playlist:{playlist_id}"
+    assert playlist.embed_url == f"https://open.spotify.com/embed/playlist/{playlist_id}"
+
+
+@pytest.mark.parametrize("suffix", ["abc/def", "abc?x=1", 'abc"onload=1', "", "ab c"])
+def test_a_playlist_id_must_be_letters_and_digits_only(suffix):
+    with pytest.raises(ValueError):
+        Playlist("Bad", SPOTIFY_PLAYLIST_PREFIX + suffix)

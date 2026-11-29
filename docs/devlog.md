@@ -872,3 +872,35 @@ approach, its tests and docs, and ran the browser check, at my request.
 **AI assistance**: a Claude subagent wrote `visuals.py`, the charts and their
 tests; Claude merged them, fixed the notice and chart heights, checked them
 in the browser and wrote the docs, at my request.
+
+---
+
+## 2026-11-29: Spotify in the page, on by default, and phone layout (FR17 revised)
+
+**Done**
+- At my request: auto-open is on by default; the waiting tab is gone,
+  because it took me away from the app and opened before the microphone
+  permission. Now the first recommendation shows its playlist in Spotify's
+  player inside the page, and on a computer the recorder also tries the
+  Spotify app (`spotify:` link). Phones skip the app launch (blocked without
+  a tap, and it would stop the microphone). Decision D8 revised.
+- Phone layout: the recorder's button is full width with a 44 px touch
+  target, its status wraps and the frame resizes to fit; playlist buttons are
+  full width; the recommendation now comes before the top-sounds table on
+  every screen. The recorder explains a blocked microphone on a page that is
+  not secure, and resumes audio that phones start suspended.
+- Tests: the auto-open tests were rewritten (five system tests) and two unit
+  tests added for the app and player links; tests now find tables by column
+  rather than position. All 177 fast tests pass. Mutation checks: auto-open
+  off by default (4 tests failed) and no player (2 failed).
+- In Edge, desktop and an emulated Pixel 7, fake microphone, Spotify
+  stubbed: no tab opened, the player loaded once and survived the next
+  period, the switch prompt appeared, and the phone layout fitted.
+
+**Not tested**
+- Opening the real Spotify app (it would launch on my computer), and real
+  phones: the phone check was emulation only.
+
+**AI assistance**: Claude redesigned the Spotify behaviour within browser
+limits, made the layout work on phones, updated the tests and docs, and ran
+the browser checks, at my request.

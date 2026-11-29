@@ -54,10 +54,15 @@ def recommendation(at):
     return " ".join([s.value for s in at.success] + [i.value for i in at.info])
 
 
+def table_with(at, column):
+    """The first table that has the given column (tables move as the layout changes)."""
+    return next(t.value for t in at.table if column in t.value.columns)
+
+
 def test_repeated_beeps_get_stronger_masking():
     at = analyse(repeated_beeps())
     assert "Stronger masking audio" in recommendation(at)
-    evidence = at.table[1].value
+    evidence = table_with(at, "Category")
     alarms = evidence[evidence["Category"] == "Alarms and beeps"].iloc[0]
     assert alarms["Met the rule"] == "Yes"
 
@@ -65,7 +70,7 @@ def test_repeated_beeps_get_stronger_masking():
 def test_silence_gets_no_intervention():
     at = analyse(np.zeros(5 * RATE))
     assert "No intervention recommended" in recommendation(at)
-    assert at.table[0].value.iloc[0]["Sound"] == "Silence"
+    assert table_with(at, "Sound").iloc[0]["Sound"] == "Silence"
 
 
 def test_single_beep_is_ignored():
@@ -124,7 +129,7 @@ def test_trained_detector_mode_runs_with_the_real_models():
     at.file_uploader[0].upload("silence.wav", wav_bytes(np.zeros(5 * RATE)), "audio/wav").run()
     assert not at.exception
     assert "No intervention recommended" in recommendation(at)
-    labels = set(at.table[1].value["Peak label"])
+    labels = set(table_with(at, "Category")["Peak label"])
     assert labels <= {"-"} | {f"Trained detector: {c}" for c in ("clicking", "typing", "banging", "alarms")} | {
         "Chewing, mastication", "Speech", "Child speech, kid speaking", "Conversation",
         "Shout", "Yell", "Children shouting", "Hubbub, speech noise, speech babble",

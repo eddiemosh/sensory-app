@@ -5,50 +5,81 @@
   audio it heard as a 16-bit mono WAV, base64-encoded, while it keeps
   listening. Nothing is stored in the browser. It speaks Streamlit's component
   messages directly (componentReady, render, setComponentValue, setFrameHeight).
+
+  Spotify (FR17, decision D8): no tab is ever opened. When the app passes the
+  first recommendation's Spotify app link, a computer tries to open it in the
+  Spotify app, if installed, while this page stays open. Phones skip this:
+  they block opening an app without a tap, and leaving the browser would stop
+  the microphone. The app itself shows a Spotify player in the page.
 -->
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body { margin: 0; font-family: "Source Sans Pro", "Segoe UI", sans-serif; font-size: 15px; color: #31333f; }
-  .row { display: flex; align-items: center; gap: 12px; padding: 4px 2px; }
-  button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #ff4b4b;
-           background: #ff4b4b; color: #fff; cursor: pointer; }
+  body { margin: 0; font-family: "Source Sans Pro", "Segoe UI", sans-serif; font-size: 16px;
+         color: #31333f; background: transparent; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 4px 2px; }
+  button { font: inherit; min-height: 44px; padding: 8px 18px; border-radius: 8px;
+           border: 1px solid #ff4b4b; background: #ff4b4b; color: #fff; cursor: pointer;
+           touch-action: manipulation; }
   button.stop { background: #fff; color: #31333f; border-color: #d6d6d9; }
-  #status { color: #555867; }
+  #status { color: #555867; flex: 1 1 14em; line-height: 1.4; }
+  @media (max-width: 480px) { button { width: 100%; } }
+  @media (prefers-color-scheme: dark) {
+    body { color: #fafafa; } #status { color: #a3a8b8; }
+    button.stop { background: #0e1117; color: #fafafa; border-color: #3d4049; }
+  }
 </style>
 </head>
 <body>
-<div class="row">
+<div class="row" id="root">
   <button id="toggle" type="button">Start listening</button>
-  <span id="status" role="status">Not listening.</span>
+  <span id="status" role="status" aria-live="polite">Not listening.</span>
 </div>
 <script>
   const post = (type, data) =>
     window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type }, data || {}), "*");
   const button = document.getElementById("toggle");
   const status = document.getElementById("status");
+  const phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   let seconds = 10, ctx = null, stream = null, proc = null, timer = null;
-  let buffers = [], count = 0, seq = 0, session = "";
-  // Auto-open (FR17): browsers allow a new tab only straight after a click, so
-  // the tab is opened on Start listening and sent to the playlist once the app
-  // has the first recommendation for this listening session.
-  let autoOpen = false, waiting = null, opened = false, note = "";
+  let buffers = [], count = 0, seq = 0, session = "", note = "", launched = "";
 
   window.addEventListener("message", (event) => {
     const data = event.data || {};
     if (data.type !== "streamlit:render" || !data.args) return;
     const args = data.args;
     if (args.seconds) seconds = Number(args.seconds);
-    autoOpen = Boolean(args.auto_open);
-    if (args.open_url && args.open_for === session) openPlaylist(String(args.open_url));
+    if (args.app_url && args.open_for && args.open_for === session) openInApp(String(args.app_url));
   });
 
-  function openPlaylist(url) {
-    if (opened || !waiting || waiting.closed) return;
-    waiting.location.href = url;
-    opened = true;
-    note = " Opened the first recommended playlist in a new tab.";
+  function openInApp(appUrl) {
+    if (launched === session) return;
+    launched = session;
+    if (phone) {
+      note = " The Spotify player below is ready.";
+      return;
+    }
+    let left = false;
+    const onBlur = () => { left = true; };
+    window.top.addEventListener("blur", onBlur);
+    window.addEventListener("blur", onBlur);
+    // A hidden frame keeps this page where it is; the browser hands the link to
+    // the Spotify app if one is installed (it may ask the first time).
+    const frame = document.createElement("iframe");
+    frame.style.display = "none";
+    frame.src = appUrl;
+    document.body.appendChild(frame);
+    setTimeout(() => {
+      window.top.removeEventListener("blur", onBlur);
+      window.removeEventListener("blur", onBlur);
+      frame.remove();
+      note = left ? " Opened in the Spotify app."
+                  : " If the Spotify app did not open, use the Spotify player below.";
+      if (stream) tick();
+    }, 3000);
   }
 
   function encodeWav(samples, rate) {
@@ -95,36 +126,21 @@
       (seq ? `; ${seq} period${seq > 1 ? "s" : ""} analysed so far.` : ".") + note;
   }
 
-  function openWaitingTab() {
-    opened = false;
-    note = "";
-    waiting = autoOpen ? window.open("", "_blank") : null;
-    if (autoOpen && !waiting) {
-      note = " The browser blocked the Spotify tab: allow pop-ups for this page.";
-    } else if (waiting) {
-      waiting.document.title = "Earitation: waiting for a recommendation";
-      waiting.document.body.innerHTML =
-        '<p style="font-family: sans-serif; padding: 2em; max-width: 40em">' +
-        "Earitation will open the first recommended Spotify playlist here, " +
-        "about " + seconds + " seconds after listening starts. You can switch " +
-        "back to the app.</p>";
-    }
-  }
-
   async function start() {
-    openWaitingTab(); // must run in the click itself, before any await
     try {
+      // The microphone permission comes first; nothing else opens.
       // Raw sound: the browser's call clean-up would soften clicks and knocks.
       stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
     } catch (error) {
-      if (waiting && !waiting.closed) waiting.close();
-      waiting = null;
-      status.textContent = "The microphone is blocked. Allow it for this page to listen live.";
+      status.textContent = window.isSecureContext
+        ? "The microphone is blocked. Allow it for this page to listen live."
+        : "Listening needs a secure page (https, or localhost on this computer).";
       return;
     }
     ctx = new AudioContext();
+    if (ctx.state === "suspended") await ctx.resume(); // phones start audio suspended
     const source = ctx.createMediaStreamSource(stream);
     proc = ctx.createScriptProcessor(4096, 1, 1);
     proc.onaudioprocess = (e) => {
@@ -135,7 +151,7 @@
     source.connect(proc);
     proc.connect(ctx.destination); // the output stays silent; this keeps the processor running
     session = Math.random().toString(36).slice(2, 10);
-    buffers = []; count = 0; seq = 0;
+    buffers = []; count = 0; seq = 0; note = "";
     timer = setInterval(tick, 250);
     button.textContent = "Stop listening";
     button.classList.add("stop");
@@ -144,8 +160,6 @@
 
   function stop() {
     clearInterval(timer);
-    if (waiting && !opened && !waiting.closed) waiting.close(); // nothing was recommended
-    waiting = null;
     if (stream) stream.getTracks().forEach((t) => t.stop());
     if (ctx) ctx.close();
     stream = ctx = proc = null; buffers = []; count = 0;
@@ -156,7 +170,12 @@
 
   button.addEventListener("click", () => (stream ? stop() : start()));
   post("streamlit:componentReady", { apiVersion: 1 });
-  post("streamlit:setFrameHeight", { height: 52 });
+  // Fit the frame to its content, which wraps onto more lines on a phone.
+  const fit = () => post("streamlit:setFrameHeight", {
+    height: Math.ceil(document.getElementById("root").getBoundingClientRect().height) + 8,
+  });
+  new ResizeObserver(fit).observe(document.getElementById("root"));
+  fit();
 </script>
 </body>
 </html>
