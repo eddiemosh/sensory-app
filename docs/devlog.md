@@ -834,3 +834,41 @@ request.
 
 **AI assistance**: Claude designed and wrote the toggle, the waiting-tab
 approach, its tests and docs, and ran the browser check, at my request.
+
+---
+
+## 2026-11-29: Charts of the sound and a session summary (FR18, FR19)
+
+**Done**
+- At my request a Claude subagent built two features on its own branch
+  (`feature/sound-visuals`, in a separate git worktree) while the auto-open
+  toggle was built here; I merged it. The only conflict was the end of
+  `app.py`: the charts now come before the auto-open step, which must stay
+  last because it reruns the page.
+- "Sound over time": each selected category's score per frame against its
+  threshold, with a dot on frames that counted, and a separate loudness
+  chart against the loud-speech level. "Your session": recordings analysed,
+  the strength of each recommendation in order, and counts of
+  recommendations and of sounds that met the rule. Data shaping is in the
+  new `visuals.py`, which loads no Streamlit.
+- Per recording the app now also keeps the sounds that met the rule and the
+  median loudness (never audio); the privacy notice was updated to say so.
+- US11, FR18, FR19 and decision D9 added.
+- Tests: 25 unit tests (`tests/test_visuals.py`) and 7 system tests; all 170
+  fast tests pass. Mutation checks: ignoring the loudness check in the
+  chart, and adding a session entry for every settings change, were both
+  caught (eighteen in all).
+- Checked by eye in Edge, light and dark themes, after a typing clip and a
+  door-knock clip.
+
+**Problem**
+- The charts first looked squashed: Streamlit fits the legend and axes
+  inside the given height. They were made taller (380, 230 and 260 px).
+
+**Still open**
+- Three category colours are below 3:1 contrast on the light theme;
+  tooltips and the evidence table carry the same numbers.
+
+**AI assistance**: a Claude subagent wrote `visuals.py`, the charts and their
+tests; Claude merged them, fixed the notice and chart heights, checked them
+in the browser and wrote the docs, at my request.

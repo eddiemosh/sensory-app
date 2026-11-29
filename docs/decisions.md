@@ -348,3 +348,32 @@ option is chosen, so the first period is not lost.
 **Consequences.** The app still sends nothing to Spotify; the user's browser
 opens the playlist. The tab opens at the start even if nothing is ever
 recommended, and is closed again at Stop listening in that case.
+
+---
+
+## D9: Charts of the sound, and a summary of my own session (2026-11-29)
+
+**Context.** I want to see the sound itself, and some analytics about how I
+use the app.
+
+**Decision (mine).** Two collapsed sections under each result. "Sound over
+time" charts each selected category's score in every frame against its
+threshold, with a dot on each frame that counted, and a separate chart of
+each frame's loudness against the loud-speech level (never one chart with
+two scales). "Your session" summarises this browser session: how many
+recordings or live periods were analysed, a chart of each recommendation's
+strength in order, how often each recommendation came up and which sounds
+met the rule. The data shaping is in `visuals.py`, which has no Streamlit
+code, so it is unit tested like the rule engine.
+
+**Alternatives.**
+- Analytics across sessions or users (stored history, usage tracking): would
+  need storing data about people and a privacy case for it. Rejected; usage
+  statistics stay off (D2).
+
+**Consequences.** Per recording the app now also keeps the names of the
+sounds that met the rule and the median loudness, as well as its
+recommendation; still never audio, nothing is written or sent anywhere, and
+it is cleared when the page is closed or reloaded. The privacy notice says
+so. The charts explain a decision (US5) but add nothing the evidence table
+does not already state in numbers.

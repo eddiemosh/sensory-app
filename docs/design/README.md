@@ -21,6 +21,7 @@ module. Data flows left to right and the decision comes back to the interface.
 | `decision.py` | Apply the rules; produce intervention, explanation, evidence | NumPy only | FR6–FR12, NFR2, NFR5 |
 | `config.py` | Default categories, labels, interventions and thresholds; the Spotify playlist for each intervention, and their order of strength | `decision.py` | FR5, FR14, FR15 |
 | `detector.py` | Optional trained frame detector: loads `models/frame_detector.npz`, adds its probabilities to the frame scores, switches four categories to them | NumPy (scikit-learn only to train) | FR13 |
+| `visuals.py` | Shape the data for the sound and session charts, and build the charts; no Streamlit | pandas, Altair, `decision.py` | FR18, FR19 |
 | `live.py` | Check each piece of live audio: decode it, enforce the size limit, give each period its own id | Standard library only | FR16 |
 | `live_component.py` + `live_listener/index.html` | The browser recorder as a Streamlit component | Streamlit | FR16 |
 | `evaluation.py` | Offline ESC-50 comparison (not used by the app) | scikit-learn | ML investigation |
@@ -139,6 +140,17 @@ playlist in the session, reruns, and passes it to the recorder, which sends
 the waiting tab there. Later recommendations only prompt (FR15). In live
 mode YAMNet is loaded as soon as the option is chosen, so the first
 10 seconds are not lost to a model load on a fresh server.
+
+### Sound and session charts (FR18, FR19, decision D9)
+
+Two collapsed sections follow each result. "Sound over time" charts each
+selected category's score per frame, using the same labels and thresholds
+as the rule engine, with a dot on every frame that counted, and a separate
+chart of loudness per frame against the loud-speech level. "Your session"
+counts the recordings and live periods analysed, charts the strength of
+each recommendation in order, and counts recommendations and the sounds that
+met the rule. It uses only small derived values kept per recording
+(`RecordingSummary`), never audio, until the page is closed or reloaded.
 ## Sequence: analysing one clip
 
 ![Sequence diagram for analysing one clip](sequence.svg)

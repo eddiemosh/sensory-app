@@ -9,7 +9,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from sensoryaware import live_component  # noqa: E402
+from sensoryaware import live_component, visuals  # noqa: E402
 from sensoryaware.audio import AudioLoadError, frame_levels_db, load_audio  # noqa: E402
 from sensoryaware.config import DEFAULT_CONFIG, PLAYLISTS, is_stronger  # noqa: E402
 from sensoryaware.decision import decide  # noqa: E402
@@ -98,19 +98,20 @@ def build_config():
     return config, method == TRAINED
 
 
-def previous_recommendation(recording_id, intervention_id):
+def previous_recommendation(recording_id, intervention_id, summary):
     """Remember this recording's recommended intervention for the browser session
     and return the one recommended for the recording before it (FR15).
 
-    Only a recording's id and its intervention id are kept, never its audio.
-    Analysing the same recording again after a settings change replaces its
-    entry, so a recording is never compared with itself.
+    Only a recording's id, its intervention id and a small summary derived from
+    its results (`visuals.RecordingSummary`, for "Your session") are kept, never
+    its audio. Analysing the same recording again after a settings change
+    replaces its entry, so a recording is never compared with itself or counted twice.
     """
     history = st.session_state.setdefault("recommendations", [])
     if history and history[-1][0] == recording_id:
-        history[-1] = (recording_id, intervention_id)
+        history[-1] = (recording_id, intervention_id, summary)
     else:
-        history.append((recording_id, intervention_id))
+        history.append((recording_id, intervention_id, summary))
     return history[-2][1] if len(history) > 1 else None
 
 
@@ -173,8 +174,9 @@ st.info(
     "link. It is analysed there and is not saved by this app or sent to any other "
     f"service. When listening live, each {LIVE_SECONDS} seconds of audio is sent "
     "and handled the same way while the app keeps listening. Until you close or "
-    "reload the page, the app remembers each recording's recommendation, not its "
-    "audio, so it can tell you when things get more disruptive."
+    "reload the page, the app remembers each recording's recommendation, the "
+    "sounds that met the rule and its median loudness, never its audio, so it can "
+    "tell you when things get more disruptive and summarise your session."
 )
 
 config, use_detector = build_config()
@@ -279,7 +281,9 @@ st.caption("YAMNet's scores are model confidence values, not probabilities.")
 
 decision = decide(predictions, config)
 current = decision.intervention.id if decision.intervention else None
-previous = previous_recommendation(recording_id, current)
+previous = previous_recommendation(
+    recording_id, current, visuals.summarise_recording(decision, predictions)
+)
 show_decision(
     decision, previous if previous and is_stronger(current, previous) else None, earlier
 )
@@ -288,6 +292,50 @@ if use_detector:
         "Clicking, typing, banging and alarms were judged by the trained detector: "
         "a frame counts when its probability is 0.5 or more. It is experimental: it "
         "has been tried on only a few real recordings, and never on music."
+    )
+
+dark = getattr(st.context.theme, "type", None) == "dark"
+with st.expander("Sound over time", expanded=False):
+    scores = visuals.category_scores(predictions, config)
+    if scores.empty:
+        st.caption("No sound categories are selected, so there are no scores to show.")
+    else:
+        st.altair_chart(
+            visuals.score_chart(scores, dark),
+            alt="Line chart of each selected sound's score in every frame of the clip.",
+        )
+        st.caption(
+            "Each line is a sound's score in each frame (one every 0.48 seconds). A dot "
+            "marks a frame that counted towards the rule: at or above the dashed "
+            "threshold and, for loud speech, loud enough. A sound meets the rule when "
+            f"at least {config.min_frames} frames count."
+        )
+    levels = visuals.frame_levels(predictions)
+    if not levels.empty:
+        st.altair_chart(
+            visuals.loudness_chart(levels, visuals.loudness_minimums(config), dark),
+            alt="Line chart of the loudness of every frame, in dBFS.",
+        )
+        st.caption("Loudness of each frame in dBFS; 0 is the loudest a recording can be.")
+
+with st.expander("Your session", expanded=False):
+    summaries = [entry[2] for entry in st.session_state["recommendations"]]
+    st.metric("Recordings and live periods analysed", len(summaries))
+    st.markdown("**Recommendation strength, in order**")
+    st.altair_chart(
+        visuals.strength_chart(visuals.session_history(summaries, config), config, dark),
+        alt="Chart of the strength of each recommendation this session, in order.",
+    )
+    st.table(visuals.recommendation_counts(summaries, config), hide_index=True)
+    sounds = visuals.category_counts(summaries)
+    if sounds.empty:
+        st.caption("No sound has met the rule yet this session.")
+    else:
+        st.table(sounds, hide_index=True)
+    st.caption(
+        "Worked out from this page's results only: each recording's recommendation, "
+        "the sounds that met the rule and its median loudness. Nothing here is saved "
+        "or sent anywhere, and it is cleared when you close or reload the page."
     )
 
 # FR17: the first recommendation of a live listening session opens its playlist
