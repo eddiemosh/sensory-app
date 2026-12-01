@@ -259,3 +259,8 @@ dBFS. The median level of the other clips was -42 to -55 dBFS.
   results are per clip, not per frame.
 - No loud talking, music, chewing or alarms, and no clip with several sounds
   at once.
+- Not tested at work. Workplaces often forbid recording to protect
+  colleagues' privacy and confidential information, and my first two office
+  recordings caught colleagues and were deleted unused, so all five clips
+  were made alone. A workplace test would need the employer's and
+  colleagues' agreement first.

@@ -904,3 +904,46 @@ in the browser and wrote the docs, at my request.
 **AI assistance**: Claude redesigned the Spotify behaviour within browser
 limits, made the layout work on phones, updated the tests and docs, and ran
 the browser checks, at my request.
+
+---
+
+## 2026-12-01: App frozen, and the report updated once
+
+**Done**
+- On 30 November, with the deadline moved to 10 December, I froze the app:
+  no more features. `main` at `bf6014b` passes CI (33 runs, all passing), all
+  177 fast tests and all 11 real-model tests (run locally on 30 November).
+- The report draft was updated once for everything since 25 November: FR14
+  to FR19 (Spotify links and player, the switch prompt, live listening, the
+  charts and the session summary), 25 requirements (10 Must, 7 Should, 8
+  Could), 188 tests, twenty caught faults, and a correction to 5.4: pull
+  requests until 29 November, then pushes straight to `main`. A new Figure
+  11 shows live listening and a sound chart, so the later figures are now
+  12 to 14.
+- Figures redone: the architecture diagram now shows the live listener,
+  Spotify (reached only by the browser) and the charts module; the app
+  screenshots show the current layout and notice; the GitHub screenshots
+  show all seven pull requests merged and 33 CI runs.
+- My point that workplaces often forbid recording, which made testing at
+  work impossible, is now in the report's risks (section 2) and limitations
+  (6.5), in the evaluation write-up, and as a workplace pilot in future work.
+- Trimmed to stay under the limit: prose in sections 1 to 7 is 3,166 words
+  (whitespace-separated words, excluding headings, tables 844, captions 345
+  and code 87), about 3,266 with my reflection. The roadmap paragraph in
+  section 1, a sentence on clinicians, two older test-harness problems in
+  5.5 and some repetition went. Exported to
+  `report/Earitation-report-draft-v4.docx` (14 images, 10 tables; not
+  committed).
+
+**Still open (mine)**
+- Checks: that the hosted app deploys from `main`, a phone, the Spotify
+  app, a loud-speech clip and a real live session; then update 6.5's
+  "[update after my own checks]".
+- The rewrite in my own words, the reflection, the [confirm] values, the
+  [verify] references and "[N] commits".
+- Sections 5 and 6 run over their heading budgets (746 and 556 words against
+  650 and 450); sections 1 and 7 are under.
+
+**AI assistance**: Claude updated the architecture diagram, retook the
+screenshots, updated and trimmed the report draft and exported it, at my
+request.
