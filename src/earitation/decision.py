@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from sensoryaware.predictions import FramePredictions
+from earitation.predictions import FramePredictions
 
 
 @dataclass(frozen=True)

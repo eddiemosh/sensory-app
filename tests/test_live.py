@@ -4,7 +4,7 @@ import base64
 
 import pytest
 
-from sensoryaware.live import MAX_PIECE_BYTES, LivePieceError, parse_piece
+from earitation.live import MAX_PIECE_BYTES, LivePieceError, parse_piece
 
 
 def test_piece_gives_id_number_and_wav_bytes():

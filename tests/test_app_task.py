@@ -7,8 +7,8 @@ distracting sound, and which, among everything else a room might hold.
 import numpy as np
 import pytest
 
-from sensoryaware.decision import EngineConfig, Intervention, SoundCategory, decide
-from sensoryaware.evaluation import (
+from earitation.decision import EngineConfig, Intervention, SoundCategory, decide
+from earitation.evaluation import (
     APP_TARGETS,
     ESC50_CATEGORIES,
     category_frame_scores,
@@ -16,7 +16,7 @@ from sensoryaware.evaluation import (
     frame_training_labels,
     triggered_categories,
 )
-from sensoryaware.predictions import FramePredictions
+from earitation.predictions import FramePredictions
 
 NAMES = ("Clicking", "Tick", "Typing", "Speech")
 CATS = (

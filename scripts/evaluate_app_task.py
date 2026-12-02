@@ -15,7 +15,7 @@ least 4 frames) and ESC-50's five folds:
   B-closed   a frame classifier trained on the target sounds only, so every frame
              is forced into one of them (tests the closed-set concern in D3)
   B-open     the same with an extra "other" class trained on the 45 other classes;
-             this is the detector the app ships (sensoryaware.detector)
+             this is the detector the app ships (earitation.detector)
 
 B arms count a frame when the detector's probability for a category is at least
 0.5, the shipped rule, and use the shipped training code.
@@ -36,10 +36,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from sensoryaware.audio import frame_levels_db, load_audio  # noqa: E402
-from sensoryaware.config import DEFAULT_CONFIG  # noqa: E402
-from sensoryaware.decision import decide  # noqa: E402
-from sensoryaware.detector import (  # noqa: E402
+from earitation.audio import frame_levels_db, load_audio  # noqa: E402
+from earitation.config import DEFAULT_CONFIG  # noqa: E402
+from earitation.decision import decide  # noqa: E402
+from earitation.detector import (  # noqa: E402
     DETECTION_THRESHOLD,
     DETECTOR_CATEGORIES,
     OTHER,
@@ -47,7 +47,7 @@ from sensoryaware.detector import (  # noqa: E402
     fit_detector,
     training_frames,
 )
-from sensoryaware.evaluation import (  # noqa: E402
+from earitation.evaluation import (  # noqa: E402
     APP_TARGETS,
     ESC50_CATEGORIES,
     category_frame_scores,
@@ -55,7 +55,7 @@ from sensoryaware.evaluation import (  # noqa: E402
     load_metadata,
     triggered_categories,
 )
-from sensoryaware.predictions import FramePredictions  # noqa: E402
+from earitation.predictions import FramePredictions  # noqa: E402
 
 CACHE = ROOT / "data" / "esc50_frames.npz"
 RESULTS = ROOT / "docs" / "evaluation" / "app-task-results.json"
@@ -72,7 +72,7 @@ CATEGORY_IDS = [c.id for c in CONFIG.categories]
 
 
 def extract(dataset):
-    from sensoryaware.model import YamnetClassifier
+    from earitation.model import YamnetClassifier
 
     clips = load_metadata(dataset / "meta" / "esc50.csv")
     classifier = YamnetClassifier()

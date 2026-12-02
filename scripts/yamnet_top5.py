@@ -9,8 +9,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from sensoryaware.audio import AudioLoadError, load_audio  # noqa: E402
-from sensoryaware.model import YamnetClassifier  # noqa: E402
+from earitation.audio import AudioLoadError, load_audio  # noqa: E402
+from earitation.model import YamnetClassifier  # noqa: E402
 
 
 def main() -> int:

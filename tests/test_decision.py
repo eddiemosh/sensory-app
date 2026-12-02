@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from sensoryaware.decision import EngineConfig, Intervention, SoundCategory, decide
-from sensoryaware.predictions import FramePredictions
+from earitation.decision import EngineConfig, Intervention, SoundCategory, decide
+from earitation.predictions import FramePredictions
 
 CLASS_NAMES = ("Clicking", "Tick", "Bang", "Speech", "Silence")
 

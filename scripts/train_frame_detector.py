@@ -17,7 +17,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from sensoryaware.detector import (  # noqa: E402
+from earitation.detector import (  # noqa: E402
     DETECTOR_CATEGORIES,
     DETECTOR_PATH,
     OTHER,
@@ -25,7 +25,7 @@ from sensoryaware.detector import (  # noqa: E402
     fit_detector,
     training_frames,
 )
-from sensoryaware.evaluation import APP_TARGETS, ESC50_CATEGORIES  # noqa: E402
+from earitation.evaluation import APP_TARGETS, ESC50_CATEGORIES  # noqa: E402
 
 CACHE = ROOT / "data" / "esc50_frames.npz"
 

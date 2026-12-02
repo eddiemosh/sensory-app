@@ -242,7 +242,7 @@ def log_mel(waveform, rate=16000):
 
 
 def figure_rule(task, data, per_clip, dataset):
-    from sensoryaware.audio import load_audio
+    from earitation.audio import load_audio
 
     clips = task.load_metadata(dataset / "meta" / "esc50.csv")
     typing = task.CATEGORY_IDS.index("typing")

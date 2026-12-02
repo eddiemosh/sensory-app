@@ -21,8 +21,8 @@ from pathlib import Path
 
 import numpy as np
 
-from sensoryaware.decision import EngineConfig
-from sensoryaware.predictions import FramePredictions
+from earitation.decision import EngineConfig
+from earitation.predictions import FramePredictions
 
 DETECTOR_CATEGORIES = ("clicking", "typing", "banging", "alarms")
 OTHER = "other"

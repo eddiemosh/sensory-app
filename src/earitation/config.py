@@ -8,7 +8,7 @@ not been tuned or measured, and should be set from the ESC-50 evaluation.
 
 from dataclasses import dataclass
 
-from sensoryaware.decision import EngineConfig, Intervention, SoundCategory
+from earitation.decision import EngineConfig, Intervention, SoundCategory
 
 SPOTIFY_PLAYLIST_PREFIX = "https://open.spotify.com/playlist/"
 

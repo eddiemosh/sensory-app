@@ -19,12 +19,12 @@ import soundfile as sf
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-import sensoryaware.detector
-import sensoryaware.live_component
-import sensoryaware.model
-from sensoryaware.config import DEFAULT_CONFIG, PLAYLISTS
-from sensoryaware.detector import DETECTOR_CATEGORIES, OTHER
-from sensoryaware.predictions import FramePredictions
+import earitation.detector
+import earitation.live_component
+import earitation.model
+from earitation.config import DEFAULT_CONFIG, PLAYLISTS
+from earitation.detector import DETECTOR_CATEGORIES, OTHER
+from earitation.predictions import FramePredictions
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 CLASS_NAMES = tuple(
@@ -103,9 +103,9 @@ def live_piece(seq, session="s1", data=None):
 
 @pytest.fixture
 def app(monkeypatch):
-    monkeypatch.setattr(sensoryaware.model, "YamnetClassifier", FakeClassifier)
-    monkeypatch.setattr(sensoryaware.detector, "FrameDetector", FakeDetector)
-    monkeypatch.setattr(sensoryaware.live_component, "listen", FakeListener.listen)
+    monkeypatch.setattr(earitation.model, "YamnetClassifier", FakeClassifier)
+    monkeypatch.setattr(earitation.detector, "FrameDetector", FakeDetector)
+    monkeypatch.setattr(earitation.live_component, "listen", FakeListener.listen)
     FakeClassifier.frames_by_label = {}
     FakeClassifier.calls = 0
     FakeDetector.frames_by_category = {}

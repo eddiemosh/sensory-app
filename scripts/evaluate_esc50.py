@@ -23,8 +23,8 @@ from sklearn.svm import SVC
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from sensoryaware.audio import load_audio  # noqa: E402
-from sensoryaware.evaluation import (  # noqa: E402
+from earitation.audio import load_audio  # noqa: E402
+from earitation.evaluation import (  # noqa: E402
     APP_RELEVANT,
     ESC50_CATEGORIES,
     ESC50_TO_YAMNET,
@@ -47,7 +47,7 @@ CLASSIFIERS = {
 
 
 def extract_features(dataset: Path) -> dict:
-    from sensoryaware.model import YamnetClassifier
+    from earitation.model import YamnetClassifier
 
     clips = load_metadata(dataset / "meta" / "esc50.csv")
     for clip in clips:

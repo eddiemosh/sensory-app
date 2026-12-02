@@ -9,7 +9,7 @@ Reproduce with `python scripts/evaluate_esc50.py` after putting ESC-50 in
 
 | Arm | Approach | Training on ESC-50 |
 | --- | --- | --- |
-| A | Pretrained YAMNet labels, hand-mapped to the 50 ESC-50 classes (`ESC50_TO_YAMNET` in `src/sensoryaware/evaluation.py`). A clip is assigned the class whose best mapped label has the highest mean score. | None (zero-shot) |
+| A | Pretrained YAMNet labels, hand-mapped to the 50 ESC-50 classes (`ESC50_TO_YAMNET` in `src/earitation/evaluation.py`). A clip is assigned the class whose best mapped label has the highest mean score. | None (zero-shot) |
 | B | YAMNet's 1,024-value embeddings, averaged over the clip, fed to a scikit-learn classifier. Three classifiers were tried: logistic regression, an RBF SVM and 5-nearest-neighbours, each after standardisation. | Yes, 5-fold cross-validation |
 
 Both arms use ESC-50's five predefined folds. The folds keep clips cut from the
@@ -155,7 +155,7 @@ silent padding is not taught as the sound. Classifier settings (C = 0.1,
 balanced class weights) were fixed in advance. For B, a frame counts when the
 detector's probability for a category is at least 0.5, and a category
 triggers in at least 4 frames, the same rule as A, untuned. B uses the exact
-code and rule the app ships (`sensoryaware/detector.py`); the shipped model is
+code and rule the app ships (`earitation/detector.py`); the shipped model is
 the same set-up trained once on all 2,000 clips
 (`scripts/train_frame_detector.py`).
 

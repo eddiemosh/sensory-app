@@ -947,3 +947,27 @@ the browser checks, at my request.
 **AI assistance**: Claude updated the architecture diagram, retook the
 screenshots, updated and trimmed the report draft and exported it, at my
 request.
+
+## 2026-12-02: Package renamed to `earitation`
+
+- The code now uses the app's name. The package moved from
+  `src/sensoryaware/` to `src/earitation/`, and the imports in the app,
+  scripts and tests moved with it. Earlier entries in this log keep the old
+  paths, as they were at the time.
+- The report no longer mentions SensoryAware: its only mention was in the
+  old introduction, which I rewrote.
+- README: the note about the two names went, it now says YAMNet is
+  pretrained on AudioSet and evaluated on ESC-50 (it said "trained on
+  ESC-50"), and the deadline is 10 December.
+- The dev container opened and ran `src/sensoryaware/__init__.py`, which
+  shows an empty page. It now runs `app.py`, as the README says.
+- Checked: all 188 tests pass (177 fast and 11 with the real model), and the
+  app runs locally, with the live listener loading from the new package.
+  The GitHub repository is still called `sensory-app`, so its links and the
+  hosted app's address do not change.
+
+**Still open (mine)**
+- When checking the hosted app, make sure Streamlit Community Cloud's main
+  file path is `app.py`.
+
+**AI assistance**: Claude did the rename and the checks at my request.

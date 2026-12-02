@@ -1,19 +1,17 @@
 # Earitation
 
-Earitation is the app name for **SensoryAware**, the coursework project. The
-Python package and the report keep the name `sensoryaware`.
-
 Coursework repository for **ECM3440 Software Engineering 2, CW1**: an engineering
-report and proof of concept for SensoryAware, a sound-recognition system that
-classifies environmental audio (using YAMNet, trained on ESC-50) and applies a
-rule-based decision engine to it.
+report and proof of concept for Earitation, a sound-recognition system that
+classifies environmental audio (using YAMNet, pretrained on AudioSet, and
+evaluated on ESC-50) and applies a rule-based decision engine to it.
 
-Deadline: 3 December 2026, 12:00. Target completion: 27 November 2026.
+Deadline: 10 December 2026 (moved from 3 December).
 
 ## Layout
 
 ```
-src/sensoryaware/   application package (ML wrapper, decision engine, UI later)
+app.py              the Streamlit app
+src/earitation/     application package (ML wrapper, decision engine, live listener)
 tests/              pytest test suite
 docs/               requirements, user stories, design artefacts, report drafts
 data/               local datasets (ESC-50 etc.) - not committed
@@ -43,7 +41,7 @@ The flag keeps the app private to your computer; without it, the committed
 config binds to all network addresses so that hosting works.
 
 Each recommendation links to a Spotify playlist. To use your own, change
-`PLAYLISTS` in `src/sensoryaware/config.py`; only
+`PLAYLISTS` in `src/earitation/config.py`; only
 `https://open.spotify.com/playlist/...` links are accepted. If a later
 recording needs a stronger intervention than the one before it, the app says
 so and offers the stronger playlist.

@@ -6,11 +6,11 @@ import json
 import numpy as np
 import pytest
 
-from sensoryaware import visuals
-from sensoryaware.config import DEFAULT_CONFIG
-from sensoryaware.decision import EngineConfig, Intervention, SoundCategory, decide
-from sensoryaware.predictions import FramePredictions
-from sensoryaware.visuals import RecordingSummary
+from earitation import visuals
+from earitation.config import DEFAULT_CONFIG
+from earitation.decision import EngineConfig, Intervention, SoundCategory, decide
+from earitation.predictions import FramePredictions
+from earitation.visuals import RecordingSummary
 
 CLASS_NAMES = ("Clicking", "Tick", "Bang", "Speech", "Silence")
 
@@ -255,4 +255,4 @@ def test_strength_chart_labels_levels_by_name():
 def test_visuals_module_loads_neither_the_interface_nor_the_ml_framework():
     from test_architecture import modules_loaded_by
 
-    assert not modules_loaded_by("sensoryaware.visuals") & {"streamlit", "tensorflow", "tensorflow_hub"}
+    assert not modules_loaded_by("earitation.visuals") & {"streamlit", "tensorflow", "tensorflow_hub"}

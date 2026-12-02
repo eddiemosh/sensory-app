@@ -9,7 +9,7 @@ from pathlib import Path
 
 import streamlit.components.v1 as components
 
-from sensoryaware.live import LIVE_SECONDS
+from earitation.live import LIVE_SECONDS
 
 _listener = components.declare_component(
     "live_listener", path=str(Path(__file__).resolve().parent / "live_listener")

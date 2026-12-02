@@ -24,17 +24,17 @@ def modules_loaded_by(module):
 
 
 def test_decision_engine_loads_neither_the_interface_nor_the_ml_framework():
-    loaded = modules_loaded_by("sensoryaware.decision")
+    loaded = modules_loaded_by("earitation.decision")
     assert "streamlit" not in loaded
     assert "tensorflow" not in loaded
     assert "tensorflow_hub" not in loaded
 
 
 def test_default_rules_load_neither_the_interface_nor_the_ml_framework():
-    loaded = modules_loaded_by("sensoryaware.config")
+    loaded = modules_loaded_by("earitation.config")
     assert not loaded & {"streamlit", "tensorflow", "tensorflow_hub"}
 
 
 def test_model_module_defers_loading_tensorflow_until_used():
-    loaded = modules_loaded_by("sensoryaware.model")
+    loaded = modules_loaded_by("earitation.model")
     assert "tensorflow" not in loaded

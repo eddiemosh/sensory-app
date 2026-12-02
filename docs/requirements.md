@@ -1,4 +1,4 @@
-# SensoryAware requirements
+# Earitation requirements
 
 SC numbers refer to the success criteria in the original project plan.
 

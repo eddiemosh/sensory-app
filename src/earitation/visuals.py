@@ -17,9 +17,9 @@ import altair as alt
 import numpy as np
 import pandas as pd
 
-from sensoryaware.config import DEFAULT_CONFIG, ESCALATION_ORDER
-from sensoryaware.decision import Decision, EngineConfig
-from sensoryaware.predictions import FramePredictions
+from earitation.config import DEFAULT_CONFIG, ESCALATION_ORDER
+from earitation.decision import Decision, EngineConfig
+from earitation.predictions import FramePredictions
 
 FRAME_SECONDS = 0.48  # YAMNet scores one frame every 0.48 s
 

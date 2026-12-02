@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from sensoryaware.audio import (
+from earitation.audio import (
     LEVEL_FLOOR_DB,
     TARGET_SAMPLE_RATE,
     AudioLoadError,
@@ -80,7 +80,7 @@ def test_empty_audio_gives_useful_error(tmp_path):
 
 
 def test_overlong_audio_is_rejected(tmp_path, monkeypatch):
-    monkeypatch.setattr("sensoryaware.audio.MAX_DURATION_SECONDS", 1)
+    monkeypatch.setattr("earitation.audio.MAX_DURATION_SECONDS", 1)
     path = write_wav(tmp_path / "a.wav", np.zeros(32000, dtype=np.float32), 16000)
     with pytest.raises(AudioLoadError, match="too long"):
         load_audio(path)

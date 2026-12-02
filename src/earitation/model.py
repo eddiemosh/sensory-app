@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sensoryaware.predictions import FramePredictions
+from earitation.predictions import FramePredictions
 
 YAMNET_URL = "https://tfhub.dev/google/yamnet/1"
 # TensorFlow Hub caches in the system temp folder by default, which Windows

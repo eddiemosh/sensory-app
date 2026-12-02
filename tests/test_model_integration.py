@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
-from sensoryaware.config import DEFAULT_CONFIG
-from sensoryaware.evaluation import ESC50_TO_YAMNET, missing_labels
-from sensoryaware.model import YamnetClassifier
+from earitation.config import DEFAULT_CONFIG
+from earitation.evaluation import ESC50_TO_YAMNET, missing_labels
+from earitation.model import YamnetClassifier
 
 pytestmark = pytest.mark.model
 

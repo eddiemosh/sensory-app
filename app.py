@@ -1,4 +1,4 @@
-"""SensoryAware demonstration. Run with: streamlit run app.py"""
+"""Earitation demonstration. Run with: streamlit run app.py"""
 
 import dataclasses
 import io
@@ -10,17 +10,17 @@ import streamlit.components.v1 as components
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from sensoryaware import live_component, visuals  # noqa: E402
-from sensoryaware.audio import AudioLoadError, frame_levels_db, load_audio  # noqa: E402
-from sensoryaware.config import DEFAULT_CONFIG, PLAYLISTS, is_stronger  # noqa: E402
-from sensoryaware.decision import decide  # noqa: E402
-from sensoryaware.detector import (  # noqa: E402
+from earitation import live_component, visuals  # noqa: E402
+from earitation.audio import AudioLoadError, frame_levels_db, load_audio  # noqa: E402
+from earitation.config import DEFAULT_CONFIG, PLAYLISTS, is_stronger  # noqa: E402
+from earitation.decision import decide  # noqa: E402
+from earitation.detector import (  # noqa: E402
     FrameDetector,
     add_detector_scores,
     use_trained_detector,
 )
-from sensoryaware.live import LIVE_SECONDS, LivePieceError, parse_piece  # noqa: E402
-from sensoryaware.model import YamnetClassifier  # noqa: E402
+from earitation.live import LIVE_SECONDS, LivePieceError, parse_piece  # noqa: E402
+from earitation.model import YamnetClassifier  # noqa: E402
 
 LABELS = "YAMNet labels"
 TRAINED = "Trained detector (experimental)"

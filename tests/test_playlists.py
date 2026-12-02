@@ -3,7 +3,7 @@ stronger, for the prompt to switch playlist (FR15)."""
 
 import pytest
 
-from sensoryaware.config import (
+from earitation.config import (
     DEFAULT_CONFIG,
     ESCALATION_ORDER,
     PLAYLISTS,

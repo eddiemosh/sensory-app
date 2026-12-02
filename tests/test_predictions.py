@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from sensoryaware.predictions import FramePredictions
+from earitation.predictions import FramePredictions
 
 NAMES = ("A", "B", "C")
 

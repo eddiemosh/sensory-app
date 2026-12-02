@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from sensoryaware.config import DEFAULT_CONFIG
-from sensoryaware.decision import decide
-from sensoryaware.detector import (
+from earitation.config import DEFAULT_CONFIG
+from earitation.decision import decide
+from earitation.detector import (
     DETECTOR_CATEGORIES,
     DETECTOR_PATH,
     OTHER,
@@ -18,7 +18,7 @@ from sensoryaware.detector import (
     training_frames,
     use_trained_detector,
 )
-from sensoryaware.predictions import FramePredictions
+from earitation.predictions import FramePredictions
 
 CLASSES = ("clicking", "typing", "banging", "alarms", OTHER)
 

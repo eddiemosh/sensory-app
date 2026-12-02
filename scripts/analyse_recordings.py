@@ -19,16 +19,16 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from sensoryaware.audio import AudioLoadError, frame_levels_db, load_audio  # noqa: E402
-from sensoryaware.config import DEFAULT_CONFIG  # noqa: E402
-from sensoryaware.decision import decide  # noqa: E402
-from sensoryaware.detector import (  # noqa: E402
+from earitation.audio import AudioLoadError, frame_levels_db, load_audio  # noqa: E402
+from earitation.config import DEFAULT_CONFIG  # noqa: E402
+from earitation.decision import decide  # noqa: E402
+from earitation.detector import (  # noqa: E402
     DETECTION_THRESHOLD,
     FrameDetector,
     add_detector_scores,
     use_trained_detector,
 )
-from sensoryaware.model import YamnetClassifier  # noqa: E402
+from earitation.model import YamnetClassifier  # noqa: E402
 
 RESULTS = ROOT / "docs" / "evaluation" / "real-recordings.md"
 AUDIO_TYPES = {".wav", ".flac", ".ogg", ".mp3"}

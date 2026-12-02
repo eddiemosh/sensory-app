@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from sklearn.linear_model import LogisticRegression
 
-from sensoryaware.evaluation import (
+from earitation.evaluation import (
     ESC50_CATEGORIES,
     ESC50_TO_YAMNET,
     cross_validate,

@@ -16,7 +16,7 @@ from typing import Callable, Mapping, Sequence
 import numpy as np
 from sklearn.metrics import accuracy_score, f1_score
 
-from sensoryaware.detector import frame_training_labels  # noqa: F401  (shared with the app)
+from earitation.detector import frame_training_labels  # noqa: F401  (shared with the app)
 
 # Hand-written mapping from each ESC-50 class to the YAMNet labels that
 # describe it. No label is used for two classes, so a clip's prediction is never
