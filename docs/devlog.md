@@ -1013,3 +1013,31 @@ request.
 **AI assistance**: Claude drafted the actions' wording, added them to the
 app, wrote the tests, retook the screenshots and updated the docs, at my
 request.
+
+## 2026-12-03: Report references and hosting costs
+
+**Done**
+- The report's references now follow the template's numbered style: [n] in
+  order of first citation, with the list in the same order. They were
+  author-date before. Sources not cited yet (AbilityNet, Edelstein et al.,
+  Google, GOV.UK Access to Work) wait under the list until section 2 cites
+  them.
+- I decided the report should price hosting with the three large cloud
+  providers rather than a budget host. Each server has 2 vCPUs and 4 GB, runs
+  in London, on demand, on Linux, compute only: AWS t3.medium about £26.19 a
+  month, Google Cloud e2-medium about £23.95 and Azure B2ls v2 about £26.28.
+  Dollars are converted at HMRC's December 2026 rate. The running cost
+  becomes about £107 to £110 a month, so 40 subscribers at £2.99 (it was 33
+  with Hetzner at about £5). Details are in `business-research.md`, section 5.
+- Read the GOV.UK Access to Work page. Grants can pay for "specialist
+  equipment and assistive software" but not reasonable adjustments, which
+  employers must legally make. It names no headphones, so the report should
+  not claim that it funds them.
+
+**Not checked**
+- Disk, IP address and data transfer prices, so 40 subscribers is a lower
+  bound.
+
+**AI assistance**: Claude looked up the three providers' prices and the
+exchange rate, converted the references, updated the report's cost table
+and this documentation, at my request.

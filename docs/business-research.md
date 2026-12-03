@@ -109,11 +109,11 @@ non-commercial while that mode ships (see section 5).
 | Hosting (proof of concept) | Streamlit Community Cloud is free, with up to 2 CPU cores, 2.7 GB of memory and 50 GB of storage per app. Limits are approximate (as of February 2024) and may change without notice. Apps sleep after 12 hours without traffic. Free workspaces get one private app. | docs.streamlit.io "Manage your app", checked 2026-11-16; Streamlit forum for the private-app limit | P (limits), S (private apps) |
 | Measured app needs | About 610 MB of memory with YAMNet loaded (measured locally on 2026-11-10); 0.033 s of YAMNet time per 5-second clip on a laptop CPU (ESC-50 run). | Own measurements, `devlog.md` and `evaluation.md` | P |
 | Software licences | TensorFlow, Streamlit and YAMNet are open source (Apache 2.0), so there are no licence fees. ESC-50 is non-commercial (CC BY-NC 3.0) and the optional trained detector is derived from it, so a paid product would ship the labels mode only, or retrain the detector on commercially licensed data. | See section 4 and decision D3 | |
-| Hosting (small product) | One always-on server would do: Hetzner's CX23 (2 vCPUs, 4 GB memory, 40 GB disk) is listed at €5.99 a month excluding VAT (€0.0096 an hour). The page marked it "currently unavailable" on 2026-11-25, so treat it as a price guide. | hetzner.com/cloud/cost-optimized, checked 2026-11-25 | P |
+| Hosting (small product) | One always-on server would do. The report prices one from the three large cloud providers (my decision, 2026-12-03), with 2 vCPUs and 4 GB of memory in London, on demand, on Linux, compute only (no disk, IP address or data transfer): AWS t3.medium $0.0472 an hour (≈ $34.46 a month at 730 hours, ≈ £26.19); Google Cloud e2-medium $31.51 a month (≈ £23.95); Azure B2ls v2 £0.036 an hour (≈ £26.28 a month). Dollars converted at HMRC's December 2026 rate, $1.3158 to £1. So about £24 to £26 a month. A budget host is far cheaper: Hetzner's CX23 (2 vCPUs, 4 GB, 40 GB disk) was listed at €5.99 a month before VAT on 2026-11-25, though marked "currently unavailable". | aws.amazon.com/ec2/pricing/on-demand (its price file, published 2026-12-01); cloud.google.com/products/compute/pricing/general-purpose (London selected); azure.microsoft.com/en-gb/pricing/details/virtual-machines/linux (UK South, GBP); HMRC monthly exchange rates, December 2026; all checked 2026-12-03. Hetzner: hetzner.com/cloud/cost-optimized, checked 2026-11-25 | P |
 | Compute per analysis | YAMNet analysed a 10-second clip in a median of 0.040 s on a laptop CPU (15 runs, 2026-11-25); loading the model takes about 9 s, once per server. One small server can analyse many clips a second, so the cost of keeping a server running dominates, not the cost of each analysis. | Own measurement | P |
 | Payment fees | Stripe charges 1.5% + 20p per online payment by a standard UK card (2.8% + 20p for premium UK cards). | stripe.com/gb/pricing, checked 2026-11-25 | P |
 | Value of time | Median hourly earnings for UK full-time employees were £20.81 in April 2026 (provisional), used here to value development and maintenance time. | ONS, "Employee earnings in the UK: 2026", 22 October 2026 | P |
-| Funding route for users | Access to Work (UK government) can fund workplace adjustments for disabled and neurodivergent employees, including noise-cancelling headphones when recommended in a needs assessment. Reported annual caps vary (one source says £62,900), so check GOV.UK. | Charity and coaching sites (ADHD UK, RNID, Everway); gov.uk/access-to-work not yet read | S |
+| Funding route for users | GOV.UK: Access to Work grants can pay for practical support, including "specialist equipment and assistive software", for people with a physical or mental health condition or disability. It will not pay for reasonable adjustments, which employers must legally make. The page names no particular equipment. Charity and coaching sites say it can fund noise-cancelling headphones when a needs assessment recommends them, and report annual caps that vary (one says £62,900). | gov.uk/access-to-work overview page, read 2026-12-03 (P); ADHD UK, RNID, Everway (S) | P (scheme), S (headphones, cap) |
 
 ### Worked example: running costs and break-even
 
@@ -124,15 +124,19 @@ figures are sourced above.
 | --- | --- | --- |
 | Building the proof of concept | [my hours] × £20.81 an hour | Own time [confirm hours] |
 | Hosting, proof of concept | £0 | Streamlit Community Cloud |
-| Hosting, small product | About £5 a month (€5.99 before VAT) | Hetzner CX23 |
+| Hosting, small product | About £24 to £26 a month (compute only) | AWS t3.medium, Google Cloud e2-medium or Azure B2ls v2, London |
 | Maintenance | 4 hours a month × £20.81 ≈ £83 a month | Assumption |
 | Card payments | 1.5% + 20p per payment | Stripe |
 
-- A small product costs about £88 a month to run, and almost all of it is
-  maintenance time; the server is about £5.
+- A small product costs about £107 to £110 a month to run, and most of it is
+  maintenance time; the server is about £24 to £26. (With a budget host at
+  about £5, it was £88 and 33 subscribers.)
 - At an example price of £2.99 a month, Stripe keeps about 24p, leaving
-  £2.75 per subscriber, so **33 paying subscribers** cover the running costs.
-  If maintenance time is not paid, 2 subscribers cover the server.
+  £2.75 per subscriber, so **40 paying subscribers** cover the running costs
+  with any of the three providers. If maintenance time is not paid, 9 or 10
+  subscribers cover the server.
+- Not priced: disk, a public IP address and data transfer. They would add a
+  little to the server cost, so 40 subscribers is a lower bound.
 - The 20p fixed fee is 7% of a £2.99 payment, so small monthly payments lose
   proportionally more to fees than larger ones.
 - Licensing limits the business model: a paid version cannot ship the
@@ -147,6 +151,7 @@ figures are sourced above.
 1. Read the full Vitoratou et al. (2023) paper and note its confidence
    interval. The PubMed Central page was blocked by a browser check.
 2. Read gov.uk/access-to-work for current eligibility and the funding cap.
+   (Overview page read on 2026-12-03; eligibility and cap pages still unread.)
 3. Read the MHRA "Medical device stand-alone software including apps" PDF
    for its wellbeing wording.
 4. Confirm whether the ICO's biometric guidance is final.
@@ -176,7 +181,12 @@ figures are sourced above.
 - YAMNet README: https://github.com/tensorflow/models/blob/master/research/audioset/yamnet/README.md
 - Streamlit Community Cloud limits: https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app
 - Hetzner cloud prices: https://www.hetzner.com/cloud/cost-optimized/
+- AWS EC2 on-demand prices: https://aws.amazon.com/ec2/pricing/on-demand/
+- Google Cloud VM prices: https://cloud.google.com/products/compute/pricing/general-purpose
+- Azure Linux VM prices: https://azure.microsoft.com/en-gb/pricing/details/virtual-machines/linux/
+- HMRC monthly exchange rates, December 2026: https://www.trade-tariff.service.gov.uk/exchange_rates/view/2026-12?type=monthly
 - Stripe UK pricing: https://stripe.com/gb/pricing
 - ONS earnings: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/latest
 - YAMNet parameters: https://github.com/tensorflow/models/blob/master/research/audioset/yamnet/params.py
 - Access to Work (secondary): https://rnid.org.uk/information-and-support/benefits/access-to-work ; https://www.everway.com/en-gb/govt-grant-schemes/what-is-atw/
+- Access to Work (GOV.UK): https://www.gov.uk/access-to-work
