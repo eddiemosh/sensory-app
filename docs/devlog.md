@@ -1033,6 +1033,14 @@ request.
   equipment and assistive software" but not reasonable adjustments, which
   employers must legally make. It names no headphones, so the report should
   not claim that it funds them.
+- The section 2 risks are now a table with likelihood and impact, which I
+  will rate myself.
+- Checked the ICO's biometric guidance: the 2023 draft became final guidance
+  ("Biometric data guidance: Biometric recognition", 2024), now under review
+  after the Data (Use and Access) Act. Voice data is biometric only if it is
+  processed with specific technology and can uniquely identify someone. The
+  app scores types of sound and never analyses a voice to recognise who is
+  speaking, so the report cites the final guidance for that.
 
 **Not checked**
 - Disk, IP address and data transfer prices, so 40 subscribers is a lower

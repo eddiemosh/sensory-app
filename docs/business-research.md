@@ -89,7 +89,7 @@ academic prototypes) before the report claims a gap.
 | Topic | Finding | Source | Rel. |
 | --- | --- | --- | --- |
 | Audio as personal data | Audio recordings in which a person can be identified (for example by voice) are personal data under UK GDPR. | Law-firm commentary (LegalVision); ICO guidance pages on consumer IoT | S |
-| Biometric data | The ICO's 2023 draft biometric guidance says a recording counts as biometric (special category) data only when it is analysed to identify or recognise a person, for example a voiceprint. Earitation classifies sound types and does not identify people. An older ICO case (HMRC Voice ID, 2019) treated voice data as biometric because it was used for identification. | BCLP summary of the ICO draft guidance; Taylor Wessing (2019) | S; check whether the ICO guidance has been finalised |
+| Biometric data | The ICO's final guidance (2024) says personal information is only biometric data if it relates to someone's physical, physiological or behavioural characteristics (such as a voice), has been processed with specific technology (such as software that detects tone, pitch and accent), and can uniquely identify the person. It is special category data only when used to identify someone. Even brief ("transient") processing is still processing, but it helps show data minimisation and storage limitation. Earitation scores types of sound and never analyses a voice to recognise who is speaking. The guidance is under review because of the Data (Use and Access) Act. An older ICO case (HMRC Voice ID, 2019) treated voice data as biometric because it was used for identification. | ICO, "Biometric data guidance: Biometric recognition", key concepts page, read 2026-12-03; Taylor Wessing (2019) | P (ICO), S (HMRC case) |
 | Household exemption | UK GDPR does not apply to purely personal or household activity. That may cover a person using the app at home, but not a company running the hosted service. | LegalVision | S |
 | Medical devices | The MHRA treats software as a medical device according to its **intended purpose**, as stated in labelling, instructions and marketing. General wellbeing apps are usually out of scope. Mental health technology intended to help manage mental ill health can qualify. | GOV.UK "Software and AI as a Medical Device Change Programme roadmap"; GOV.UK "Medical devices: software applications (apps)" (updated 1 July 2023; criteria are in the attached PDF, not yet read); Hill Dickinson and HTN on the 2025 digital mental health guidance | P (roadmap), S (rest) |
 | Dataset licence | ESC-50 is licensed under Creative Commons Attribution-NonCommercial (CC BY-NC 3.0). The ESC-10 subset is CC BY. | ESC-50 GitHub README, checked 2026-11-16 | P |
@@ -154,7 +154,9 @@ figures are sourced above.
    (Overview page read on 2026-12-03; eligibility and cap pages still unread.)
 3. Read the MHRA "Medical device stand-alone software including apps" PDF
    for its wellbeing wording.
-4. Confirm whether the ICO's biometric guidance is final.
+4. Confirm whether the ICO's biometric guidance is final. (Done 2026-12-03:
+   it is, published 2024, and now under review after the Data (Use and
+   Access) Act.)
 5. Check the tensorflow/models LICENSE file. (The YAMNet README was read on
    2026-11-25 for the model's architecture.)
 6. Search app stores and Google Scholar for products or prototypes that both
@@ -174,6 +176,7 @@ figures are sourced above.
 - Focus app pricing comparisons: https://toolradar.com/compare/brain-fm-vs-noisli ; https://neurolaunch.com/brain-fm-price/
 - Audio recording and GDPR: https://legalvision.co.uk/data-privacy-it/audio-recording-cctv-gdpr-dpa-ico/
 - ICO draft biometric guidance summary: https://www.bclplaw.com/en-US/events-insights-news/getting-to-know-who-ico-draft-guidance-on-biometric-recognition.html
+- ICO final biometric guidance: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/
 - MHRA roadmap: https://www.gov.uk/government/publications/software-and-ai-as-a-medical-device-change-programme/software-and-ai-as-a-medical-device-change-programme-roadmap
 - MHRA apps guidance: https://www.gov.uk/government/publications/medical-devices-software-applications-apps
 - Digital mental health guidance commentary: https://www.hilldickinson.com/insights/articles/regulatory-updates-digital-mental-health-technologies
