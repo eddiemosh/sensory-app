@@ -20,6 +20,7 @@ class Intervention:
     id: str
     name: str
     description: str
+    actions: tuple[str, ...] = ()  # simple things to do as well as the audio (FR20)
 
 
 @dataclass(frozen=True)

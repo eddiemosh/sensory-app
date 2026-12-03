@@ -396,3 +396,38 @@ signed in to Spotify in that browser, otherwise 30-second previews. The
 "Open ... in Spotify" buttons use Spotify's web links, which phones open in
 the Spotify app when it is installed. Playlist IDs must be letters and
 digits only, since they are put into the app link and the player address.
+
+---
+
+## D10: Suggest simple actions as well as audio (2026-12-03)
+
+**Context.** While writing the report's introduction I wanted the app's
+recommendations not to be limited to audio, but every recommendation was a
+playlist. The app had been frozen since 30 November; I reopened it for this
+one change.
+
+**Decision (mine).** Each intervention also suggests two or three simple,
+everyday actions, shown under the recommendation as "Things you can do":
+headphones or earplugs, a short break, or moving somewhere quieter. They are
+kept in `config.py` with the playlists, so they can be changed in one place,
+and the rule engine does not use them. Alarms lead to stronger masking, or to
+general focus when other sounds also meet the rule, so both of those lists
+start with a check that an alarm is not a warning before the user blocks it
+out.
+
+**Alternatives.**
+- Actions per sound category rather than per intervention: more precise (the
+  alarm check would appear only for alarms), but twice the configuration.
+  Rejected for now; the conditional wording ("If it is an alarm, ...")
+  covers the safety point.
+- Choosing actions with a model, or from the user's history: there is no
+  data to learn from, and it would mean storing data about people (D2).
+  Rejected.
+- Breathing or relaxation exercises: helpful for some people, but closer to
+  health advice, so left out to stay clear of NFR4.
+
+**Consequences.** The app now recommends music and simple actions, which
+matches how I describe it. The actions are a judgement, not measured, and no
+user has tried them. A test checks that no action uses medical words (part of
+NFR4), and another that the alarm check comes first. The report's
+screenshots of a recommendation had to be retaken.

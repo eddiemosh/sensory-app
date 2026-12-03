@@ -1,4 +1,4 @@
-"""Default rules, and the Spotify playlist suggested for each intervention.
+"""Default rules, and the Spotify playlist and actions suggested for each intervention.
 
 Labels are real YAMNet class names.
 
@@ -48,20 +48,40 @@ class Playlist:
         """Spotify's player for the playlist, shown inside the app's page."""
         return f"https://open.spotify.com/embed/playlist/{self.playlist_id}"
 
+# Each intervention also suggests a few simple actions (FR20, decision D10).
+# They are everyday suggestions, not medical advice (NFR4), and a judgement
+# rather than a measurement. Alarms lead to stronger masking, or to general
+# focus with other sounds, so both start with a check that the alarm is not a
+# warning before the user blocks it out.
 GENTLE_INSTRUMENTAL = Intervention(
     "gentle_instrumental",
     "Gentle instrumental audio",
     "Soft, low-tempo instrumental music to sit over small repetitive sounds.",
+    actions=(
+        "Play the music through headphones, so it covers the sound better.",
+        "If the sound keeps bothering you, take a short break away from it.",
+    ),
 )
 STRONGER_MASKING = Intervention(
     "stronger_masking",
     "Stronger masking audio",
     "Steady broadband sound, such as brown noise, to mask sudden loud sounds.",
+    actions=(
+        "If it is an alarm, check it is not a warning before you block it out.",
+        "Use noise-cancelling headphones or earplugs if you have them.",
+        "If you can, move somewhere quieter for a while.",
+    ),
 )
 GENERAL_FOCUS = Intervention(
     "general_focus",
     "General focus audio",
     "A general focus playlist for environments with several distracting sounds.",
+    actions=(
+        "If one of the sounds is an alarm, check it is not a warning before you "
+        "block it out.",
+        "If you can, move somewhere quieter, such as another room.",
+        "Take a short break, then come back to what you were doing.",
+    ),
 )
 
 # Spotify's own playlists, chosen to match each intervention's description;

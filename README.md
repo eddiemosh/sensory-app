@@ -40,9 +40,11 @@ streamlit run app.py --server.address localhost
 The flag keeps the app private to your computer; without it, the committed
 config binds to all network addresses so that hosting works.
 
-Each recommendation links to a Spotify playlist. To use your own, change
+Each recommendation links to a Spotify playlist and lists a few simple things
+you can do, such as taking a short break. To use your own playlists, change
 `PLAYLISTS` in `src/earitation/config.py`; only
-`https://open.spotify.com/playlist/...` links are accepted. If a later
+`https://open.spotify.com/playlist/...` links are accepted. The actions are
+each intervention's `actions` in the same file. If a later
 recording needs a stronger intervention than the one before it, the app says
 so and offers the stronger playlist.
 

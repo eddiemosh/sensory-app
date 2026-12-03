@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 885" width="1260" height="885" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 905" width="1260" height="905" font-family="Arial, Helvetica, sans-serif">
   <title>Earitation wireframes: three screen states, annotated</title>
-  <rect width="1260" height="885" fill="#ffffff"/>
+  <rect width="1260" height="905" fill="#ffffff"/>
 
   <!-- ============ Screen 1: consent ============ -->
   <text x="30" y="34" font-size="16" font-weight="bold" fill="#0f172a">1. Before consent</text>
-  <rect x="30" y="50" width="380" height="640" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="30" y="50" width="380" height="660" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <!-- sidebar -->
-  <rect x="30" y="50" width="110" height="640" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="30" y="50" width="110" height="660" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="42" y="78" font-size="11" font-weight="bold" fill="#334155">Your settings</text>
   <text x="42" y="98" font-size="10" fill="#475569">Detection method</text>
   <circle cx="47" cy="110" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
@@ -51,8 +51,8 @@
 
   <!-- ============ Screen 2: choose audio ============ -->
   <text x="440" y="34" font-size="16" font-weight="bold" fill="#0f172a">2. Choose or record audio</text>
-  <rect x="440" y="50" width="380" height="640" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="440" y="50" width="110" height="640" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="440" y="50" width="380" height="660" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="440" y="50" width="110" height="660" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="452" y="78" font-size="11" font-weight="bold" fill="#334155">Your settings</text>
   <rect x="452" y="92" width="86" height="8" rx="2" fill="#cbd5e1"/>
   <rect x="452" y="107" width="60" height="6" rx="2" fill="#e2e8f0"/>
@@ -96,8 +96,8 @@
 
   <!-- ============ Screen 3: results ============ -->
   <text x="850" y="34" font-size="16" font-weight="bold" fill="#0f172a">3. Results</text>
-  <rect x="850" y="50" width="380" height="640" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="850" y="50" width="110" height="640" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="850" y="50" width="380" height="660" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="850" y="50" width="110" height="660" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="862" y="78" font-size="11" font-weight="bold" fill="#334155">Your settings</text>
   <rect x="862" y="92" width="86" height="8" rx="2" fill="#cbd5e1"/>
   <rect x="862" y="107" width="60" height="6" rx="2" fill="#e2e8f0"/>
@@ -114,43 +114,51 @@
   <rect x="975" y="86" width="240" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1"/>
   <path d="M988,92 l10,7 l-10,7 z" fill="#475569"/>
   <rect x="1006" y="97" width="196" height="4" rx="2" fill="#cbd5e1"/>
-  <text x="975" y="136" font-size="12" font-weight="bold" fill="#0f172a">Top sounds detected</text>
-  <rect x="975" y="144" width="240" height="96" fill="#ffffff" stroke="#cbd5e1"/>
-  <line x1="975" y1="160" x2="1215" y2="160" stroke="#cbd5e1"/>
-  <text x="981" y="155" font-size="9" font-weight="bold" fill="#334155">Sound</text>
-  <text x="1150" y="155" font-size="9" font-weight="bold" fill="#334155">Mean score</text>
-  <text x="981" y="174" font-size="9" fill="#475569">Typing</text><text x="1150" y="174" font-size="9" fill="#475569">0.412</text>
-  <text x="981" y="190" font-size="9" fill="#475569">Computer keyboard</text><text x="1150" y="190" font-size="9" fill="#475569">0.351</text>
-  <text x="981" y="206" font-size="9" fill="#475569">Speech</text><text x="1150" y="206" font-size="9" fill="#475569">0.210</text>
-  <text x="981" y="222" font-size="9" fill="#475569">Inside, small room</text><text x="1150" y="222" font-size="9" fill="#475569">0.102</text>
-  <text x="981" y="236" font-size="9" fill="#475569">Clicking</text><text x="1150" y="236" font-size="9" fill="#475569">0.064</text>
-  <text x="975" y="254" font-size="9" fill="#64748b">Scores are confidence values, not probabilities.</text>
-  <text x="975" y="282" font-size="12" font-weight="bold" fill="#0f172a">Recommendation</text>
-  <rect x="975" y="290" width="240" height="44" rx="4" fill="#dcfce7" stroke="#86efac"/>
-  <text x="985" y="308" font-size="10" font-weight="bold" fill="#14532d">Gentle instrumental audio:</text>
-  <text x="985" y="324" font-size="9" fill="#14532d">soft, low-tempo music over small sounds</text>
-  <rect x="975" y="341" width="150" height="20" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="985" y="355" font-size="9" fill="#334155">Open playlist in Spotify</text>
-  <rect x="975" y="372" width="240" height="6" rx="2" fill="#cbd5e1"/>
-  <rect x="975" y="384" width="240" height="6" rx="2" fill="#cbd5e1"/>
-  <rect x="975" y="396" width="150" height="6" rx="2" fill="#cbd5e1"/>
-  <text x="975" y="420" font-size="9" fill="#64748b">Plain-language explanation of why</text>
-  <rect x="975" y="430" width="240" height="152" fill="#ffffff" stroke="#cbd5e1"/>
-  <line x1="975" y1="446" x2="1215" y2="446" stroke="#cbd5e1"/>
-  <text x="980" y="441" font-size="8" font-weight="bold" fill="#334155">Category</text>
-  <text x="1040" y="441" font-size="8" font-weight="bold" fill="#334155">Frames</text>
-  <text x="1085" y="441" font-size="8" font-weight="bold" fill="#334155">Peak</text>
-  <text x="1115" y="441" font-size="8" font-weight="bold" fill="#334155">Label</text>
-  <text x="1178" y="441" font-size="8" font-weight="bold" fill="#334155">Rule?</text>
-  <text x="980" y="462" font-size="8" fill="#475569">Clicking</text><text x="1040" y="462" font-size="8" fill="#475569">1 of 12</text><text x="1085" y="462" font-size="8" fill="#475569">0.21</text><text x="1115" y="462" font-size="8" fill="#475569">Clicking</text><text x="1178" y="462" font-size="8" fill="#475569">No</text>
-  <text x="980" y="482" font-size="8" fill="#475569">Typing</text><text x="1040" y="482" font-size="8" fill="#475569">7 of 12</text><text x="1085" y="482" font-size="8" fill="#475569">0.62</text><text x="1115" y="482" font-size="8" fill="#475569">Typing</text><text x="1178" y="482" font-size="8" font-weight="bold" fill="#14532d">Yes</text>
-  <text x="980" y="502" font-size="8" fill="#475569">Chewing</text><text x="1040" y="502" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="502" font-size="8" fill="#475569">0.01</text><text x="1115" y="502" font-size="8" fill="#475569">-</text><text x="1178" y="502" font-size="8" fill="#475569">No</text>
-  <text x="980" y="522" font-size="8" fill="#475569">Banging</text><text x="1040" y="522" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="522" font-size="8" fill="#475569">0.03</text><text x="1115" y="522" font-size="8" fill="#475569">-</text><text x="1178" y="522" font-size="8" fill="#475569">No</text>
-  <text x="980" y="542" font-size="8" fill="#475569">Alarms</text><text x="1040" y="542" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="542" font-size="8" fill="#475569">0.00</text><text x="1115" y="542" font-size="8" fill="#475569">-</text><text x="1178" y="542" font-size="8" fill="#475569">No</text>
-  <text x="980" y="562" font-size="8" fill="#475569">Loud speech</text><text x="1040" y="562" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="562" font-size="8" fill="#475569">0.21</text><text x="1115" y="562" font-size="8" fill="#475569">Speech</text><text x="1178" y="562" font-size="8" fill="#475569">No</text>
-  <text x="975" y="600" font-size="9" fill="#64748b">Per-category evidence table</text>
-  <rect x="975" y="612" width="240" height="30" rx="4" fill="#fef9c3" stroke="#fde047"/>
-  <text x="985" y="631" font-size="9" fill="#713f12">Warnings, e.g. clip too short for the rule</text>
+  <g transform="translate(0,-146)"><!-- recommendation first, as in the app -->
+    <text x="975" y="282" font-size="12" font-weight="bold" fill="#0f172a">Recommendation</text>
+    <rect x="975" y="290" width="240" height="44" rx="4" fill="#dcfce7" stroke="#86efac"/>
+    <text x="985" y="308" font-size="10" font-weight="bold" fill="#14532d">Gentle instrumental audio:</text>
+    <text x="985" y="324" font-size="9" fill="#14532d">soft, low-tempo music over small sounds</text>
+    <text x="975" y="352" font-size="9" font-weight="bold" fill="#334155">Things you can do</text>
+    <text x="981" y="366" font-size="9" fill="#475569">• headphones, a short break, a quieter place</text>
+  </g>
+  <g transform="translate(0,-111)">
+    <rect x="975" y="341" width="150" height="20" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="985" y="355" font-size="9" fill="#334155">Open playlist in Spotify</text>
+    <rect x="975" y="372" width="240" height="6" rx="2" fill="#cbd5e1"/>
+    <rect x="975" y="384" width="240" height="6" rx="2" fill="#cbd5e1"/>
+    <rect x="975" y="396" width="150" height="6" rx="2" fill="#cbd5e1"/>
+    <text x="975" y="420" font-size="9" fill="#64748b">Plain-language explanation of why</text>
+    <rect x="975" y="430" width="240" height="152" fill="#ffffff" stroke="#cbd5e1"/>
+    <line x1="975" y1="446" x2="1215" y2="446" stroke="#cbd5e1"/>
+    <text x="980" y="441" font-size="8" font-weight="bold" fill="#334155">Category</text>
+    <text x="1040" y="441" font-size="8" font-weight="bold" fill="#334155">Frames</text>
+    <text x="1085" y="441" font-size="8" font-weight="bold" fill="#334155">Peak</text>
+    <text x="1115" y="441" font-size="8" font-weight="bold" fill="#334155">Label</text>
+    <text x="1178" y="441" font-size="8" font-weight="bold" fill="#334155">Rule?</text>
+    <text x="980" y="462" font-size="8" fill="#475569">Clicking</text><text x="1040" y="462" font-size="8" fill="#475569">1 of 12</text><text x="1085" y="462" font-size="8" fill="#475569">0.21</text><text x="1115" y="462" font-size="8" fill="#475569">Clicking</text><text x="1178" y="462" font-size="8" fill="#475569">No</text>
+    <text x="980" y="482" font-size="8" fill="#475569">Typing</text><text x="1040" y="482" font-size="8" fill="#475569">7 of 12</text><text x="1085" y="482" font-size="8" fill="#475569">0.62</text><text x="1115" y="482" font-size="8" fill="#475569">Typing</text><text x="1178" y="482" font-size="8" font-weight="bold" fill="#14532d">Yes</text>
+    <text x="980" y="502" font-size="8" fill="#475569">Chewing</text><text x="1040" y="502" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="502" font-size="8" fill="#475569">0.01</text><text x="1115" y="502" font-size="8" fill="#475569">-</text><text x="1178" y="502" font-size="8" fill="#475569">No</text>
+    <text x="980" y="522" font-size="8" fill="#475569">Banging</text><text x="1040" y="522" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="522" font-size="8" fill="#475569">0.03</text><text x="1115" y="522" font-size="8" fill="#475569">-</text><text x="1178" y="522" font-size="8" fill="#475569">No</text>
+    <text x="980" y="542" font-size="8" fill="#475569">Alarms</text><text x="1040" y="542" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="542" font-size="8" fill="#475569">0.00</text><text x="1115" y="542" font-size="8" fill="#475569">-</text><text x="1178" y="542" font-size="8" fill="#475569">No</text>
+    <text x="980" y="562" font-size="8" fill="#475569">Loud speech</text><text x="1040" y="562" font-size="8" fill="#475569">0 of 12</text><text x="1085" y="562" font-size="8" fill="#475569">0.21</text><text x="1115" y="562" font-size="8" fill="#475569">Speech</text><text x="1178" y="562" font-size="8" fill="#475569">No</text>
+    <text x="975" y="600" font-size="9" fill="#64748b">Per-category evidence table</text>
+    <rect x="975" y="612" width="240" height="30" rx="4" fill="#fef9c3" stroke="#fde047"/>
+    <text x="985" y="631" font-size="9" fill="#713f12">Warnings, e.g. clip too short for the rule</text>
+  </g>
+  <g transform="translate(0,431)"><!-- top sounds after the evidence and warnings -->
+    <text x="975" y="136" font-size="12" font-weight="bold" fill="#0f172a">Top sounds detected</text>
+    <rect x="975" y="144" width="240" height="96" fill="#ffffff" stroke="#cbd5e1"/>
+    <line x1="975" y1="160" x2="1215" y2="160" stroke="#cbd5e1"/>
+    <text x="981" y="155" font-size="9" font-weight="bold" fill="#334155">Sound</text>
+    <text x="1150" y="155" font-size="9" font-weight="bold" fill="#334155">Mean score</text>
+    <text x="981" y="174" font-size="9" fill="#475569">Typing</text><text x="1150" y="174" font-size="9" fill="#475569">0.412</text>
+    <text x="981" y="190" font-size="9" fill="#475569">Computer keyboard</text><text x="1150" y="190" font-size="9" fill="#475569">0.351</text>
+    <text x="981" y="206" font-size="9" fill="#475569">Speech</text><text x="1150" y="206" font-size="9" fill="#475569">0.210</text>
+    <text x="981" y="222" font-size="9" fill="#475569">Inside, small room</text><text x="1150" y="222" font-size="9" fill="#475569">0.102</text>
+    <text x="981" y="236" font-size="9" fill="#475569">Clicking</text><text x="1150" y="236" font-size="9" fill="#475569">0.064</text>
+    <text x="975" y="254" font-size="9" fill="#64748b">Scores are confidence values, not probabilities.</text>
+  </g>
 
   <!-- ============ Annotation markers ============ -->
   <g font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">
@@ -161,13 +169,14 @@
     <circle cx="395" cy="172" r="9" fill="#334155"/><text x="395" y="176">5</text>
     <circle cx="397" cy="278" r="9" fill="#334155"/><text x="397" y="282">6</text>
     <circle cx="809" cy="214" r="9" fill="#334155"/><text x="809" y="218">7</text>
-    <circle cx="1215" cy="132" r="9" fill="#334155"/><text x="1215" y="136">8</text>
-    <circle cx="1215" cy="278" r="9" fill="#334155"/><text x="1215" y="282">9</text>
-    <circle cx="1215" cy="430" r="9" fill="#334155"/><text x="1215" y="434">10</text>
-    <circle cx="1215" cy="612" r="9" fill="#334155"/><text x="1215" y="616">11</text>
+    <circle cx="1215" cy="563" r="9" fill="#334155"/><text x="1215" y="567">8</text>
+    <circle cx="1215" cy="132" r="9" fill="#334155"/><text x="1215" y="136">9</text>
+    <circle cx="1215" cy="319" r="9" fill="#334155"/><text x="1215" y="323">10</text>
+    <circle cx="1215" cy="501" r="9" fill="#334155"/><text x="1215" y="505">11</text>
   </g>
 
   <!-- ============ Key ============ -->
+  <g transform="translate(0,20)">
   <text x="30" y="722" font-size="12" font-weight="bold" fill="#0f172a">What the numbered parts do</text>
   <g font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">
     <circle cx="38" cy="741" r="8" fill="#334155"/><text x="38" y="745">1</text>
@@ -191,9 +200,10 @@
     <text x="54" y="840">Consent gate: nothing else appears until the box is ticked (NFR6).</text>
     <text x="664" y="745">Upload a file or record one clip (FR1); unreadable audio shows an error instead (FR2).</text>
     <text x="664" y="764">Always YAMNet's own top five labels, even in trained mode, to show what was heard (FR4).</text>
-    <text x="664" y="783">Intervention for one category, general focus for two or more, and a Spotify link (FR7–9, FR14).</text>
+    <text x="664" y="783">Intervention for one category, general focus for two or more, with actions and a Spotify link (FR7–9, FR14, FR20).</text>
     <text x="664" y="802">Evidence: frames that met the rule for each category, so the result can be checked (FR10).</text>
     <text x="664" y="821">Warnings, e.g. a configured label YAMNet lacks, or a clip too short for the rule (FR11).</text>
   </g>
-  <text x="30" y="870" font-size="10" fill="#64748b">Low-fidelity wireframes, drawn on 2026-11-16 from the first build and updated on 2026-11-25 for FR12 and FR13, and on 2026-11-29 for FR14. Example values are illustrative, not real output.</text>
+  <text x="30" y="870" font-size="10" fill="#64748b">Low-fidelity wireframes, drawn on 2026-11-16 from the first build and updated on 2026-11-25 for FR12 and FR13, on 2026-11-29 for FR14, and on 2026-12-03 for FR20 and the order of the results. Example values are illustrative, not real output.</text>
+  </g>
 </svg>

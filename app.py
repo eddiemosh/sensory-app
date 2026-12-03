@@ -123,6 +123,11 @@ def show_decision(decision, stronger_than=None, earlier="your last recording"):
     st.subheader("Recommendation")
     if decision.intervention:
         st.success(f"**{decision.intervention.name}**: {decision.intervention.description}")
+        if decision.intervention.actions:  # FR20
+            st.markdown(
+                "**Things you can do**\n\n"
+                + "\n".join(f"- {action}" for action in decision.intervention.actions)
+            )
         if stronger_than:
             before = config.intervention(stronger_than).name
             st.info(

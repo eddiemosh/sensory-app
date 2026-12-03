@@ -37,6 +37,7 @@ day.
 | FR17 | First live recommendation: in-page player, Spotify app on a computer; no tab; on by default | `test_playlists`: `test_each_playlist_has_app_and_player_links`, `test_a_playlist_id_must_be_letters_and_digits_only` (five cases) | `test_auto_open_is_on_by_default`, `test_first_recommendation_shows_a_player_and_tries_the_spotify_app`, `test_later_recommendations_keep_the_first_player`, `test_a_new_listening_session_gets_its_own_first_recommendation`, `test_turning_auto_open_off_sends_nothing_and_shows_no_player` | Covered; see note 8 |
 | FR18 | Chart each category's score per frame and each frame's loudness | `test_visuals` (25 tests): data shaping, threshold lines, loudness minimum, colours fixed per category, the charted dots match `decide()`'s frame counts, and `visuals.py` loads no Streamlit | `test_results_offer_sound_over_time_then_your_session_closed`, `test_sound_over_time_charts_scores_and_loudness`, `test_sound_over_time_follows_the_trained_detector`, `test_sound_over_time_without_categories_says_so` | Covered; see note 9 |
 | FR19 | Summarise the session from derived values only | `test_visuals`: session history, strength levels, recommendation and sound counts | `test_your_session_counts_each_recording_once`, `test_your_session_charts_strength_in_order`, `test_your_session_counts_live_periods` | Covered; see note 9 |
+| FR20 | Simple actions with each recommendation; alarm check first | `test_actions`: `test_every_intervention_suggests_a_few_actions` (three interventions), `test_interventions_that_alarms_lead_to_start_with_an_alarm_check` (labels and trained detector), `test_an_intervention_can_have_no_actions` | `test_recommendation_suggests_its_actions` (all three interventions), `test_no_actions_without_a_recommendation` | Covered; see note 10 |
 
 ## Non-functional requirements
 
@@ -45,7 +46,7 @@ day.
 | NFR1 | Audio processed only by the app's server; not saved or sent elsewhere | `test_analysis_writes_no_files`; `test_analysis_makes_no_network_requests_or_file_writes`† | Code inspection: audio is read from memory only. `.gitignore` excludes audio files. | Covered; see note 2 |
 | NFR2 | Decision engine independent of interface and ML framework | `test_architecture`: `test_decision_engine_loads_neither_the_interface_nor_the_ml_framework`, `test_default_rules_load_neither_the_interface_nor_the_ml_framework`, `test_model_module_defers_loading_tensorflow_until_used` | All 20 `test_decision` tests run without Streamlit or TensorFlow | Covered |
 | NFR3 | Same model and input give the same result | `test_results_are_reproducible`† | | Covered (locally) |
-| NFR4 | Recommendations, not diagnosis or treatment | `test_notice_and_disclaimer_are_shown_before_consent` (checks "not medical advice") | Review of all interface wording | Partly; see note 3 |
+| NFR4 | Recommendations, not diagnosis or treatment | `test_notice_and_disclaimer_are_shown_before_consent` (checks "not medical advice"); `test_actions`: `test_actions_make_no_medical_claims` (FR20's actions) | Review of all interface wording | Partly; see note 3 |
 | NFR5 | Recurrence described as within the clip | `test_decision`: `test_explanation_stays_within_the_clip`; `test_notice_and_disclaimer_are_shown_before_consent` (checks "within the clip") | | Covered |
 | NFR6 | Explain audio handling and get agreement before accepting audio | `test_notice_and_disclaimer_are_shown_before_consent`, `test_no_audio_input_is_offered_before_consent`, `test_consent_reveals_upload_by_default` | | Covered |
 
@@ -97,6 +98,10 @@ day.
    heights squeezed the plots, so the charts were made taller. Three of the
    six category colours are below 3:1 contrast on the light theme, so each
    chart has hover tooltips and the evidence table gives the same numbers.
+10. **FR20, whether the actions help.** Tests check that each recommendation
+   shows its actions and that the alarm check comes first. Live listening
+   shows them through the same code as uploads. Whether the actions help
+   anyone is untested: they are a judgement, and no user has tried them.
 
 ## Supporting tests not tied to one requirement
 
@@ -107,7 +112,7 @@ day.
 
 ## Showing that the tests can fail
 
-Twenty deliberate faults were put into the code one at a time and reverted.
+Twenty-two deliberate faults were put into the code one at a time and reverted.
 Each was caught: removing the consent gate, saving the upload to disk,
 ignoring the sidebar settings, opening an outside network connection,
 importing Streamlit into the rule engine, hiding warnings, disabling the
@@ -119,6 +124,7 @@ recording, ignoring the live pieces (FR16), never sending the first
 recommendation to the waiting tab, re-opening Spotify for every new
 recommendation, turning auto-open off by default, and never showing the
 Spotify player (FR17), ignoring the loud-speech loudness check in the chart
-(FR18), and adding a session entry for every settings change (FR19). Details
-are in the
-development log (2026-11-16, 2026-11-24 and 2026-11-29).
+(FR18), adding a session entry for every settings change (FR19), never
+showing the actions, and dropping the alarm check from general focus
+(FR20). Details are in the development log (2026-11-16, 2026-11-24,
+2026-11-29 and 2026-12-03).

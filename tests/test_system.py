@@ -246,6 +246,41 @@ def test_no_playlist_link_without_a_recommendation(app):
     assert len(app.link_button) == 0
 
 
+# --- Simple actions with each recommendation (FR20) --------------------------
+
+
+def actions_shown(at):
+    """The text of the "Things you can do" list, or None if it is not shown."""
+    return next(
+        (m.value for m in at.markdown if m.value.startswith("**Things you can do**")), None
+    )
+
+
+@pytest.mark.parametrize(
+    "frames_by_label, intervention_id",
+    [
+        ({"Typing": [0, 2, 4, 6, 8]}, "gentle_instrumental"),
+        ({"Alarm": [1, 2, 3, 4, 5, 6]}, "stronger_masking"),
+        ({"Typing": [0, 1, 2, 3], "Bang": [5, 6, 7, 8]}, "general_focus"),
+    ],
+)
+def test_recommendation_suggests_its_actions(app, frames_by_label, intervention_id):
+    """FR20: the recommendation lists its intervention's actions, in order."""
+    FakeClassifier.frames_by_label = frames_by_label
+    upload(consent(app))
+    actions = DEFAULT_CONFIG.intervention(intervention_id).actions
+    assert actions_shown(app) == "**Things you can do**\n\n" + "\n".join(
+        f"- {action}" for action in actions
+    )
+
+
+def test_no_actions_without_a_recommendation(app):
+    FakeClassifier.frames_by_label = {"Bang": [3, 4]}
+    upload(consent(app))
+    assert "No intervention recommended" in recommendation(app)
+    assert actions_shown(app) is None
+
+
 # --- Prompt when a recording is more disruptive than the last (FR15) ---------
 
 PROMPT = "More disruptive than your last recording"

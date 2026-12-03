@@ -153,6 +153,17 @@ counts the recordings and live periods analysed, charts the strength of
 each recommendation in order, and counts recommendations and the sounds that
 met the rule. It uses only small derived values kept per recording
 (`RecordingSummary`), never audio, until the page is closed or reloaded.
+
+### Simple actions with each recommendation (FR20, decision D10)
+
+Each intervention in `config.py` also lists two or three everyday actions,
+shown under the recommendation as "Things you can do", before the playlist
+link: headphones or earplugs, a short break, or moving somewhere quieter.
+The rule engine does not use them. Alarms lead to stronger masking, or to
+general focus when other sounds also meet the rule, so both lists start with
+a check that an alarm is not a warning before the user blocks it out. The
+actions are suggestions, not medical advice (NFR4).
+
 ## Sequence: analysing one clip
 
 ![Sequence diagram for analysing one clip](sequence.svg)
@@ -177,9 +188,10 @@ The interface is a single page that reveals itself in three states:
    microphone (FR1). Problems with the audio are shown here as an error in
    place of results (FR2).
 3. **Results.** The recording can be played back, then come the
-   recommendation (FR7–FR9) with a link to its Spotify
-   playlist (FR14), the explanation and a per-category evidence table (FR10),
-   and any warnings (FR11). When a recording needs a stronger intervention
+   recommendation (FR7–FR9) with simple actions (FR20) and a link to its
+   Spotify playlist (FR14), the explanation and a per-category evidence table
+   (FR10), any warnings (FR11), and YAMNet's top five sounds (FR4). When a
+   recording needs a stronger intervention
    than the one before it, a prompt to switch playlist appears above the link
    (FR15); the wireframes show a first recording, so they do not include it.
 
@@ -191,7 +203,9 @@ the layout; the requirements they implement were written first (commit
 `4be7598`). On 2026-11-25 they were updated with the controls added since (the
 detection method and the speech loudness slider) and annotated: the numbered
 parts are explained in the key under them. On 2026-11-29 the playlist link
-(FR14) was added under the recommendation. The "Listen live" option (FR16)
+(FR14) was added under the recommendation. On 2026-12-03 the actions (FR20)
+were added, and the recommendation was moved above the top five sounds, where
+the app has shown it since 29 November. The "Listen live" option (FR16)
 is not drawn. Example values are illustrative.
 
 PNG copies of all four diagrams, for the report, are in `../figures/`. They

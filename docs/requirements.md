@@ -19,7 +19,8 @@ SC numbers refer to the success criteria in the original project plan.
   wish to be prompted when things get worse added US8 and FR15 (D6); and my
   wish for results while still recording added US9 and FR16 (D7); and my
   wish for Spotify to open by itself added US10 and FR17 (D8); and my wish to
-  see the sound and my own usage added US11, FR18 and FR19 (D9).
+  see the sound and my own usage added US11, FR18 and FR19 (D9); and my wish
+  for help beyond audio added US12 and FR20 (D10).
 - **Not done:** no survey or interviews with people who find sounds
   distracting. The stories rest on research rather than on users' own words;
   this is a limitation, and talking to users is the first step of future work.
@@ -32,7 +33,7 @@ intervention that the user can understand. **Must**: without it the proof of
 concept fails its aim. **Should**: important, but the aim is still met without
 it. **Could**: useful extra. The priorities were assigned on 2026-11-25, after
 the build, so they record how essential each requirement is rather than the
-order of work. All 25 are implemented; `traceability.md` shows how each is
+order of work. All 26 are implemented; `traceability.md` shows how each is
 checked (NFR4 only partly: a test plus a review of the interface wording).
 
 ## User stories
@@ -50,6 +51,7 @@ checked (NFR4 only partly: a test plus a review of the interface wording).
 | US9 | As a user, I want recommendations while I am still recording, so that I do not have to stop to see them. |
 | US10 | As a user, I want Spotify to open by itself for the first recommendation, in the Spotify app if I have it, without being taken away from the app. |
 | US11 | As a user, I want to see how the sounds changed during a recording and how my session has gone, so that I can understand and trust the recommendations. |
+| US12 | As a user, I want simple things I can do as well as audio, such as taking a short break or moving somewhere quieter, so that I have other ways to cope. |
 
 ## Functional requirements
 
@@ -74,6 +76,7 @@ checked (NFR4 only partly: a test plus a review of the interface wording).
 | FR17 | In live mode, unless the user turns it off, the first recommendation of a listening session shall show its Spotify playlist in a player on the page and, on a computer, try to open it in the Spotify app if installed. No tab shall be opened, and nothing shall open before the microphone permission. Later recommendations shall only prompt (FR15). | US10, D8 | Could |
 | FR18 | For each recording or live period, the system shall chart each selected category's score per frame against its threshold, marking the frames that counted, and chart each frame's loudness against the loud-speech level. | US11, US5 | Could |
 | FR19 | The system shall summarise the browser session: how many recordings or live periods were analysed, the strength of each recommendation in order, how often each recommendation came up and which sounds met the rule. It shall keep only those derived values, never audio, and only until the page is closed or reloaded. | US11, D9 | Could |
+| FR20 | Each recommended intervention shall also suggest two or three simple actions, such as headphones, a short break or a quieter place. They shall be everyday suggestions, not medical advice (NFR4), and any intervention that alarms can lead to shall first say to check that an alarm is not a warning before blocking it out. | US12, D10 | Could |
 
 US6 and FR12 were added on 2026-11-16, after the first build (decision D4).
 US7 and FR13 were added on 2026-11-24 after the app-task evaluation (decision D3).
@@ -82,6 +85,7 @@ US8 and FR15 were added on 2026-11-29 (decision D6).
 US9 and FR16 were added on 2026-11-29 (decision D7).
 US10 and FR17 were added on 2026-11-29 (decision D8).
 US11, FR18 and FR19 were added on 2026-11-29 (decision D9).
+US12 and FR20 were added on 2026-12-03 (decision D10).
 
 ## Non-functional requirements
 

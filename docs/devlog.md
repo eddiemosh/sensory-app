@@ -948,6 +948,8 @@ the browser checks, at my request.
 screenshots, updated and trimmed the report draft and exported it, at my
 request.
 
+---
+
 ## 2026-12-02: Package renamed to `earitation`
 
 - The code now uses the app's name. The package moved from
@@ -971,3 +973,43 @@ request.
   file path is `app.py`.
 
 **AI assistance**: Claude did the rename and the checks at my request.
+
+---
+
+## 2026-12-03: Simple actions with each recommendation (FR20)
+
+**Done**
+- I reopened the frozen app for one change. While writing the introduction
+  I wanted the recommendations not to be limited to audio, but every one was
+  a playlist. Each recommendation now also lists two or three simple actions
+  under "Things you can do": headphones or earplugs, a short break, or moving
+  somewhere quieter (US12, FR20, decision D10). They are kept with the
+  playlists in `config.py`.
+- Alarms lead to stronger masking, or to general focus with other sounds, so
+  both lists start with a check that an alarm is not a warning before
+  blocking it out.
+- Tests: 11 new, 7 in `test_actions.py` (including a check that no action
+  uses medical words, for NFR4) and 4 in `test_system.py`. All 188 fast
+  tests and all 11 real-model tests pass, 199 in all. Mutation checks: never
+  showing the actions (3 tests failed) and dropping the alarm check from
+  general focus (2 failed), so twenty-two caught faults in all.
+- Checked in Edge on the local app: a typing clip, a mouse-click clip in both
+  modes, typing then a door knock (the switch prompt), and live listening
+  with a fake microphone. The actions appear under each recommendation,
+  above the playlist link, with no console errors.
+- Figures retaken: the results screen, the mode comparison, live listening
+  and the switch prompt. The results wireframe now shows the actions, and
+  the recommendation above the top five sounds, where the app has shown it
+  since 29 November.
+- Requirements: 26 (10 Must, 7 Should, 9 Could).
+
+**Not tested**
+- Whether the actions help anyone: they are a judgement, and no user has
+  tried them.
+
+**Still open (mine)**
+- Read the actions' wording and change anything I would not say.
+
+**AI assistance**: Claude drafted the actions' wording, added them to the
+app, wrote the tests, retook the screenshots and updated the docs, at my
+request.
